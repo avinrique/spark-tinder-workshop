@@ -1,0 +1,367 @@
+<style>
+/* ============ 35 · Wrap-up ============ */
+.w35-h{font-size:54px;margin:12px 0 0}
+.w35-top{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.w35-hint{font-size:19px;color:var(--muted);padding:10px 16px;border-radius:14px;border:1px dashed var(--line2);background:color-mix(in srgb,var(--panel) 70%,transparent);white-space:nowrap}
+
+/* ---------- bonus flip cards ---------- */
+#s-w-bonus .bn-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:262px 262px;gap:22px 24px;margin-top:24px}
+#s-w-bonus .bn{perspective:1400px;cursor:pointer}
+#s-w-bonus .bn-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s var(--spring)}
+#s-w-bonus .bn.flip .bn-in{transform:rotateY(180deg)}
+#s-w-bonus .bn-f,#s-w-bonus .bn-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px}
+#s-w-bonus .bn-f{--t:var(--p1);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 28px;background:linear-gradient(160deg,color-mix(in srgb,var(--t) 16%,var(--panel)),var(--panel) 65%);border:1px solid color-mix(in srgb,var(--t) 40%,transparent);box-shadow:var(--shadow);transition:transform .3s var(--ease)}
+#s-w-bonus .bn:hover .bn-f{transform:translateY(-4px)}
+#s-w-bonus .bn-em{font-size:54px;line-height:1}
+#s-w-bonus .bn-t{font-size:30px;font-weight:800;letter-spacing:-.02em}
+#s-w-bonus .bn-s{font-size:18px;color:var(--muted)}
+#s-w-bonus .bn-tags{display:flex;gap:8px;margin-top:4px}
+#s-w-bonus .bn-flipme{position:absolute;right:18px;top:16px;font-size:15px;font-weight:700;color:var(--dim)}
+#s-w-bonus .bn-b{transform:rotateY(180deg)}
+#s-w-bonus .bn-b .prompt{height:100%}
+#s-w-bonus .bn-b .prompt pre{font-size:17px;line-height:1.45;padding:14px 18px}
+
+/* ---------- sorting game ---------- */
+#s-w-game .gm-score{display:flex;align-items:center;gap:14px}
+#s-w-game .gm-sc{font:800 30px var(--mono);padding:8px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line2)}
+#s-w-game .gm-sc b{color:var(--good)}
+#s-w-game .gm-sc.bump{animation:pop .5s var(--spring)}
+#s-w-game .gm-miss{font-size:17px;color:var(--dim);font-weight:650}
+#s-w-game .gm-tray{position:relative;z-index:5;margin-top:20px;min-height:128px;padding:16px;border-radius:22px;border:2px dashed var(--line2);background:color-mix(in srgb,var(--panel) 55%,transparent);display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center}
+#s-w-game .gm-tray:empty::after{content:"All sorted! 🎉";font-size:26px;font-weight:800;color:var(--good)}
+#s-w-game .gm-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);font-size:20px;font-weight:700;color:var(--text);cursor:grab;user-select:none;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .45s var(--spring),box-shadow .2s,border-color .2s}
+#s-w-game .gm-chip:hover{border-color:var(--p1)}
+#s-w-game .gm-chip.drag{transition:none;cursor:grabbing;z-index:30;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.4);border-color:var(--p1)}
+#s-w-game .gm-chip.sel{border-color:var(--p1);box-shadow:0 0 0 4px color-mix(in srgb,var(--p1) 30%,transparent);transform:translateY(-4px)}
+#s-w-game .gm-chip.wrong{animation:shake .45s;border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--panel))}
+#s-w-game .gm-chip.placed{cursor:default;font-size:17px;padding:7px 12px;box-shadow:none;animation:pop .5s var(--spring);border-color:color-mix(in srgb,var(--t) 50%,transparent);background:color-mix(in srgb,var(--t) 14%,var(--panel))}
+#s-w-game .gm-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+#s-w-game .gm-bin{--t:var(--fe);position:relative;height:290px;border-radius:24px;padding:18px 18px;border:2px solid color-mix(in srgb,var(--t) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--t) 13%,var(--panel)),var(--panel) 70%);cursor:pointer;transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease);display:flex;flex-direction:column}
+#s-w-game .gm-bin.be{--t:var(--be)} #s-w-game .gm-bin.db{--t:var(--db)}
+#s-w-game .gm-bin.hover,#s-w-game .gm-bin.target{transform:translateY(-6px) scale(1.02);box-shadow:0 0 0 7px color-mix(in srgb,var(--t) 20%,transparent),var(--shadow)}
+#s-w-game .gm-bin.no{animation:shake .45s;border-color:var(--bad)}
+#s-w-game .gm-bin.yes{box-shadow:0 0 0 8px color-mix(in srgb,var(--good) 30%,transparent)}
+#s-w-game .gm-bh{display:flex;align-items:center;gap:12px}
+#s-w-game .gm-bh .em{font-size:40px}
+#s-w-game .gm-bh b{display:block;font-size:28px;font-weight:850;color:var(--t)}
+#s-w-game .gm-bh small{font-size:16px;color:var(--dim)}
+#s-w-game .gm-bh .cnt{margin-left:auto;font:800 20px var(--mono);color:var(--t)}
+#s-w-game .gm-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-content:flex-start}
+#s-w-game .gm-done{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;padding:22px 38px;border-radius:24px;background:var(--grad);color:#fff;font-size:40px;font-weight:900;box-shadow:0 20px 60px color-mix(in srgb,var(--p1) 50%,transparent);transition:opacity .6s var(--spring),transform .6s var(--spring);z-index:40;text-align:center}
+#s-w-game .gm-done small{display:block;font-size:20px;font-weight:650;opacity:.9}
+#s-w-game .gm-done.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* ---------- recap ---------- */
+#s-w-recap .rc-grid{display:grid;grid-template-columns:470px 1fr;gap:50px;margin-top:22px}
+#s-w-recap .rc-stack{align-self:start;position:relative;display:flex;flex-direction:column;gap:64px;padding-top:6px}
+#s-w-recap .rc-l{--t:var(--fe);position:relative;display:flex;align-items:center;gap:18px;padding:26px 24px;border-radius:22px;border:2px solid color-mix(in srgb,var(--t) 50%,transparent);background:linear-gradient(100deg,color-mix(in srgb,var(--t) 16%,var(--panel)),var(--panel) 75%);box-shadow:var(--shadow);z-index:2}
+#s-w-recap .rc-l.be{--t:var(--be)} #s-w-recap .rc-l.db{--t:var(--db)}
+#s-w-recap .rc-l .em{font-size:46px}
+#s-w-recap .rc-l b{display:block;font-size:26px;font-weight:850;color:var(--t)}
+#s-w-recap .rc-l small{font-size:17px;color:var(--muted)}
+#s-w-recap .rc-l .pt{margin-left:auto;font:700 16px var(--mono);color:var(--t);padding:4px 10px;border-radius:9px;background:color-mix(in srgb,var(--t) 15%,transparent)}
+#s-w-recap .rc-pipe{position:absolute;left:50%;width:4px;margin-left:-2px;top:40px;bottom:40px;background:var(--line2);border-radius:2px;z-index:1}
+#s-w-recap .rc-pipe i{position:absolute;left:-6px;width:16px;height:16px;border-radius:50%;background:var(--p1);box-shadow:0 0 18px var(--p1);animation:rcdown 3.2s var(--ease) infinite}
+#s-w-recap .rc-pipe i+i{background:var(--good);box-shadow:0 0 18px var(--good);animation-delay:1.6s;animation-direction:reverse}
+@keyframes rcdown{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 16px);opacity:0}}
+#s-w-recap .rc-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#s-w-recap .rc-st{text-align:center;padding:28px 8px 22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+#s-w-recap .rc-st b{display:block;font-size:76px;font-weight:900;letter-spacing:-.04em;line-height:1}
+#s-w-recap .rc-st span{display:block;margin-top:8px;font-size:18px;font-weight:650;color:var(--muted)}
+#s-w-recap .rc-ct{margin-top:26px;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#s-w-recap .rc-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+#s-w-recap .rc-chips .chip{font-size:20px;padding:8px 16px}
+#s-w-recap .f.on .chip{animation:pop .5s var(--spring) both}
+
+/* ---------- final ---------- */
+#s-w-end .end-grid{display:grid;grid-template-columns:1fr 360px;gap:50px;height:100%;align-items:center}
+#s-w-end .end-t{font-size:92px;font-weight:900;letter-spacing:-.05em;line-height:.98;margin:22px 0 10px}
+#s-w-end .end-heart{display:inline-block;animation:endbeat 1.2s ease-in-out infinite;-webkit-text-fill-color:initial}
+@keyframes endbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+#s-w-end .end-m{font-size:70px;font-weight:900;font-style:italic;letter-spacing:-.04em}
+#s-w-end .end-q{display:flex;gap:22px;margin-top:36px;align-items:stretch}
+#s-w-end .end-card{flex:1;padding:22px 24px;border-radius:22px}
+#s-w-end .end-card h4{font-size:28px}
+#s-w-end .end-card p{margin-top:8px;font-size:19px;line-height:1.45;color:var(--muted)}
+#s-w-end .end-card p b{color:var(--text)}
+#s-w-end .end-phone{width:338px;height:686px;position:relative}
+#s-w-end .end-phone .phone{transform:scale(.97);transform-origin:50% 50%}
+#s-w-end .end-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#s-w-end .end-hearts i{position:absolute;bottom:-40px;font-style:normal;font-size:28px;opacity:0;animation:endup 7s linear infinite}
+@keyframes endup{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.6}90%{opacity:.35}100%{transform:translateY(-900px) rotate(40deg);opacity:0}}
+</style>
+
+<!-- =============== 6 · Bonus prompts =============== -->
+<section class="slide" id="s-w-bonus" data-title="Level up: bonus prompts" data-phase="wrap">
+  <div class="w35-top">
+    <div>
+      <div class="kicker pk a">Wrap-up · Homework (the fun kind)</div>
+      <h2 class="w35-h a" style="--d:.08s">Level up: <span class="grad">bonus prompts</span></h2>
+    </div>
+    <div class="w35-hint a" style="--d:.3s">👆 Tap a card to flip · Copy · Paste into Antigravity</div>
+  </div>
+  <div class="bn-grid" data-no-swipe>
+    <div class="bn a pop" style="--d:.15s"><div class="bn-in">
+      <div class="bn-f" style="--t:var(--be)"><span class="bn-flipme">flip ↻</span><div class="bn-em">🔐</div><div class="bn-t">Real login</div><div class="bn-s">Passwords, no more “pick a user”</div><div class="bn-tags"><span class="chip sm be">API</span><span class="chip sm db">DB</span></div></div>
+      <div class="bn-b"><div class="prompt sm" data-label="Bonus · Real login"><pre>Add real sign up and login: hash passwords with <span class="hb">bcrypt</span>, return a <span class="hb">JWT</span>, and protect the swipe and match routes. Replace the "Who are you?" screen with a login page.</pre></div></div>
+    </div></div>
+    <div class="bn a pop" style="--d:.22s"><div class="bn-in">
+      <div class="bn-f" style="--t:var(--fe)"><span class="bn-flipme">flip ↻</span><div class="bn-em">💬</div><div class="bn-t">Chat with matches</div><div class="bn-s">Real-time messages</div><div class="bn-tags"><span class="chip sm fe">UI</span><span class="chip sm be">API</span><span class="chip sm db">DB</span></div></div>
+      <div class="bn-b"><div class="prompt sm" data-label="Bonus · Chat"><pre>Add a chat between matched users with <span class="hb">Socket.io</span>. Save messages in a <span class="hd">Message</span> collection and open the chat from the Matches page.</pre></div></div>
+    </div></div>
+    <div class="bn a pop" style="--d:.29s"><div class="bn-in">
+      <div class="bn-f" style="--t:var(--db)"><span class="bn-flipme">flip ↻</span><div class="bn-em">📸</div><div class="bn-t">Photo upload</div><div class="bn-s">Your real face on your card</div><div class="bn-tags"><span class="chip sm fe">UI</span><span class="chip sm be">API</span></div></div>
+      <div class="bn-b"><div class="prompt sm" data-label="Bonus · Photo upload"><pre>Let users upload a profile photo (<span class="hb">multer</span> on the server, or Cloudinary), save its URL on the User, and show it on their card.</pre></div></div>
+    </div></div>
+    <div class="bn a pop" style="--d:.36s"><div class="bn-in">
+      <div class="bn-f" style="--t:var(--ag)"><span class="bn-flipme">flip ↻</span><div class="bn-em">⭐</div><div class="bn-t">Super Like</div><div class="bn-s">Stand out with a blue star</div><div class="bn-tags"><span class="chip sm fe">UI</span><span class="chip sm be">API</span><span class="chip sm db">DB</span></div></div>
+      <div class="bn-b"><div class="prompt sm" data-label="Bonus · Super Like"><pre>Add a <span class="hl">Super Like ⭐</span> button: it saves a swipe with superLike: true, and the other person sees a blue star on my card.</pre></div></div>
+    </div></div>
+    <div class="bn a pop" style="--d:.43s"><div class="bn-in">
+      <div class="bn-f" style="--t:var(--good)"><span class="bn-flipme">flip ↻</span><div class="bn-em">🚀</div><div class="bn-t">Deploy it</div><div class="bn-s">Vercel + Render + Atlas = a real link</div><div class="bn-tags"><span class="chip sm good">share it!</span></div></div>
+      <div class="bn-b"><div class="prompt sm" data-label="Bonus · Deploy"><pre>Deploy Spark: frontend on <span class="hl">Vercel</span>, backend on <span class="hb">Render</span>, database stays on <span class="hd">Atlas</span>. Set VITE_API_URL and MONGODB_URI as env vars and allow the live URL in CORS.</pre></div></div>
+    </div></div>
+    <div class="bn a pop" style="--d:.5s"><div class="bn-in">
+      <div class="bn-f" style="--t:var(--p1)"><span class="bn-flipme">flip ↻</span><div class="bn-em">👀</div><div class="bn-t">Who liked me?</div><div class="bn-s">See your secret admirers</div><div class="bn-tags"><span class="chip sm fe">UI</span><span class="chip sm be">API</span></div></div>
+      <div class="bn-b"><div class="prompt sm" data-label="Bonus · Who liked me"><pre>Add a <span class="hp">"Who liked me"</span> page listing people who swiped right on me that I haven't swiped yet, with like and pass buttons.</pre></div></div>
+    </div></div>
+  </div>
+  <aside class="notes">
+    <b>Your app works — now make it yours.</b> Six bonus prompts, each one a real feature Tinder has. Click a card to flip it; every prompt has a Copy button.
+    Suggest an order: <b>Who liked me</b> and <b>Super Like</b> are quick wins (15 min). <b>Deploy</b> is the most rewarding — you get a link to send your friends. <b>Login</b> and <b>Chat</b> are bigger; use Planning mode and read the plan carefully.
+    Remind them: one feature per prompt, test in the browser, then the next. ~2 min.
+  </aside>
+</section>
+
+<!-- =============== 7 · Sorting game =============== -->
+<section class="slide" id="s-w-game" data-title="Game: FE, BE or DB?" data-phase="wrap">
+  <div class="w35-top">
+    <div>
+      <div class="kicker pk a">Quick game · drag or tap</div>
+      <h2 class="w35-h a" style="--d:.08s"><span class="t-fe">Frontend</span>, <span class="t-be">Backend</span> or <span class="t-db">Database</span>?</h2>
+    </div>
+    <div class="gm-score a" style="--d:.25s" data-no-swipe>
+      <span class="gm-miss">0 oops</span>
+      <span class="gm-sc"><b>0</b> / 10</span>
+      <button class="btn ghost gm-reset">↺ Reset</button>
+    </div>
+  </div>
+  <div class="gm-tray a" style="--d:.2s" data-no-swipe></div>
+  <div class="gm-bins" data-no-swipe>
+    <div class="gm-bin fe a" style="--d:.3s" data-bin="fe"><div class="gm-bh"><span class="em">🌐</span><div><b>Frontend</b><small>React · what you see</small></div><span class="cnt">0</span></div><div class="gm-list"></div></div>
+    <div class="gm-bin be a" style="--d:.38s" data-bin="be"><div class="gm-bh"><span class="em">⚙️</span><div><b>Backend</b><small>Express · the rules</small></div><span class="cnt">0</span></div><div class="gm-list"></div></div>
+    <div class="gm-bin db a" style="--d:.46s" data-bin="db"><div class="gm-bh"><span class="em">🗄️</span><div><b>Database</b><small>MongoDB · the memory</small></div><span class="cnt">0</span></div><div class="gm-list"></div></div>
+  </div>
+  <div class="gm-done">Full-stack brain! 🧠<small>All 10 sorted</small></div>
+  <aside class="notes">
+    <b>Energy break!</b> Call students up to drag a chip into the right bin (mouse, touch, or tap a chip then tap a bin). Wrong answers shake back — ask the room why.
+    The rule of thumb: <b>Frontend</b> = anything you can see or touch. <b>Backend</b> = decisions and rules (“is it a match?”, “who do I show next?”). <b>Database</b> = anything that must be remembered, even after a restart.
+    Why it matters: when something breaks, knowing the layer tells you what to say to the agent (“the popup looks wrong” vs “my likes disappear after a restart”). Hit Reset to play again. ~3 min.
+  </aside>
+</section>
+
+<!-- =============== 8 · Recap =============== -->
+<section class="slide" id="s-w-recap" data-title="What you built tonight" data-phase="wrap">
+  <div class="kicker pk a">Recap · 30 minutes of prompting</div>
+  <h2 class="w35-h a" style="--d:.08s">What you <span class="grad">built tonight</span></h2>
+  <div class="rc-grid">
+    <div class="rc-stack">
+      <div class="rc-pipe"><i></i><i></i></div>
+      <div class="rc-l a slidel" style="--d:.15s"><span class="em">🌐</span><div><b>Frontend</b><small>React + Vite + Tailwind</small></div><span class="pt">:5173</span></div>
+      <div class="rc-l be a slidel" style="--d:.3s"><span class="em">⚙️</span><div><b>Backend API</b><small>Node + Express</small></div><span class="pt">:5001</span></div>
+      <div class="rc-l db a slidel" style="--d:.45s"><span class="em">🗄️</span><div><b>Database</b><small>MongoDB Atlas + Mongoose</small></div><span class="pt">☁️</span></div>
+    </div>
+    <div>
+      <div class="rc-stats">
+        <div class="rc-st a pop" style="--d:.2s"><b class="t-ag" data-count="7">7</b><span>prompts</span></div>
+        <div class="rc-st a pop" style="--d:.3s"><b class="t-fe" data-count="3">3</b><span>layers</span></div>
+        <div class="rc-st a pop" style="--d:.4s"><b class="t-be" data-count="30">30</b><span>minutes</span></div>
+        <div class="rc-st a pop" style="--d:.5s"><b class="t-db" data-count="0">0</b><span>lines typed</span></div>
+        <div class="rc-st a pop" style="--d:.6s"><b class="grad" data-count="1">1</b><span>real app</span></div>
+      </div>
+      <div class="f">
+        <div class="rc-ct">Skills you now have</div>
+        <div class="rc-chips">
+          <span class="chip ag" style="animation-delay:0s">✍️ writing a clear prompt</span>
+          <span class="chip ag" style="animation-delay:.06s">📋 reviewing the plan</span>
+          <span class="chip ag" style="animation-delay:.12s">🌐 checking in the browser</span>
+          <span class="chip ag" style="animation-delay:.18s">🐞 describing a bug</span>
+          <span class="chip ag" style="animation-delay:.24s">🎛️ Planning vs Fast mode</span>
+        </div>
+        <div class="rc-ct">Ideas you now get</div>
+        <div class="rc-chips">
+          <span class="chip fe" style="animation-delay:.3s">frontend = what you see</span>
+          <span class="chip be" style="animation-delay:.36s">backend = the rules</span>
+          <span class="chip be" style="animation-delay:.42s">API = how they talk</span>
+          <span class="chip db" style="animation-delay:.48s">database = the memory</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>Take a breath and look back.</b> In about <b>30 minutes of prompting</b> you went from an empty folder to a full-stack app — 7 prompts, 3 layers, and zero lines of code typed by hand.
+    Press → to show what you actually learned. The <b>skills</b> are the real takeaway: write a clear prompt, read the plan before approving, check the result in the browser, and describe bugs precisely. Those work for any app, any stack.
+    Ask a couple of students: “In one sentence — what's the backend's job? What's the database's job?” ~2 min.
+  </aside>
+</section>
+
+<!-- =============== 9 · Final =============== -->
+<section class="slide" id="s-w-end" data-title="It's a Match!" data-phase="wrap">
+  <div class="end-hearts"><i style="left:6%;animation-delay:0s">💖</i><i style="left:22%;animation-delay:2.2s">✨</i><i style="left:41%;animation-delay:4.1s">💗</i><i style="left:58%;animation-delay:1.1s">⚡</i><i style="left:76%;animation-delay:3.3s">💖</i><i style="left:92%;animation-delay:5.2s">✨</i></div>
+  <div class="end-grid">
+    <div>
+      <div class="kicker pk a">Thank you 🙏</div>
+      <div class="end-t a" style="--d:.1s">You <span class="end-heart">❤️</span> <span class="grad">Full-stack</span></div>
+      <div class="end-m grad a pop" style="--d:.45s">It's a Match!</div>
+      <div class="end-q">
+        <div class="card pk end-card a" style="--d:.7s"><h4>🙋 Questions?</h4><p>Ask anything — prompts, bugs, careers, <b>what to build next</b>.</p></div>
+        <div class="card ag end-card a" style="--d:.85s"><h4>📲 Share your Spark</h4><p>Screen-record a <b>swipe → match</b> and post it. Tag us + <b>#BuiltWithAntigravity</b></p></div>
+      </div>
+    </div>
+    <div class="end-phone a slider" style="--d:.3s"><div class="phone floaty"><div class="screen" data-app="auto" data-match-every="2"></div></div></div>
+  </div>
+  <aside class="notes">
+    <b>End on a high.</b> You built a real full-stack app — frontend, backend, database — in one evening, by describing it clearly to an AI agent and checking its work.
+    Open the floor for questions. Then the ask: record a 10-second swipe → match video of <b>your</b> Spark and post it — tag the workshop. Best one gets a shout-out.
+    Leave this slide up during Q&amp;A; the phone keeps swiping on its own.
+  </aside>
+</section>
+
+<script>
+/* ---------------- 6 · Bonus flip cards ---------------- */
+Deck.register('s-w-bonus', {
+  enter(el) {
+    if (!el._bnBound) {
+      el._bnBound = true;
+      el.querySelectorAll('.bn').forEach(c => c.addEventListener('click', e => {
+        if (e.target.closest('.copy')) return;
+        e.stopPropagation(); c.classList.toggle('flip');
+      }));
+    }
+    el.querySelectorAll('.bn').forEach(c => c.classList.remove('flip'));
+  }
+});
+
+/* ---------------- 7 · Sorting game ---------------- */
+(() => {
+  const ITEMS = [
+    ['The page you swipe on', 'fe', '📱'], ['The “It\'s a Match!” popup', 'fe', '💖'], ['The swipe animation', 'fe', '👆'], ['The loading spinner', 'fe', '⏳'],
+    ['Receiving your like', 'be', '📮'], ['Checking if it\'s a match', 'be', '🔍'], ['Choosing which profiles to show', 'be', '🧭'],
+    ['Remembering matches after a restart', 'db', '💾'], ['All the user profiles', 'db', '👥'], ['Every like ever made', 'db', '📚'],
+  ];
+  let G = null;
+  const scale = () => +getComputedStyle(document.getElementById('stage')).getPropertyValue('--s') || 1;
+  function binAt(x, y) {
+    return [...G.el.querySelectorAll('.gm-bin')].find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+  }
+  function updateScore(bump) {
+    const sc = G.el.querySelector('.gm-sc');
+    sc.querySelector('b').textContent = G.score;
+    G.el.querySelector('.gm-miss').textContent = `${G.miss} oops`;
+    G.el.querySelectorAll('.gm-bin').forEach(b => b.querySelector('.cnt').textContent = b.querySelectorAll('.gm-chip').length);
+    if (bump) { sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump'); }
+  }
+  function select(chip) {
+    G.sel = (G.sel === chip) ? null : chip;
+    G.el.querySelectorAll('.gm-chip').forEach(c => c.classList.toggle('sel', c === G.sel));
+    G.el.querySelectorAll('.gm-bin').forEach(b => b.classList.toggle('target', !!G.sel));
+  }
+  function place(chip, bin) {
+    const el = G.el;
+    chip.classList.remove('drag', 'sel'); el.querySelectorAll('.gm-bin').forEach(b => b.classList.remove('target', 'hover'));
+    G.sel = null;
+    if (chip.dataset.bin === bin.dataset.bin) {
+      chip.style.transform = ''; chip.classList.add('placed'); chip.style.setProperty('--t', `var(--${bin.dataset.bin})`);
+      bin.querySelector('.gm-list').appendChild(chip);
+      bin.classList.add('yes'); setTimeout(() => bin.classList.remove('yes'), 500);
+      G.score++; updateScore(true);
+      Deck.confetti(chip, { n: 36 });
+      if (G.score === ITEMS.length) setTimeout(() => { if (G.ctx.alive()) { el.querySelector('.gm-done').classList.add('show'); Deck.confetti(null, { n: 260 }); } }, 400);
+    } else {
+      G.miss++; updateScore(false);
+      chip.style.transform = '';
+      chip.classList.remove('wrong'); void chip.offsetWidth; chip.classList.add('wrong');
+      bin.classList.remove('no'); void bin.offsetWidth; bin.classList.add('no');
+      setTimeout(() => { chip.classList.remove('wrong'); bin.classList.remove('no'); }, 500);
+    }
+  }
+  function bindChip(chip) {
+    let down = false, sx = 0, sy = 0, moved = false;
+    chip.addEventListener('pointerdown', e => {
+      if (chip.classList.contains('placed')) return;
+      e.stopPropagation(); e.preventDefault();
+      down = true; moved = false; sx = e.clientX; sy = e.clientY;
+      try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    chip.addEventListener('pointermove', e => {
+      if (!down) return;
+      const s = scale(), dx = (e.clientX - sx) / s, dy = (e.clientY - sy) / s;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved) { moved = true; chip.classList.add('drag'); if (G.sel) select(G.sel); }
+      chip.style.transform = `translate(${dx}px,${dy}px) rotate(${Deck.clamp(dx * .03, -8, 8)}deg) scale(1.06)`;
+      const b = binAt(e.clientX, e.clientY);
+      G.el.querySelectorAll('.gm-bin').forEach(x => x.classList.toggle('hover', x === b));
+    });
+    const up = e => {
+      if (!down) return; down = false;
+      if (!moved) { chip.classList.remove('drag'); select(chip); return; }
+      const b = binAt(e.clientX, e.clientY);
+      if (b) place(chip, b);
+      else { chip.classList.remove('drag'); chip.style.transform = ''; G.el.querySelectorAll('.gm-bin').forEach(x => x.classList.remove('hover')); }
+    };
+    chip.addEventListener('pointerup', up);
+    chip.addEventListener('pointercancel', e => { if (!down) return; down = false; chip.classList.remove('drag'); chip.style.transform = ''; });
+  }
+  function reset(el) {
+    G.score = 0; G.miss = 0; G.sel = null;
+    el.querySelector('.gm-done').classList.remove('show');
+    el.querySelectorAll('.gm-list').forEach(l => l.innerHTML = '');
+    const tray = el.querySelector('.gm-tray'); tray.innerHTML = '';
+    const order = ITEMS.map((it, i) => [Math.random(), it]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    order.forEach(([label, bin, em]) => {
+      const c = document.createElement('div'); c.className = 'gm-chip'; c.dataset.bin = bin;
+      c.innerHTML = `<span>${em}</span>${label}`; bindChip(c); tray.appendChild(c);
+    });
+    el.querySelectorAll('.gm-bin').forEach(b => b.classList.remove('target', 'hover', 'yes', 'no'));
+    updateScore(false);
+  }
+  Deck.register('s-w-game', {
+    enter(el, ctx) {
+      G = { el, ctx, score: 0, miss: 0, sel: null };
+      if (!el._gmBound) {
+        el._gmBound = true;
+        el.querySelectorAll('.gm-bin').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if (G.sel) place(G.sel, b); }));
+        el.querySelector('.gm-reset').addEventListener('click', e => { e.stopPropagation(); e.currentTarget.blur(); reset(el); });
+      }
+      reset(el);
+    }
+  });
+})();
+
+/* ---------------- 8 · Recap: count up ---------------- */
+Deck.register('s-w-recap', {
+  async enter(el, ctx) {
+    const nums = [...el.querySelectorAll('[data-count]')];
+    nums.forEach(n => n.textContent = '0');
+    if (!await ctx.sleep(400)) return;
+    const t0 = performance.now(), dur = 1400;
+    (function tick(t) {
+      if (!ctx.alive()) return;
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      nums.forEach(n => n.textContent = Math.round(+n.dataset.count * e));
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  },
+  leave(el) { el.querySelectorAll('[data-count]').forEach(n => n.textContent = n.dataset.count); }
+});
+
+/* ---------------- 9 · Final: confetti ---------------- */
+Deck.register('s-w-end', {
+  async enter(el, ctx) {
+    if (!await ctx.sleep(700)) return;
+    Deck.confetti(el.querySelector('.end-m'), { n: 220 });
+    if (!await ctx.sleep(1500)) return;
+    Deck.confetti(el.querySelector('.end-phone'), { n: 120 });
+  }
+});
+</script>

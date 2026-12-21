@@ -1,0 +1,797 @@
+<!-- ===================== Phase 1 · Frontend ===================== -->
+<style>
+.agx h2{font-size:54px;margin:14px 0 10px}
+
+/* ---------- 6. divider ---------- */
+#s-fe-div .fd-cards{position:absolute;right:250px;top:230px;width:300px;height:420px;pointer-events:none}
+#s-fe-div .fd-c{position:absolute;inset:0;border-radius:30px;display:grid;place-items:center;font-size:120px;box-shadow:var(--shadow);border:4px solid rgba(255,255,255,.12)}
+#s-fe-div .fd-c:nth-child(1){background:radial-gradient(circle at 50% 30%,hsl(190 85% 68%),hsl(230 70% 38%) 60%,hsl(250 60% 16%));transform:rotate(-12deg) translateX(-60px)}
+#s-fe-div .fd-c:nth-child(2){background:radial-gradient(circle at 50% 30%,hsl(268 85% 68%),hsl(308 70% 38%) 60%,hsl(328 60% 16%));transform:rotate(-4deg) translateX(-20px)}
+#s-fe-div .fd-c:nth-child(3){background:radial-gradient(circle at 50% 30%,hsl(330 85% 68%),hsl(10 70% 38%) 60%,hsl(30 60% 16%));animation:fdSwipe 3.6s var(--ease) infinite}
+#s-fe-div .fd-c .st{position:absolute;top:30px;left:24px;font-size:38px;font-weight:900;color:#3ee0a0;border:5px solid;border-radius:12px;padding:2px 12px;transform:rotate(-16deg);opacity:0;animation:fdStamp 3.6s var(--ease) infinite}
+@keyframes fdSwipe{0%,25%{transform:rotate(6deg) translateX(20px);opacity:1}55%{transform:translate(520px,-40px) rotate(30deg);opacity:0}56%{transform:rotate(6deg) translateX(20px) scale(.85);opacity:0}75%,100%{transform:rotate(6deg) translateX(20px);opacity:1}}
+@keyframes fdStamp{0%,20%{opacity:0}40%,55%{opacity:1}56%,100%{opacity:0}}
+#s-fe-div .fd-chips{display:flex;gap:14px;margin-top:26px}
+
+/* ---------- 7. which page first ---------- */
+#s-fe-pages .fp-stage{position:relative;height:560px}
+#s-fe-pages .mp{position:absolute;top:40px;width:200px;height:400px;border-radius:32px;padding:8px;background:linear-gradient(145deg,#2b2b3a,#0c0c12);box-shadow:var(--shadow),inset 0 0 0 2px #3a3a4c;transform-origin:top left;transition:transform .8s var(--ease),opacity .6s var(--ease),filter .6s}
+#s-fe-pages .mp .scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#17121f,#0c0b12);color:#f5f5fa}
+#s-fe-pages .mp[data-k=disc]{left:40px} #s-fe-pages .mp[data-k=match]{left:413px} #s-fe-pages .mp[data-k=prof]{left:786px} #s-fe-pages .mp[data-k=chat]{left:1160px}
+#s-fe-pages .fp-in{position:absolute;inset:0;pointer-events:none}
+#s-fe-pages .mp-nav{position:absolute;left:10px;right:10px;top:14px;height:28px;display:flex;align-items:center;justify-content:space-between;font-size:14px;border-radius:8px;transition:box-shadow .5s}
+#s-fe-pages .mp-logo{font-weight:850;font-size:17px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s-fe-pages .mp-card{position:absolute;left:10px;right:10px;top:52px;bottom:84px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-size:76px;
+  background:radial-gradient(circle at 50% 30%,hsl(330 85% 68%),hsl(10 70% 38%) 60%,hsl(30 60% 16%));transition:box-shadow .5s}
+#s-fe-pages .mp-card b{position:absolute;left:12px;bottom:10px;font-size:18px}
+#s-fe-pages .mp-btns{position:absolute;left:10px;right:10px;top:312px;height:48px;display:flex;justify-content:center;gap:18px;border-radius:12px;transition:box-shadow .5s}
+#s-fe-pages .mp-btns i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:20px;background:#1d1a27;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#s-fe-pages .mp-title{position:absolute;left:14px;top:52px;font-size:19px;font-weight:800}
+#s-fe-pages .mp-grid{position:absolute;left:12px;right:12px;top:90px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;text-align:center;font-size:13px;opacity:.9}
+#s-fe-pages .mp-grid span{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 4px;border-radius:50%;font-size:26px;background:radial-gradient(circle at 50% 35%,hsl(var(--h) 85% 68%),hsl(calc(var(--h) + 40) 70% 35%))}
+#s-fe-pages .mp-av{position:absolute;left:50%;top:64px;width:92px;height:92px;margin-left:-46px;border-radius:50%;display:grid;place-items:center;font-size:50px;background:radial-gradient(circle at 50% 35%,hsl(210 85% 68%),hsl(250 70% 35%));border:3px solid #fff}
+#s-fe-pages .mp-pn{position:absolute;left:0;right:0;top:168px;text-align:center;font-size:20px;font-weight:800}
+#s-fe-pages .mp-bars{position:absolute;left:22px;right:22px;top:210px;display:flex;flex-direction:column;gap:9px}
+#s-fe-pages .mp-bars i{height:9px;border-radius:5px;background:rgba(255,255,255,.14)} #s-fe-pages .mp-bars i:nth-child(2){width:80%} #s-fe-pages .mp-bars i:nth-child(3){width:60%}
+#s-fe-pages .mp-edit{position:absolute;left:40px;right:40px;top:290px;padding:9px;border-radius:99px;text-align:center;font-size:14px;font-weight:700;background:var(--grad)}
+#s-fe-pages .mp-bub{position:absolute;max-width:70%;padding:8px 11px;border-radius:14px;font-size:13px}
+#s-fe-pages .mp-bub.l{left:12px;background:#2a2635} #s-fe-pages .mp-bub.r{right:12px;background:linear-gradient(120deg,#ff2e7a,#ff7a3d)}
+#s-fe-pages .mp-later{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,16,.55);font-weight:800;font-size:18px}
+#s-fe-pages .mp-later span{padding:6px 14px;border-radius:99px;border:2px dashed rgba(255,255,255,.5)}
+#s-fe-pages .fp-lab{position:absolute;top:452px;width:200px;text-align:center;transition:opacity .5s}
+#s-fe-pages .fp-lab b{display:block;font-size:23px}
+#s-fe-pages .fp-lab small{font-size:16px;color:var(--dim)}
+#s-fe-pages .fp-badge{position:absolute;left:52px;top:-4px;padding:6px 16px;border-radius:99px;background:var(--grad);color:#fff;font-weight:800;font-size:18px;opacity:0;transform:translateY(10px) scale(.8);transition:all .5s var(--spring);z-index:3;white-space:nowrap}
+#s-fe-pages .fp-cap{position:absolute;left:340px;right:0;top:130px;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(30px);transition:all .6s var(--ease);pointer-events:none}
+#s-fe-pages .fp-cap .big{font-size:40px;font-weight:820;letter-spacing:-.02em;line-height:1.15}
+#s-fe-pages .fp-cap .row{gap:14px}
+/* step 1: spotlight discover */
+#s-fe-pages.st1:not(.st2) .mp:not([data-k=disc]){opacity:0;transform:translateX(120px) scale(.9)}
+#s-fe-pages.st1:not(.st2) .fp-lab{opacity:0}
+#s-fe-pages.st1 .fp-badge{opacity:1;transform:none}
+#s-fe-pages.st1:not(.st2) .mp[data-k=disc]{transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--p1) 30%,transparent),var(--shadow)}
+#s-fe-pages.st1:not(.st2) .fp-cap{opacity:1;transform:none}
+/* step 2+: explode */
+#s-fe-pages.st2 .mp:not([data-k=disc]),#s-fe-pages.st2 .fp-lab{opacity:0;transform:translateY(30px) scale(.9);pointer-events:none}
+#s-fe-pages.st2 .fp-badge{opacity:0}
+#s-fe-pages.st2 .mp[data-k=disc]{transform:translateX(-10px) scale(1.2)}
+#s-fe-pages.st2 .mp-nav{box-shadow:0 0 0 2px var(--fe)} #s-fe-pages.st2 .mp-card{box-shadow:0 0 0 3px var(--be)} #s-fe-pages.st2 .mp-btns{box-shadow:0 0 0 2px var(--p1)}
+#s-fe-pages .fp-x{position:absolute;opacity:0;transform:translateX(-140px) scale(.6);transition:all .7s var(--spring)}
+#s-fe-pages.st2 .fp-x{opacity:1;transform:none}
+#s-fe-pages.st2 .fp-x:nth-of-type(2){transition-delay:.12s} #s-fe-pages.st2 .fp-x:nth-of-type(3){transition-delay:.24s}
+#s-fe-pages .fp-box{--t:var(--fe);position:absolute;left:400px;border-radius:14px;border:2px solid var(--t);background:color-mix(in srgb,var(--t) 12%,var(--panel));display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;box-shadow:0 12px 30px color-mix(in srgb,var(--t) 20%,transparent)}
+#s-fe-pages .fp-box.nav{top:58px;height:50px;width:300px;justify-content:space-between;padding:0 16px}
+#s-fe-pages .fp-box.card{--t:var(--be);top:150px;height:222px;width:190px;font-size:80px;flex-direction:column;gap:0}
+#s-fe-pages .fp-box.card small{font-size:16px;font-weight:700;color:var(--text)}
+#s-fe-pages .fp-box.btns{--t:var(--p1);top:423px;height:60px;width:200px;font-size:24px;font-weight:900}
+#s-fe-pages .fp-tag{position:absolute;display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+#s-fe-pages .fp-tag b{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--t)}
+#s-fe-pages .fp-tag small{font-size:17px;color:var(--dim)}
+#s-fe-pages .fp-say{padding:18px 20px;border-radius:20px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+#s-fe-pages .fp-say .hd{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ag)}
+#s-fe-pages .fp-say .ln{font-size:19px;line-height:1.4;padding-left:12px;border-left:4px solid var(--t);color:var(--muted)}
+#s-fe-pages .fp-say .ln b{color:var(--t)}
+#s-fe-pages .fp-wires{position:absolute;left:0;top:0;width:1000px;height:520px;overflow:visible;pointer-events:none;opacity:0;transition:opacity .6s .3s}
+#s-fe-pages.st2 .fp-wires{opacity:1}
+#s-fe-pages .fp-page{position:absolute;left:30px;top:534px;font-size:19px;color:var(--muted);opacity:0;transition:opacity .5s .4s;white-space:nowrap}
+#s-fe-pages.st2 .fp-page{opacity:1}
+#s-fe-pages .fp-tree{position:absolute;left:1000px;right:0;top:40px;display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateX(40px);transition:all .7s var(--ease)}
+#s-fe-pages.st3 .fp-tree{opacity:1;transform:none}
+#s-fe-pages .fp-voc{display:flex;flex-direction:column;gap:10px}
+
+/* ---------- 8. prompt 1 ---------- */
+#s-fe-p1 .p1-grid{display:flex;gap:30px;align-items:flex-start}
+#s-fe-p1 .prompt{flex:1}
+#s-fe-p1 .prompt pre [data-k]{border-radius:5px;transition:background .4s,box-shadow .4s}
+#s-fe-p1[data-st="1"] .prompt pre [data-k="1"],#s-fe-p1[data-st="2"] .prompt pre [data-k="2"],#s-fe-p1[data-st="3"] .prompt pre [data-k="3"],#s-fe-p1[data-st="4"] .prompt pre [data-k="4"]{background:rgba(34,211,238,.22);box-shadow:0 0 0 3px rgba(34,211,238,.22)}
+#s-fe-p1 .p1-side{width:420px;flex:none;display:flex;flex-direction:column;gap:14px}
+#s-fe-p1 .p1-check{padding:18px 20px 8px;border-radius:20px;background:color-mix(in srgb,var(--good) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 40%,transparent);box-shadow:var(--shadow)}
+#s-fe-p1 .p1-hd{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--good);margin-bottom:6px}
+#s-fe-p1 .p1-ci{display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.4;padding:13px 8px;border-top:1px dashed var(--line2);border-radius:10px;transition:background .4s}
+#s-fe-p1 .p1-ci .bx{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px;transition:all .4s var(--spring);margin-top:1px}
+#s-fe-p1 .p1-ci.ok .bx{background:var(--good);border-color:var(--good)} #s-fe-p1 .p1-ci.ok .bx::after{content:"✓"}
+#s-fe-p1 .p1-ci.now{background:color-mix(in srgb,var(--good) 14%,transparent)}
+#s-fe-p1 .p1-ci.now .bx{transform:scale(1.2)}
+#s-fe-p1 .p1-fix{padding:16px 20px;border-radius:20px;background:var(--code-bg);border:1px solid color-mix(in srgb,var(--db) 50%,transparent);color:#ececf6;opacity:.35;transform:scale(.97);transition:all .5s var(--spring)}
+#s-fe-p1 .p1-fix .p1-hd{color:#fcd34d}
+#s-fe-p1 .p1-fix .tx{font-size:20px;line-height:1.45}
+#s-fe-p1.st4 .p1-fix{opacity:1;transform:none;box-shadow:0 0 0 6px color-mix(in srgb,var(--db) 18%,transparent),var(--shadow)}
+
+/* ---------- 9. watch the agent ---------- */
+#s-fe-watch .fw-track{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0 14px}
+#s-fe-watch .fw-line{position:absolute;left:8.33%;right:8.33%;top:26px;height:4px;border-radius:2px;background:var(--line2)}
+#s-fe-watch .fw-line i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,var(--ag),var(--fe));transition:width .7s var(--ease)}
+#s-fe-watch .fw-n{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px;font-weight:700;color:var(--dim);transition:color .4s}
+#s-fe-watch .fw-n span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--panel2);border:2px solid var(--line2);transition:all .45s var(--spring)}
+#s-fe-watch .fw-n.done{color:var(--muted)} #s-fe-watch .fw-n.done span{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--panel))}
+#s-fe-watch .fw-n.now{color:var(--text)} #s-fe-watch .fw-n.now span{border-color:var(--ag);background:color-mix(in srgb,var(--ag) 20%,var(--panel));transform:scale(1.18);box-shadow:0 0 0 7px color-mix(in srgb,var(--ag) 16%,transparent)}
+#s-fe-watch .fw-view{position:relative;height:420px}
+#s-fe-watch .fw-v{position:absolute;inset:0;display:flex;gap:34px;align-items:stretch;opacity:0;transform:translateY(20px);transition:opacity .45s var(--ease),transform .55s var(--ease);pointer-events:none}
+#s-fe-watch .fw-v.on{opacity:1;transform:none;pointer-events:auto}
+#s-fe-watch .fw-art{width:820px;flex:none;display:flex;flex-direction:column;position:relative}
+#s-fe-watch .fw-art>.body{flex:1;position:relative;padding:18px 22px;overflow:hidden}
+#s-fe-watch .fw-cap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#s-fe-watch .fw-you{align-self:flex-start}
+#s-fe-watch .fw-bg{opacity:.5}
+#s-fe-watch .files .ed.fw-bg{font-size:14px}
+#s-fe-watch .fw-term.fw-bg{font-size:15px}
+#s-fe-watch .fw-art{position:relative}
+#s-fe-watch .fw-pill{position:absolute;right:18px;bottom:16px;padding:8px 16px;border-radius:99px;font-size:17px;font-weight:750;background:var(--panel);color:var(--text);border:1px solid var(--line2);box-shadow:var(--shadow);z-index:4}
+#s-fe-watch .fw-cap h3{font-size:36px}
+#s-fe-watch .fw-cap p{font-size:22px;color:var(--muted);line-height:1.4}
+#s-fe-watch .fw-chat{width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px;justify-content:center}
+#s-fe-watch .fw-chat .me{align-self:flex-end;max-width:640px;padding:16px 20px;border-radius:20px 20px 6px 20px;background:color-mix(in srgb,var(--ag) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--ag) 35%,transparent);font-size:19px;line-height:1.45}
+#s-fe-watch .fw-chat .ai{align-self:flex-start;padding:14px 20px;border-radius:20px 20px 20px 6px;background:var(--panel);border:1px solid var(--line2);font-size:20px;display:flex;align-items:center;gap:12px}
+#s-fe-watch .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ag);margin-left:5px;animation:blink 1.2s infinite}
+#s-fe-watch .dots i:nth-child(2){animation-delay:.2s} #s-fe-watch .dots i:nth-child(3){animation-delay:.4s}
+#s-fe-watch .tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#s-fe-watch .tasks li{display:flex;align-items:center;gap:14px;font-size:21px;padding:8px 12px;border-radius:12px;transition:background .3s}
+#s-fe-watch .tasks li .b{width:28px;height:28px;border-radius:8px;border:2px solid var(--line2);display:grid;place-items:center;font-weight:900;color:#fff;flex:none;transition:all .35s var(--spring)}
+#s-fe-watch .tasks li.cur{background:color-mix(in srgb,var(--ag) 12%,transparent)}
+#s-fe-watch .tasks li.cur .b{border-color:var(--ag);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+#s-fe-watch .tasks li.ok .b{background:var(--good);border-color:var(--good)} #s-fe-watch .tasks li.ok .b::after{content:"✓"}
+#s-fe-watch .tasks li.ok{color:var(--muted)}
+#s-fe-watch .plan h5{margin:8px 0 2px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#s-fe-watch .plan div{font-size:19px;line-height:1.5}
+#s-fe-watch .plan .fl{font:500 17px/1.6 var(--mono)} #s-fe-watch .plan .fl em{font-style:normal;color:var(--good);font-weight:700;margin-right:6px}
+#s-fe-watch .pbtns{position:absolute;right:22px;bottom:18px;display:flex;gap:10px}
+#s-fe-watch .pbtns span{padding:11px 20px;border-radius:12px;font-size:18px;font-weight:750;border:1px solid var(--line2);background:var(--panel2)}
+#s-fe-watch .pbtns .pro{background:var(--ag);color:#fff;border-color:transparent;transition:transform .2s}
+#s-fe-watch .pbtns .pro.press{transform:scale(.9)}
+#s-fe-watch .toast{position:absolute;right:22px;top:18px;transform:translateY(-10px) scale(.7);padding:14px 26px;border-radius:16px;background:var(--good);color:#fff;font-weight:800;font-size:22px;opacity:0;transition:all .45s var(--spring);box-shadow:var(--shadow);white-space:nowrap}
+#s-fe-watch .toast.on{opacity:1;transform:none}
+#s-fe-watch .fcur{position:absolute;font-size:34px;z-index:5;transition:transform .9s var(--ease);left:0;top:0;pointer-events:none}
+#s-fe-watch .files{display:flex;gap:0;height:100%}
+#s-fe-watch .files .tree{width:250px;padding:14px 16px;font:500 17px/1.7 var(--mono);border-right:1px solid var(--line);color:var(--muted)}
+#s-fe-watch .files .tree div{opacity:.0;transform:translateX(-10px);transition:all .35s var(--ease);white-space:nowrap}
+#s-fe-watch .files .tree div.on{opacity:1;transform:none}
+#s-fe-watch .files .tree div em{font-style:normal;color:var(--good);font-weight:800;margin-right:4px}
+#s-fe-watch .files .ed{flex:1;background:var(--code-bg);margin:0;border-radius:0;box-shadow:none;border:0;font-size:17px;padding:16px 18px;white-space:pre}
+#s-fe-watch .fw-term{flex:1;margin:0;border-radius:0;border:0;font-size:19px;white-space:pre-wrap}
+#s-fe-watch .burl{margin-left:12px;flex:1;padding:4px 12px;border-radius:8px;background:var(--panel);font:500 16px var(--mono);color:var(--muted)}
+#s-fe-watch .bpage{position:absolute;inset:8px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#17121f,#0c0b12);box-shadow:inset 0 0 0 3px #3b82f6;color:#fff}
+#s-fe-watch .bpage .flag{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#3b82f6;color:#fff;font-size:14px;font-weight:700;padding:4px 14px;border-radius:0 0 10px 10px;z-index:6;white-space:nowrap}
+#s-fe-watch .bnav{display:flex;align-items:center;gap:22px;padding:14px 22px;font-size:16px;color:#bbb}
+#s-fe-watch .bnav .lg{font-weight:850;font-size:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
+#s-fe-watch .bnav .act{color:#fff;font-weight:700}
+#s-fe-watch .bstack{position:absolute;left:50%;top:54px;width:176px;height:222px;margin-left:-88px}
+#s-fe-watch .bstack .sd-card{cursor:default}
+#s-fe-watch .bstack .sd-emoji{font-size:84px;margin-top:18px}
+#s-fe-watch .bstack .sd-info{padding:40px 12px 10px}
+#s-fe-watch .bstack .sd-name{font-size:20px} #s-fe-watch .bstack .sd-bio{display:none} #s-fe-watch .bstack .sd-tags{display:none}
+#s-fe-watch .bbtns{position:absolute;left:50%;top:286px;transform:translateX(-50%);display:flex;gap:18px}
+#s-fe-watch .bbtns i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;background:#1d1a27;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#s-fe-watch .bbtns .n{color:#ff5d73} #s-fe-watch .bbtns .l{color:#3ee0a0}
+#s-fe-watch .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+#s-fe-watch .flash.go{animation:fwFlash .5s ease-out}
+@keyframes fwFlash{0%{opacity:.8}100%{opacity:0}}
+#s-fe-watch .walk{display:flex;gap:22px;height:100%}
+#s-fe-watch .walk .shot{width:220px;flex:none;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(180deg,#17121f,#0c0b12);border:2px solid var(--line2);transform:rotate(-2deg);box-shadow:var(--shadow)}
+#s-fe-watch .walk .shot .shot-c{position:absolute;inset:44px 14px 60px}
+#s-fe-watch .walk .shot .sd-card{cursor:default}
+#s-fe-watch .walk .shot .sd-emoji{font-size:80px;margin-top:20px} #s-fe-watch .walk .shot .sd-info{padding:30px 10px 8px}
+#s-fe-watch .walk .shot .sd-name{font-size:19px} #s-fe-watch .walk .shot .sd-bio,#s-fe-watch .walk .shot .sd-tags,#s-fe-watch .walk .shot .stamp{display:none}
+#s-fe-watch .walk .shot .lg{position:absolute;left:14px;top:12px;font-weight:850;font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s-fe-watch .walk .shot .bt{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:18px;color:#fff}
+#s-fe-watch .walk .chk{flex:1;display:flex;flex-direction:column;gap:10px}
+#s-fe-watch .walk .chk h4{font-size:22px}
+#s-fe-watch .walk .chk div{font-size:19px;display:flex;gap:10px;align-items:center;opacity:0;transform:translateX(16px);transition:all .4s var(--ease)}
+#s-fe-watch .walk .chk div.on{opacity:1;transform:none}
+#s-fe-watch .walk .chk div::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;flex:none}
+
+/* ---------- 10. prompt 2 + live phone ---------- */
+#s-fe-p2 .p2-grid{position:absolute;inset:118px 110px 78px;display:flex;gap:36px}
+#s-fe-p2 .p2-left{width:660px;flex:none;display:flex;flex-direction:column}
+#s-fe-p2 .p2-left .prompt{margin-top:4px;flex:none}
+#s-fe-p2 .prompt.sm pre{font-size:17px;padding:14px 18px 16px}
+#s-fe-p2 .fx-row{grid-template-columns:1.25fr 1fr}
+.agx .fx-row{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin-top:14px}
+.agx .fx-ck{padding:12px 16px 8px;border-radius:18px;background:color-mix(in srgb,var(--good) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 40%,transparent)}
+.agx .fx-hd{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--good);margin-bottom:4px}
+.agx .fx-ci{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.35;padding:5px 6px;border-radius:9px;transition:background .4s}
+.agx .fx-ci::before{content:"";width:18px;height:18px;flex:none;margin-top:1px;border-radius:50%;border:2px solid var(--line2);transition:all .35s var(--spring)}
+.agx .fx-ci.ok::before{content:"✓";display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;background:var(--good);border-color:var(--good)}
+.agx .fx-ci.now{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.agx .fx-fix{padding:12px 16px;border-radius:18px;background:var(--code-bg);border:1px solid color-mix(in srgb,var(--db) 50%,transparent);color:#ececf6}
+.agx .fx-fix .fx-hd{color:#fcd34d}
+.agx .fx-fix .tx{font-size:17px;line-height:1.45}
+#s-fe-p2 .p2-mid{width:310px;flex:none;display:flex;flex-direction:column;gap:12px;padding-top:122px}
+#s-fe-p2 .p2-c{--t:var(--fe);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid color-mix(in srgb,var(--t) 40%,transparent)}
+#s-fe-p2 .p2-c .n{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font:800 15px var(--mono);background:var(--t);color:#0a0a12}
+#s-fe-p2 .p2-c b{display:block;font-size:19px;line-height:1.2}
+#s-fe-p2 .p2-c small{font-size:16px;color:var(--dim)}
+#s-fe-p2 .p2-c.on:not(.passed){box-shadow:0 0 0 4px color-mix(in srgb,var(--t) 22%,transparent);background:color-mix(in srgb,var(--t) 12%,var(--panel))}
+#s-fe-p2 .p2-c.on.passed{opacity:.55}
+#s-fe-p2 .p2-hint{font-size:17px;color:var(--dim);margin-top:4px;padding-left:4px}
+#s-fe-p2 .p2-pw{position:relative;flex:none}
+#s-fe-p2 .p2-th{position:absolute;top:104px;bottom:104px;width:0;border-left:3px dashed var(--db);opacity:0;transition:opacity .5s;z-index:30;pointer-events:none}
+#s-fe-p2 .p2-th span{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:800 14px var(--mono);color:#0a0a12;background:var(--db);padding:3px 8px;border-radius:8px;white-space:nowrap}
+#s-fe-p2 .p2-th.l{left:50px} #s-fe-p2 .p2-th.r{left:290px}
+#s-fe-p2.thr .p2-th{opacity:1}
+#s-fe-p2 .p2-hand{position:absolute;left:150px;top:330px;font-size:46px;z-index:31;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+#s-fe-p2 .p2-hand.on{opacity:1}
+#s-fe-p2 .p2-msg{position:absolute;left:50%;top:60px;transform:translateX(-50%) scale(.8);padding:6px 14px;border-radius:99px;font-weight:800;font-size:16px;background:var(--db);color:#0a0a12;opacity:0;transition:all .35s var(--spring);z-index:32;white-space:nowrap}
+#s-fe-p2 .p2-msg.on{opacity:1;transform:translateX(-50%)}
+#s-fe-p2 .sd-card.peek{box-shadow:0 0 0 4px var(--fe),0 0 40px var(--fe)}
+
+/* ---------- 11. prompt 3 ---------- */
+#s-fe-p3 .p3-grid{position:absolute;inset:118px 110px 78px;display:flex;gap:40px}
+#s-fe-p3 .p3-left{width:760px;flex:none;display:flex;flex-direction:column}
+#s-fe-p3 .p3-br{flex:1;display:flex;flex-direction:column;margin-top:30px}
+#s-fe-p3 .burl{margin-left:12px;flex:1;padding:4px 12px;border-radius:8px;background:var(--panel);font:500 16px var(--mono);color:var(--muted)}
+#s-fe-p3 .burl b{color:var(--fe)}
+#s-fe-p3 .p3-app{position:relative;flex:1;overflow:hidden;background:linear-gradient(180deg,#17121f,#0c0b12);color:#fff}
+#s-fe-p3 .p3-nav{display:flex;align-items:center;gap:22px;padding:16px 22px;font-size:17px;color:#aaa;border-bottom:1px solid rgba(255,255,255,.08)}
+#s-fe-p3 .p3-nav .lg{font-weight:850;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
+#s-fe-p3 .p3-nav span{padding-bottom:4px;border-bottom:3px solid transparent;transition:all .3s}
+#s-fe-p3 .p3-nav span.act{color:#fff;font-weight:700;border-color:#ff2e7a}
+#s-fe-p3 .p3-pg{position:absolute;left:0;right:0;top:62px;bottom:0;opacity:0;transform:translateY(16px);transition:all .45s var(--ease);pointer-events:none}
+#s-fe-p3 .p3-pg.on{opacity:1;transform:none;pointer-events:auto}
+#s-fe-p3 .p3-stack{position:absolute;left:50%;top:26px;width:250px;height:340px;margin-left:-125px}
+#s-fe-p3 .p3-stack .sd-card{cursor:default}
+#s-fe-p3 .p3-btns{position:absolute;left:50%;top:386px;transform:translateX(-50%);display:flex;gap:20px}
+#s-fe-p3 .p3-btns i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:24px;background:#1d1a27;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .2s}
+#s-fe-p3 .p3-btns .n{color:#ff5d73} #s-fe-p3 .p3-btns .l{color:#3ee0a0}
+#s-fe-p3 .p3-btns .l.press{transform:scale(.85)}
+#s-fe-p3 .p3-even{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:15px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:#ddd}
+#s-fe-p3 .p3-h{padding:22px 24px 6px;font-size:26px;font-weight:850}
+#s-fe-p3 .p3-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:12px 24px}
+#s-fe-p3 .p3-tile{border-radius:16px;overflow:hidden;background:#1d1a27;opacity:0;transform:scale(.6);transition:all .5s var(--spring)}
+#s-fe-p3 .p3-pg.on .p3-tile{opacity:1;transform:none}
+#s-fe-p3 .p3-tile .ph{height:110px;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle at 50% 30%,hsl(var(--h) 85% 68%),hsl(calc(var(--h) + 40) 70% 38%) 60%,hsl(calc(var(--h) + 60) 60% 16%))}
+#s-fe-p3 .p3-tile div:last-child{padding:8px 10px;font-weight:750;font-size:17px}
+#s-fe-p3 .p3-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;text-align:center}
+#s-fe-p3 .p3-empty .e{font-size:110px}
+#s-fe-p3 .p3-empty h4{font-size:30px}
+#s-fe-p3 .p3-empty p{color:#aaa;font-size:18px}
+#s-fe-p3 .p3-empty span{padding:12px 24px;border-radius:99px;background:var(--grad);font-weight:800;font-size:18px}
+#s-fe-p3 .p3-cur{position:absolute;left:0;top:0;font-size:34px;z-index:50;pointer-events:none;transition:transform .8s var(--ease)}
+
+/* ---------- 12. checkpoint ---------- */
+#s-fe-check .fc-q{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+#s-fe-check .quiz{padding:20px 22px;border-radius:22px;background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid var(--line)}
+#s-fe-check .quiz .q{font-size:27px}
+#s-fe-check .quiz .opts{gap:10px}
+#s-fe-check .quiz .opt{font-size:19px;padding:13px 16px}
+#s-fe-check .quiz .why{font-size:17px;padding:10px 14px}
+#s-fe-check .fc-h{display:flex;align-items:center;gap:14px;margin:22px 0 12px}
+#s-fe-check .fc-h h4{font-size:24px}
+#s-fe-check .fc-hic{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:20px}
+#s-fe-check .fc-hic .card{padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+#s-fe-check .fc-hic .em{font-size:36px;line-height:1}
+#s-fe-check .fc-hic .tt{display:block;font-size:20px;font-weight:750;margin-bottom:4px}
+#s-fe-check .fc-hic span{font-size:17px;color:var(--muted);line-height:1.4}
+#s-fe-check .fc-hic code{font:600 15px var(--mono);color:var(--fe)}
+</style>
+
+<!-- 6 ─────────────────────────────── Divider -->
+<section class="slide divider fe" id="s-fe-div" data-title="Phase 1 · Frontend" data-phase="frontend">
+  <div class="bignum">1</div>
+  <div class="fd-cards a fadein" style="--d:.35s"><div class="fd-c">🧗🏽</div><div class="fd-c">👩🏽‍🎨</div><div class="fd-c">👩🏽‍💻<span class="st">LIKE</span></div></div>
+  <div class="dk a">Phase 1</div>
+  <h1 class="a" style="--d:.08s">Frontend</h1>
+  <p class="lead a" style="--d:.18s">The part you can <b>see and touch</b> — screens, buttons, the swipe.</p>
+  <div class="fd-chips">
+    <span class="chip fe a pop" style="--d:.45s">⚛️ React</span>
+    <span class="chip ag a pop" style="--d:.55s">⚡ Vite</span>
+    <span class="chip pk a pop" style="--d:.65s">🎨 Tailwind</span>
+  </div>
+  <div class="getbox a" style="--d:.3s">🎁 <span>By the end: <b>a swipeable card deck running in your browser</b> (with fake data).</span></div>
+  <aside class="notes">
+    <b>Phase 1 — three prompts, about 14 minutes of building</b> (P1 5 · P2 5 · P3 4 min). The frontend is everything the user sees and touches: the screens, the buttons, the swipe.
+    We use <b>React</b> (builds the screen from small pieces called components), <b>Vite</b> (a fast dev server) and <b>Tailwind</b> (styling with short class names). You don't need to know them. The agent does. Your job is to describe what you want and check the result.
+    By the end of this phase: a card deck you can swipe, running at localhost:5173, with fake people.
+  </aside>
+</section>
+
+<!-- 7 ─────────────────────────────── Which page first -->
+<section class="slide agx" id="s-fe-pages" data-title="Which page do we build first?" data-phase="frontend" data-steps="3">
+  <div class="kicker fe a">Phase 1 · Frontend</div>
+  <h2 class="a" style="--d:.05s">Which page do we build <span class="t-fe">first?</span></h2>
+  <div class="fp-stage">
+    <div class="fp-badge">❤️ Start here</div>
+    <div class="fp-in a" style="--d:.1s"><div class="mp" data-k="disc"><div class="scr">
+      <div class="mp-nav"><span>👤</span><span class="mp-logo">⚡spark</span><span>💬</span></div>
+      <div class="mp-card">👩🏽‍💻<b>Priya 22</b></div>
+      <div class="mp-btns"><i style="color:#ff5d73">✕</i><i style="color:#3ee0a0">♥</i></div>
+    </div></div></div>
+    <div class="fp-in a" style="--d:.18s"><div class="mp" data-k="match"><div class="scr">
+      <div class="mp-nav"><span>←</span><span class="mp-logo">⚡spark</span><span></span></div>
+      <div class="mp-title">Matches</div>
+      <div class="mp-grid"><div><span style="--h:330">👩🏽‍💻</span>Priya</div><div><span style="--h:190">🧗🏽</span>Kabir</div><div><span style="--h:150">👩🏽‍🔬</span>Meera</div><div><span style="--h:18">👨🏽‍🍳</span>Aarav</div><div><span style="--h:268">👩🏽‍🎨</span>Ananya</div><div><span style="--h:42">🧑🏽‍🎤</span>Rohan</div></div>
+    </div></div></div>
+    <div class="fp-in a" style="--d:.26s"><div class="mp" data-k="prof"><div class="scr">
+      <div class="mp-nav"><span>←</span><span class="mp-logo">⚡spark</span><span>⚙️</span></div>
+      <div class="mp-av">🙂</div><div class="mp-pn">You, 21</div>
+      <div class="mp-bars"><i></i><i></i><i></i></div><div class="mp-edit">Edit profile</div>
+    </div></div></div>
+    <div class="fp-in a" style="--d:.34s"><div class="mp" data-k="chat"><div class="scr">
+      <div class="mp-nav"><span>←</span><span>Priya</span><span>⋯</span></div>
+      <div class="mp-bub l" style="top:60px">hey! 👋</div><div class="mp-bub r" style="top:100px">chai or coffee?</div><div class="mp-bub l" style="top:140px">filter coffee ☕</div>
+      <div class="mp-later"><span>later</span></div>
+    </div></div></div>
+    <div class="fp-in a" style="--d:.2s"><div class="fp-lab" data-k="disc" style="left:40px"><b>Discover</b><small>swipe cards</small></div></div>
+    <div class="fp-in a" style="--d:.28s"><div class="fp-lab" data-k="match" style="left:413px"><b>Matches</b><small>who liked you back</small></div></div>
+    <div class="fp-in a" style="--d:.36s"><div class="fp-lab" data-k="prof" style="left:786px"><b>Profile</b><small>your photo &amp; bio</small></div></div>
+    <div class="fp-in a" style="--d:.44s"><div class="fp-lab" data-k="chat" style="left:1160px"><b>Chat</b><small>bonus, later</small></div></div>
+    <div class="fp-cap">
+      <div class="big">The <span class="grad">heart</span> of the app —<br>people spend <span class="t-fe">90%</span> of their time here.</div>
+      <div class="row"><span class="chip db">🧪 Fake data first</span><span class="chip">→</span><span class="chip good">🌐 Real data later</span></div>
+    </div>
+    <!-- exploded components -->
+    <svg class="fp-wires" viewBox="0 0 1000 520">
+      <path class="wire lit" style="--t:var(--fe)" d="M276 83 H394"/>
+      <path class="wire lit" style="--t:var(--be)" d="M276 261 H394"/>
+      <path class="wire lit" style="--t:var(--p1)" d="M276 453 H394"/>
+    </svg>
+    <div class="fp-x"><div class="fp-box nav"><span>👤</span><span class="mp-logo">⚡spark</span><span>💬</span></div><div class="fp-tag" style="--t:var(--fe);left:720px;top:52px"><b>Top bar</b><small>logo + Discover / Matches links</small></div></div>
+    <div class="fp-x"><div class="fp-box card">👩🏽‍💻<small>name · age · city</small></div><div class="fp-tag" style="--t:var(--be);left:612px;top:234px"><b>Profile card</b><small>photo, name, age, city, bio</small></div></div>
+    <div class="fp-x"><div class="fp-box btns"><span style="color:#ff5d73">✕</span><span style="color:#3ee0a0">♥</span></div><div class="fp-tag" style="--t:var(--p1);left:622px;top:426px"><b>Like / Pass buttons</b><small>✕ = pass · ♥ = like</small></div></div>
+    <div class="fp-page">📱 A screen = a few <b>parts</b>. Name each part in your prompt.</div>
+    <div class="fp-tree">
+      <div class="fp-say"><div class="hd">🗣️ Say it in your prompt</div>
+        <div class="ln" style="--t:var(--fe)">“A <b>top bar</b> with the logo ‘spark’…”</div>
+        <div class="ln" style="--t:var(--be)">“ONE <b>profile card</b> at a time: photo, name, age, city…”</div>
+        <div class="ln" style="--t:var(--p1)">“Two round <b>buttons</b>, ✕ and ♥…”</div>
+      </div>
+      <div class="fp-voc">
+        <span class="chip ag">🤖 the agent builds each part</span>
+        <span class="chip good">👀 you check each part</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Before writing a prompt, decide <b>what to build first</b>. A dating app has a few screens: Discover, Matches, Profile, maybe Chat later. Press →: we start with <b>Discover</b>. It's the heart of the app, where people spend almost all their time.
+    And we start with <b>fake people</b>, so we can see the screen working before there's a server.
+    Press → again: every screen is made of a few <b>parts</b>: a top bar, a profile card, like/pass buttons. Press → once more: if you name those parts in plain words in your prompt, the agent builds each one and you can check each one. No code needed, just clear words. ~2 min.
+  </aside>
+</section>
+
+<!-- 8 ─────────────────────────────── Prompt 1 -->
+<section class="slide agx" id="s-fe-p1" data-title="Prompt 1 · Scaffold the frontend" data-phase="frontend" data-steps="4">
+  <div class="kicker fe a">Phase 1 · Frontend · Prompt 1 of 7</div>
+  <h2 class="a" style="--d:.05s">Prompt 1 · <span class="grad">Scaffold</span> the frontend</h2>
+  <div class="p1-grid">
+    <div class="prompt sm a" style="--d:.1s" data-label="Prompt 1 · Scaffold the frontend" data-mode="Planning"><pre>You are helping me build "Spark", a simple Tinder-style dating app, for a beginner workshop.
+
+Create the FRONTEND only, in a folder called <span class="hl">/client</span>:
+- <span class="hl">React + Vite + Tailwind CSS</span>. JavaScript, not TypeScript.
+- A <span data-k="1">top navbar with the logo "spark" and two links: Discover and Matches</span>.
+- The Discover page shows <span data-k="2">ONE profile card at a time, centred, phone-sized</span>.
+- <span data-k="2">Each card: a big photo, name, age, city, a one-line bio and 3 interest tags</span>.
+- Use 8 fake profiles from <span class="hd">src/data/profiles.js</span> (Indian names, photos from https://randomuser.me/api/portraits).
+- Under the card: <span data-k="3">two round buttons, ✕ (pass) and ♥ (like), that move to the next card</span>.
+
+Keep the code simple and well commented — my students are beginners.
+<span class="hg" data-k="4">When done, run the dev server and open it in the browser to check it works.</span></pre></div>
+    <div class="p1-side a slider" style="--d:.25s">
+      <div class="p1-check"><div class="p1-hd">✅ Check it in the browser</div>
+        <div class="p1-ci" data-k="1"><span class="bx"></span><span>Top bar: <b>“spark”</b> logo + Discover / Matches</span></div>
+        <div class="p1-ci" data-k="2"><span class="bx"></span><span><b>One centred card</b>: photo, name, age, city, bio, 3 tags</span></div>
+        <div class="p1-ci" data-k="3"><span class="bx"></span><span><b>✕ and ♥</b> show the next person</span></div>
+      </div>
+      <div class="p1-fix"><div class="p1-hd">🔧 If not, say:</div><div class="tx">“The card is not centred and the photo is cut off. Fix it and check in the browser.”</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>Build time: ~5 min.</b> Copy this prompt (Copy button, top right), paste it into the agent panel, make sure <b>Planning</b> mode is on, press Enter.
+    Notice the shape: goal, context (beginners), stack, a list of features, and the last line tells the agent to <b>check its own work in the browser</b>.
+    Press → three times: each press highlights one part of the prompt and the thing you should <b>see</b> in the browser when it's done. Fourth →: if something looks wrong, don't touch the code. <b>Describe what you see</b> and ask it to fix and re-check.
+    Stuck? Compare with the reference app in <b>spark-app/</b>.
+  </aside>
+</section>
+
+<!-- 9 ─────────────────────────────── Watch the agent work -->
+<section class="slide agx" id="s-fe-watch" data-title="Watch the agent work" data-phase="frontend" data-steps="6">
+  <div class="kicker ag a">Phase 1 · Frontend · after Prompt 1</div>
+  <h2 class="a" style="--d:.05s">The <span class="t-ag">agent</span> works. <span class="grad">You</span> steer.</h2>
+  <div class="fw-track a" style="--d:.1s">
+    <div class="fw-line"><i></i></div>
+    <div class="fw-n"><span>📋</span>Read tasks</div>
+    <div class="fw-n"><span>📐</span>Approve plan</div>
+    <div class="fw-n"><span>👀</span>Watch it build</div>
+    <div class="fw-n"><span>⏳</span>Let it run</div>
+    <div class="fw-n"><span>🌐</span>Its browser check</div>
+    <div class="fw-n"><span>✅</span>Review &amp; check</div>
+  </div>
+  <div class="fw-view a" style="--d:.15s">
+    <!-- v0 -->
+    <div class="fw-v" data-v="0"><div class="fw-chat">
+      <div class="me">You are helping me build "Spark", a simple Tinder-style dating app, for a beginner workshop. Create the FRONTEND only… <b>↵</b></div>
+      <div class="ai"><span class="chip ag sm">🧠 Planning</span>Thinking<span class="dots"><i></i><i></i><i></i></span></div>
+      <p class="tiny" style="text-align:center;margin-top:10px">press → to follow along</p>
+    </div></div>
+    <!-- v1 task list -->
+    <div class="fw-v" data-v="1">
+      <div class="win fw-art"><div class="bar"><i></i><i></i><i></i><span>📋 Task · Build Spark frontend</span></div>
+        <div class="body"><ul class="tasks">
+          <li><span class="b"></span>Scaffold React + Vite app in /client</li>
+          <li><span class="b"></span>Set up Tailwind CSS</li>
+          <li><span class="b"></span>Create 8 fake profiles</li>
+          <li><span class="b"></span>Build Navbar + ProfileCard</li>
+          <li><span class="b"></span>Add ✕ and ♥ buttons</li>
+          <li><span class="b"></span>Run dev server &amp; verify in browser</li>
+        </ul></div></div>
+      <div class="fw-cap"><span class="chip pk sm fw-you">👤 Your job</span><h3>📋 Read the task list</h3><p>Does it match what you asked for? Something missing? <b>Say so</b> in the chat.</p></div>
+    </div>
+    <!-- v2 plan -->
+    <div class="fw-v" data-v="2">
+      <div class="win fw-art"><div class="bar"><i></i><i></i><i></i><span>📐 Implementation plan</span></div>
+        <div class="body plan">
+          <h5>Stack</h5><div>React + Vite + Tailwind · JavaScript · folder <code>/client</code></div>
+          <h5>Files</h5>
+          <div class="fl"><em>[NEW]</em>src/components/Navbar.jsx</div>
+          <div class="fl"><em>[NEW]</em>src/components/ProfileCard.jsx</div>
+          <div class="fl"><em>[NEW]</em>src/data/profiles.js</div>
+          <h5>Verification</h5><div>Open localhost:5173 and click ✕ / ♥</div>
+          <div class="pbtns"><span>💬 Comment</span><span class="pro">Proceed ▶</span></div>
+          <div class="toast">✓ Approved — building…</div>
+          <div class="fcur">👆</div>
+        </div></div>
+      <div class="fw-cap"><span class="chip pk sm fw-you">👤 Your job</span><h3>📐 Approve or comment</h3><p>Something off? <b>Comment</b> on that line, like a Google Doc. Looks good? <b>Proceed</b>.</p></div>
+    </div>
+    <!-- v3 files -->
+    <div class="fw-v" data-v="3">
+      <div class="win fw-art"><div class="bar"><i></i><i></i><i></i><span>Editor · ProfileCard.jsx</span></div>
+        <div class="body" style="padding:0"><div class="files">
+          <div class="tree"><div>📁 client/src</div><div><em>+</em>main.jsx</div><div><em>+</em>App.jsx</div><div><em>+</em>index.css</div><div><em>+</em>components/</div><div>&nbsp;&nbsp;<em>+</em>Navbar.jsx</div><div>&nbsp;&nbsp;<em>+</em>ProfileCard.jsx</div><div><em>+</em>data/profiles.js</div></div>
+          <pre class="code ed fw-bg"></pre><span class="fw-pill">🙈 no need to read this</span>
+        </div></div></div>
+      <div class="fw-cap"><span class="chip pk sm fw-you">👤 Your job</span><h3>👀 Watch it build</h3><p>Files appear on their own. <b>You don't need to read the code.</b></p></div>
+    </div>
+    <!-- v4 terminal -->
+    <div class="fw-v" data-v="4">
+      <div class="win fw-art"><div class="bar"><i></i><i></i><i></i><span>Terminal · run by the agent</span></div>
+        <pre class="term fw-term fw-bg"></pre><span class="fw-pill">⏳ wait for the localhost:5173 link</span></div>
+      <div class="fw-cap"><span class="chip pk sm fw-you">👤 Your job</span><h3>⏳ Let it run</h3><p>It installs and starts the app by itself. Just wait for the <b class="t-good">localhost</b> link.</p></div>
+    </div>
+    <!-- v5 browser -->
+    <div class="fw-v" data-v="5">
+      <div class="win fw-art"><div class="bar"><i></i><i></i><i></i><span class="burl">localhost:5173</span></div>
+        <div class="body" style="padding:0"><div class="bpage"><span class="flag">🤖 Agent is controlling this browser</span>
+          <div class="bnav"><span class="lg">⚡spark</span><span class="act">Discover</span><span>Matches</span></div>
+          <div class="bstack"></div>
+          <div class="bbtns"><i class="n">✕</i><i class="l">♥</i></div>
+          <div class="fcur">👆</div><div class="flash"></div>
+        </div></div></div>
+      <div class="fw-cap"><span class="chip pk sm fw-you">👤 Your job</span><h3>🌐 Watch its browser check</h3><p>It opens Chrome, clicks ♥ like a user and takes screenshots 📸</p></div>
+    </div>
+    <!-- v6 walkthrough -->
+    <div class="fw-v" data-v="6">
+      <div class="win fw-art"><div class="bar"><i></i><i></i><i></i><span>🎬 Walkthrough</span></div>
+        <div class="body"><div class="walk">
+          <div class="shot"><span class="lg">⚡spark</span><div class="shot-c"></div><div class="bt"><span style="color:#ff5d73">✕</span><span style="color:#3ee0a0">♥</span></div></div>
+          <div class="chk"><h4>What I built &amp; checked</h4>
+            <div>Navbar with “spark” logo + 2 links</div><div>Card: photo, name, age, city, bio, tags</div><div>✕ and ♥ move to the next card</div><div>8 fake profiles load from profiles.js</div>
+            <span class="chip ag sm" style="align-self:flex-start;margin-top:6px">▶ browser recording attached</span></div>
+        </div></div></div>
+      <div class="fw-cap"><span class="chip pk sm fw-you">👤 Your job</span><h3>✅ Review, then check yourself</h3><p>Read the walkthrough, then <b>open localhost:5173 and click around</b>. Wrong? Say what you see.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    While the class waits for their agents, show what's on their screens and <b>what their job is</b> at each stage. Press →:
+    <b>1</b> read the task list: does it match what you asked? <b>2</b> read the plan; comment if something's off, otherwise click <b>Proceed</b>. <b>3</b> watch it build. No need to read the code. <b>4</b> let it install and start the app; wait for the localhost link.
+    <b>5</b> watch it test the app in its own browser. <b>6</b> read the walkthrough, then <b>open the app yourself and click around</b>. The agent saying "done" is not enough. If something's wrong, describe what you see.
+  </aside>
+</section>
+
+<!-- 10 ─────────────────────────────── Prompt 2 + live phone -->
+<section class="slide agx" id="s-fe-p2" data-title="Prompt 2 · Make it swipe" data-phase="frontend">
+  <div class="p2-grid">
+    <div class="p2-left">
+      <div><div class="kicker fe a">Phase 1 · Frontend · Prompt 2 of 7</div></div>
+      <h2 class="a" style="--d:.05s">Prompt 2 · Make it <span class="grad">swipe</span></h2>
+      <div class="prompt sm a" style="--d:.1s" data-label="Prompt 2 · Make it swipe" data-mode="Planning"><pre>Make the profile card on the Discover page swipeable:
+- <span class="hl">Drag</span> the card with mouse or finger. It follows the pointer and <span class="hl">tilts</span> a little.
+- Show a green <span class="hg">"LIKE"</span> stamp when dragging right and a red <span class="hp">"NOPE"</span> stamp when dragging left.
+- Let go past <span class="hd">120px</span> → the card <span class="hl">flies off</span> screen and the next card appears. Otherwise it snaps back.
+- The ✕ and ♥ buttons trigger the same fly-off animation.
+- Show the next card <span class="hl">peeking</span> behind the top one.
+- Keep a list of liked profiles in <span class="hb">React state</span>.
+Use plain pointer events (no new libraries). Test the swipe in the browser and show me a screenshot.</pre></div>
+      <div class="fx-row a" style="--d:.3s">
+        <div class="fx-ck"><div class="fx-hd">✅ Check it</div>
+          <div class="fx-ci" data-s="1">Drag: the card follows &amp; tilts</div>
+          <div class="fx-ci" data-s="2">LIKE / NOPE stamps appear</div>
+          <div class="fx-ci" data-s="3">Short drag snaps back, long flies off</div>
+          <div class="fx-ci" data-s="4">✕ and ♥ do the same fly-off</div></div>
+        <div class="fx-fix"><div class="fx-hd">🔧 If not, say:</div><div class="tx">“The card doesn't move when I drag it. Fix the swipe and test it in the browser.”</div></div>
+      </div>
+    </div>
+    <div class="p2-mid">
+      <div class="p2-c f" style="--t:var(--fe)"><span class="n">1</span><div><b>Drag → follows &amp; tilts</b><small>rotate a little with the drag</small></div></div>
+      <div class="p2-c f" style="--t:var(--good)"><span class="n">2</span><div><b>LIKE / NOPE stamps</b><small>fade in as you drag</small></div></div>
+      <div class="p2-c f" style="--t:var(--db)"><span class="n">3</span><div><b>120px threshold</b><small>past it → fly off · else snap back</small></div></div>
+      <div class="p2-c f" style="--t:var(--p1)"><span class="n">4</span><div><b>✕ / ♥ buttons</b><small>same fly-off animation</small></div></div>
+      <div class="p2-c f" style="--t:var(--be)"><span class="n">5</span><div><b>Next card peeks</b><small>smaller, right behind</small></div></div>
+      <div class="p2-hint a" style="--d:.5s">👉 Live app — drag the card yourself!</div>
+    </div>
+    <div class="p2-pw a pop" style="--d:.2s">
+      <div class="phone"><div class="screen p2-screen"></div></div>
+      <div class="p2-th l"><span>−120px</span></div><div class="p2-th r"><span>+120px</span></div>
+      <div class="p2-hand">👆</div><div class="p2-msg"></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>Build time: ~5 min.</b> Now the fun part: the swipe. The phone on the right is a <b>live</b> demo of exactly what we're asking for; anyone can drag it.
+    Press → and the ghost hand shows each piece: <b>1</b> the card follows your finger and tilts. <b>2</b> LIKE / NOPE stamps fade in. <b>3</b> the <b>threshold</b>: let go before the line and it snaps back; past it, it flies away. <b>4</b> the buttons do the same. <b>5</b> the next card peeks from behind. The "Check it" box ticks along: that's exactly what students test in their own browser.
+    If it doesn't work, they don't open the code. They <b>describe what they see</b>, like the "If not, say" example.
+  </aside>
+</section>
+
+<!-- 11 ─────────────────────────────── Prompt 3 -->
+<section class="slide agx" id="s-fe-p3" data-title="Prompt 3 · Matches page" data-phase="frontend" data-steps="3">
+  <div class="p3-grid">
+    <div class="p3-left">
+      <div><div class="kicker fe a">Phase 1 · Frontend · Prompt 3 of 7</div></div>
+      <h2 class="a" style="--d:.05s">Prompt 3 · <span class="grad">Matches</span> page</h2>
+      <div class="prompt a" style="--d:.1s" data-label="Prompt 3 · Matches page" data-mode="Fast"><pre>Add React Router with two pages: <span class="hl">/</span> (Discover) and <span class="hl">/matches</span>.
+- For now, <span class="hd">pretend a profile likes you back if its id is even</span>.
+- When you like someone who likes you back, show an <span class="hp">"It's a Match!"</span> popup with both photos and a "Keep swiping" button.
+- The Matches page shows a <span class="hl">grid</span> of matched profiles (photo + name).
+- When there are no cards left, show a friendly <span class="hg">empty state</span>: "You've seen everyone 🎉".
+Keep all data in React state for now — the backend comes next.</pre></div>
+      <div class="fx-row a" style="--d:.3s">
+        <div class="fx-ck"><div class="fx-hd">✅ Check it</div>
+          <div class="fx-ci" data-s="1">💖 Like someone → “It's a Match!” popup</div>
+          <div class="fx-ci" data-s="2">🧑‍🤝‍🧑 Matches link → a grid of your matches</div>
+          <div class="fx-ci" data-s="3">🎉 No cards left → “You've seen everyone”</div></div>
+        <div class="fx-fix"><div class="fx-hd">🔧 If not, say:</div><div class="tx">“Clicking Matches does nothing. Make it open the Matches page and check both pages in the browser.”</div></div>
+      </div>
+    </div>
+    <div class="win p3-br a slider" style="--d:.2s">
+      <div class="bar"><i></i><i></i><i></i><span class="burl">localhost:5173<b class="p3-path">/</b></span></div>
+      <div class="p3-app">
+        <div class="p3-nav"><span class="lg">⚡spark</span><span class="p3-l" data-r="/">Discover</span><span class="p3-l" data-r="/matches">Matches</span></div>
+        <div class="p3-pg" data-p="disc"><span class="p3-even">🤫 even id → likes you back</span><div class="p3-stack"></div><div class="p3-btns"><i class="n">✕</i><i class="l">♥</i></div></div>
+        <div class="p3-pg" data-p="matches"><div class="p3-h">Your matches 💖</div><div class="p3-grid3"></div></div>
+        <div class="p3-pg" data-p="empty"><div class="p3-empty"><div class="e floaty">🎉</div><h4>You've seen everyone</h4><p>Come back later for new people</p><span>See your matches →</span></div></div>
+        <div class="p3-cur">👆</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>Build time: ~4 min, Fast mode.</b> The agent already knows the project, and this is a clear, small change.
+    Two pages with real web addresses: / and /matches. We <b>fake</b> who likes you back for now; the real version comes when we add the backend.
+    Press → three times and the Check-it list ticks along: the It's a Match popup, the Matches grid, the friendly empty state. Students check the same three things in their browser. Something broken? Describe it in plain words.
+  </aside>
+</section>
+
+<!-- 12 ─────────────────────────────── Checkpoint -->
+<section class="slide agx" id="s-fe-check" data-title="Frontend checkpoint" data-phase="frontend">
+  <div class="kicker fe a">Phase 1 · Frontend · checkpoint</div>
+  <h2 class="a" style="--d:.05s">Frontend <span class="t-good">checkpoint</span> ✅</h2>
+  <div class="fc-q">
+    <div class="quiz a" style="--d:.1s">
+      <div class="q">The agent says “Done ✅”. What next?</div>
+      <div class="opts"><button class="opt">Start the next prompt</button><button class="opt" data-ok>Open the app and check it</button><button class="opt">Read all the code</button><button class="opt">Restart Antigravity</button></div>
+      <div class="why">Always check what you <b>see</b> in the browser. Agents can be wrong too.</div>
+    </div>
+    <div class="quiz a" style="--d:.18s">
+      <div class="q">The photo is cut off. Best fix prompt?</div>
+      <div class="opts"><button class="opt">“fix it”</button><button class="opt">“It's broken!!”</button><button class="opt" data-ok>“The photo is cut off at the bottom. Make it fit and check.”</button><button class="opt">“Rewrite the whole app”</button></div>
+      <div class="why">Say what you <b>see</b> + what you <b>want</b> + “check it in the browser”.</div>
+    </div>
+  </div>
+  <div class="fc-h a" style="--d:.25s"><span class="chip bad sm">🩹 Common hiccups</span><h4>…and how to get unstuck</h4></div>
+  <div class="fc-hic">
+    <div class="card f zoom"><span class="em">😶</span><div><span class="tt">Blank page?</span><span>Tell the agent. Paste the red error from the browser <b>console</b> (F12) if there is one.</span></div></div>
+    <div class="card f zoom"><span class="em">🚪</span><div><span class="tt">Port 5173 busy?</span><span>Vite picks the next one (<code>5174</code>). Open the URL it prints.</span></div></div>
+    <div class="card ag f zoom"><span class="em">💬</span><div><span class="tt">Just tell the agent</span><span><code>"It shows a blank page, here's the console error: …"</code> — paste the error.</span></div></div>
+  </div>
+  <aside class="notes">
+    Quick check before the backend. Ask the room, then click an answer. <b>Q1</b>: when the agent says done, <b>you open the app and check it</b>. <b>Q2</b>: a good fix prompt says what you see, what you want, and asks it to check again.
+    Press → for the three most common hiccups. Most important habit: <b>describe what you see, and paste exact errors</b>. Don't try to fix the code yourself. Stuck for real? Compare with <b>spark-app/</b>.
+  </aside>
+</section>
+
+<script>
+window.AGX = window.AGX || (() => {
+  const X = {};
+  X.st = (el, n, max) => { for (let k = 1; k <= max; k++) el.classList.toggle('st' + k, k <= n); el.dataset.st = n; };
+  X.tween = (ms, fn) => new Promise(r => { const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; fn(e); k < 1 ? requestAnimationFrame(f) : r(); })(t0); });
+  X.type = async (node, text, ok, speed = 28) => { for (const ch of text) { if (!ok()) return false; node.append(ch); await Deck.sleep(speed); } return ok(); };
+  X.restart = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
+  return X;
+})();
+
+/* ---- 7. pages ---- */
+Deck.register('s-fe-pages', { enter(el) { AGX.st(el, 0, 3); }, step(el, n) { AGX.st(el, n, 3); } });
+
+/* ---- 8. prompt 1: growing file tree ---- */
+(() => {
+  function show(el, n) {
+    AGX.st(el, n, 4);
+    el.querySelectorAll('.p1-ci').forEach(c => { const k = +c.dataset.k; c.classList.toggle('ok', k <= n); c.classList.toggle('now', k === n); });
+  }
+  Deck.register('s-fe-p1', { enter(el) { show(el, 0); }, step(el, n) { show(el, n); } });
+})();
+
+/* ---- 9. watch the agent ---- */
+(() => {
+  let tok = 0;
+  const CODE = [
+    ['c', '// One profile card'],
+    ['', 'export default function ProfileCard({ p }) {'],
+    ['', '  return ('],
+    ['', '    <div className="rounded-3xl shadow-xl">'],
+    ['', '      <img src={p.photo} alt={p.name} />'],
+    ['', '      <h2>{p.name}, {p.age}</h2>'],
+    ['', '      <p>📍 {p.city}</p>'],
+    ['', '      <p>{p.bio}</p>'],
+    ['', '    </div>'],
+    ['', '  )'],
+    ['', '}'],
+  ];
+  const TERM = [
+    ['$', 'npm create vite@latest client -- --template react'], ['o', '✔ Scaffolding project in ./client…'],
+    ['$', 'cd client && npm install'], ['o', 'added 212 packages in 9s'],
+    ['$', 'npm install -D tailwindcss @tailwindcss/vite'], ['o', 'added 14 packages in 3s'],
+    ['$', 'npm run dev'], ['g', '  VITE ready in 412 ms'], ['g', '  ➜  Local:   http://localhost:5173/'],
+  ];
+  const card = (box, p) => { box.innerHTML = ''; const c = document.createElement('div'); c.className = 'sd-card'; c.style.setProperty('--k', 0); c.innerHTML = Deck.cardHTML(p); box.append(c); return c; };
+  const at = (cur, x, y) => cur.style.transform = `translate(${x}px,${y}px)`;
+  async function run(el, n, anim, ctx) {
+    const my = ++tok, ok = () => my === tok && ctx.alive();
+    AGX.st(el, n, 6);
+    el.querySelectorAll('.fw-n').forEach((d, k) => { d.classList.toggle('done', k < n - 1); d.classList.toggle('now', k === n - 1); });
+    el.querySelector('.fw-line i').style.width = n <= 1 ? '0%' : ((n - 1) / 5 * 100) + '%';
+    el.querySelectorAll('.fw-v').forEach(v => v.classList.toggle('on', +v.dataset.v === n));
+    const v = el.querySelector(`.fw-v[data-v="${n}"]`), w = ms => anim ? Deck.sleep(ms).then(ok) : Promise.resolve(true);
+    if (n === 1) {
+      const lis = [...v.querySelectorAll('.tasks li')];
+      lis.forEach(l => l.className = anim ? '' : 'ok');
+      if (!anim) return;
+      for (const l of lis) { l.className = 'cur'; if (!(await w(520))) return; l.className = 'ok'; }
+    }
+    if (n === 2) {
+      const cur = v.querySelector('.fcur'), pro = v.querySelector('.pro'), toast = v.querySelector('.toast');
+      toast.classList.toggle('on', !anim); pro.classList.remove('press');
+      if (!anim) { at(cur, 700, 330); return; }
+      cur.style.transition = 'none'; at(cur, 300, 120); void cur.offsetWidth; cur.style.transition = '';
+      if (!(await w(500))) return; at(cur, 700, 330);
+      if (!(await w(1000))) return; pro.classList.add('press');
+      if (!(await w(200))) return; pro.classList.remove('press'); toast.classList.add('on');
+    }
+    if (n === 3) {
+      const rows = [...v.querySelectorAll('.tree div')], ed = v.querySelector('.ed');
+      rows.forEach(r => r.classList.toggle('on', !anim)); ed.innerHTML = '';
+      const put = (cls, t) => { const s = document.createElement('span'); if (cls) s.className = cls; s.textContent = t; ed.append(s); return s; };
+      if (!anim) { CODE.forEach(([c, t]) => { put(c, t); ed.append('\n'); }); return; }
+      for (const r of rows) { r.classList.add('on'); if (!(await w(140))) return; }
+      for (const [c, t] of CODE) { const s = put(c, ''); if (!(await AGX.type(s, t, ok, 12))) return; ed.append('\n'); }
+    }
+    if (n === 4) {
+      const pre = v.querySelector('.fw-term'); pre.innerHTML = '';
+      for (const [k, t] of TERM) {
+        const d = document.createElement('div'); pre.append(d);
+        if (k === '$') { d.innerHTML = '<span class="pr">$</span> '; if (anim) { if (!(await AGX.type(d, t, ok, 22))) return; if (!(await w(300))) return; } else d.append(t); }
+        else { d.className = k === 'g' ? 'pr' : 'o'; d.textContent = t; if (!(await w(380))) return; }
+      }
+    }
+    if (n === 5) {
+      const box = v.querySelector('.bstack'), cur = v.querySelector('.fcur'), fl = v.querySelector('.flash');
+      const P = Deck.people; let i = 0; card(box, P[0]);
+      if (!anim) { at(cur, 450, 298); return; }
+      cur.style.transition = 'none'; at(cur, 650, 120); void cur.offsetWidth; cur.style.transition = '';
+      for (let r = 0; r < 3; r++) {
+        if (!(await w(500))) return; at(cur, 452, 298);
+        if (!(await w(950))) return;
+        const c = box.querySelector('.sd-card'); c.classList.add('liking'); c.style.transition = 'transform .55s, opacity .55s'; c.style.transform = 'translate(420px,-30px) rotate(26deg)'; c.style.opacity = 0;
+        if (!(await w(600))) return; i++; card(box, P[i % P.length]); AGX.restart(fl, 'go');
+        at(cur, 600, 220);
+      }
+    }
+    if (n === 6) {
+      card(v.querySelector('.shot-c'), Deck.people[0]);
+      const items = [...v.querySelectorAll('.chk div')]; items.forEach(d => d.classList.toggle('on', !anim));
+      if (!anim) return;
+      for (const d of items) { if (!(await w(450))) return; d.classList.add('on'); }
+      if (ok()) Deck.confetti(v.querySelector('.chk h4'), { n: 60 });
+    }
+  }
+  Deck.register('s-fe-watch', { enter(el, ctx) { run(el, 0, false, ctx); }, step(el, n, ctx) { run(el, n, !ctx.jump, ctx); }, leave() { tok++; } });
+})();
+
+/* ---- 10. prompt 2: live phone + ghost-hand demos ---- */
+(() => {
+  let tok = 0;
+  function api(el) {
+    const sc = el.querySelector('.p2-screen');
+    if (!sc._app) {
+      Deck.mountApp(sc, { matchEvery: 99, onSwipe: (p, liked) => {
+        if (!liked) return; const box = el.querySelector('.p2-likes'); if (!box) return;
+        const i = document.createElement('i'); i.textContent = p.name; box.append(i);
+        while (box.children.length > 4) box.firstChild.remove();
+      } });
+    }
+    return sc._app;
+  }
+  const topCard = el => el.querySelector('.p2-screen .sd-card:not(.liking):not(.noping)');
+  async function drag(el, ok, to, ms = 650) {
+    const c = topCard(el), hand = el.querySelector('.p2-hand'); if (!c) return false;
+    const from = c._dx || 0; c.classList.add('drag'); hand.classList.add('on');
+    await AGX.tween(ms, e => { if (!ok()) return; const dx = from + (to - from) * e; c._dx = dx;
+      c.style.transform = `translate(${dx}px,${-Math.abs(dx) * .06}px) rotate(${dx * .07}deg)`;
+      c.style.setProperty('--like', Deck.clamp(dx / 110, 0, 1)); c.style.setProperty('--nope', Deck.clamp(-dx / 110, 0, 1));
+      hand.style.transform = `translate(${dx}px,0) rotate(${dx * .07}deg)`; });
+    return ok();
+  }
+  function release(el, fly) {
+    const c = topCard(el), hand = el.querySelector('.p2-hand'); if (!c) return;
+    hand.classList.remove('on'); hand.style.transform = '';
+    const dx = c._dx || 0; c._dx = 0; c.classList.remove('drag');
+    if (fly) { fly > 0 ? api(el).like() : api(el).nope(); return; }
+    c.style.transform = ''; c.style.setProperty('--like', 0); c.style.setProperty('--nope', 0);
+  }
+  const ck = (el, n) => el.querySelectorAll('.fx-ci').forEach(c => { const k = +c.dataset.s; c.classList.toggle('ok', k <= n); c.classList.toggle('now', k === n); });
+  function msg(el, t) { const m = el.querySelector('.p2-msg'); if (!t) { m.classList.remove('on'); return; } m.textContent = t; m.classList.add('on'); }
+  function cleanup(el) {
+    const c = topCard(el); if (c && c._dx) release(el, 0);
+    el.querySelector('.p2-hand').classList.remove('on'); msg(el, '');
+    el.querySelectorAll('.sd-card.peek').forEach(x => x.classList.remove('peek'));
+    el.querySelectorAll('.app-btns button').forEach(b => b.style.transform = '');
+  }
+  async function demo(el, n, ctx) {
+    const my = ++tok, ok = () => my === tok && ctx.alive(), w = ms => ctx.sleep(ms).then(ok);
+    cleanup(el); el.classList.toggle('thr', n >= 3);
+    if (n === 1) { if (!(await drag(el, ok, 95, 800))) return; if (!(await w(900))) return; release(el, 0); }
+    if (n === 2) { if (!(await drag(el, ok, -110))) return; if (!(await w(700))) return; if (!(await drag(el, ok, 110, 900))) return; if (!(await w(700))) return; release(el, 0); }
+    if (n === 3) {
+      if (!(await drag(el, ok, 90, 700))) return; msg(el, 'not far enough → snap back'); if (!(await w(900))) return; release(el, 0); if (!(await w(700))) return;
+      msg(el, 'past 120px → fly off!'); if (!(await drag(el, ok, 165, 800))) return; if (!(await w(250))) return; release(el, 1); if (!(await w(900))) return; msg(el, '');
+    }
+    if (n === 4) {
+      const b = el.querySelectorAll('.app-btns button');
+      for (const [btn, dir] of [[b[0], -1], [b[2], 1]]) { if (!(await w(500))) return; btn.style.transform = 'scale(.85)'; if (!(await w(180))) return; btn.style.transform = ''; dir > 0 ? api(el).like() : api(el).nope(); if (!(await w(600))) return; }
+    }
+    if (n === 5) {
+      if (!(await w(200))) return; const cards = [...el.querySelectorAll('.p2-screen .sd-card:not(.liking):not(.noping)')];
+      if (cards[1]) cards[1].classList.add('peek'); if (!(await drag(el, ok, 70, 700))) return; if (!(await w(1000))) return; release(el, 0);
+    }
+  }
+  Deck.register('s-fe-p2', {
+    enter(el) { api(el); ck(el, 0); el.classList.remove('thr'); cleanup(el); },
+    step(el, n, ctx) { ck(el, n); if (ctx.jump) { tok++; cleanup(el); el.classList.toggle('thr', n >= 3); if (n === 5) { const cs = el.querySelectorAll('.p2-screen .sd-card:not(.liking):not(.noping)'); cs[1]?.classList.add('peek'); } return; } demo(el, n, ctx); },
+    leave(el) { tok++; cleanup(el); }
+  });
+})();
+
+/* ---- 11. prompt 3: router demo ---- */
+(() => {
+  let tok = 0;
+  const route = (el, r, page) => {
+    el.querySelector('.p3-path').textContent = r;
+    el.querySelectorAll('.p3-l').forEach(l => l.classList.toggle('act', l.dataset.r === r));
+    el.querySelectorAll('.p3-pg').forEach(p => p.classList.toggle('on', p.dataset.p === page));
+  };
+  function deckCard(el, p) { const box = el.querySelector('.p3-stack'); box.innerHTML = ''; const c = document.createElement('div'); c.className = 'sd-card'; c.style.setProperty('--k', 0); c.innerHTML = Deck.cardHTML(p); box.append(c); return c; }
+  async function show(el, n, anim, ctx) {
+    const my = ++tok, ok = () => my === tok && ctx.alive(), w = ms => anim ? ctx.sleep(ms).then(ok) : Promise.resolve(true);
+    const app = el.querySelector('.p3-app'), cur = el.querySelector('.p3-cur');
+    app.querySelector('.match')?.remove();
+    el.querySelectorAll('.fx-ci').forEach(c => { const k = +c.dataset.s; c.classList.toggle('ok', k <= n); c.classList.toggle('now', k === n); });
+    cur.style.opacity = 0;
+    if (n <= 1) {
+      route(el, '/', 'disc'); const kabir = Deck.people[3]; deckCard(el, kabir);
+      if (n === 0) return;
+      const lb = el.querySelector('.p3-btns .l');
+      if (anim) { cur.style.transition = 'none'; cur.style.transform = 'translate(420px,140px)'; void cur.offsetWidth; cur.style.transition = ''; cur.style.opacity = 1;
+        if (!(await w(300))) return; const r = lb.getBoundingClientRect(), a = app.getBoundingClientRect(), sc = (a.width / app.offsetWidth) || 1;
+        cur.style.transform = `translate(${(r.left - a.left) / sc + 14}px,${(r.top - a.top) / sc + 20}px)`;
+        if (!(await w(900))) return; lb.classList.add('press'); if (!(await w(180))) return; lb.classList.remove('press'); cur.style.opacity = 0;
+        const c = el.querySelector('.p3-stack .sd-card'); c.classList.add('liking'); c.style.transition = 'transform .5s, opacity .5s'; c.style.transform = 'translate(380px,-30px) rotate(24deg)'; c.style.opacity = 0;
+        if (!(await w(400))) return; }
+      const m = Deck.match(app, kabir); const b = m.querySelector('.m-btn'); if (b) b.textContent = 'Keep swiping';
+    }
+    if (n === 2) {
+      route(el, '/matches', 'matches');
+      const g = el.querySelector('.p3-grid3'); const pick = [Deck.people[3], Deck.people[0], Deck.people[4], Deck.people[1], Deck.people[2], Deck.people[5]];
+      g.innerHTML = pick.map((p, k) => `<div class="p3-tile" style="transition-delay:${anim ? k * .09 : 0}s"><div class="ph" style="--h:${p.hue}">${p.emoji}</div><div>${p.name}</div></div>`).join('');
+      if (anim) { const pg = el.querySelector('.p3-pg[data-p=matches]'); pg.classList.remove('on'); void pg.offsetWidth; pg.classList.add('on'); }
+    }
+    if (n === 3) route(el, '/', 'empty');
+  }
+  Deck.register('s-fe-p3', { enter(el, ctx) { show(el, 0, false, ctx); }, step(el, n, ctx) { show(el, n, !ctx.jump, ctx); }, leave() { tok++; } });
+})();
+</script>

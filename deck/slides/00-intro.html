@@ -1,0 +1,293 @@
+<!-- ============ 1. TITLE ============ -->
+<section class="slide" id="s-title" data-title="Build a Tinder-style app" data-phase="intro">
+  <style>
+    #s-title .wrap{display:flex;align-items:center;gap:70px;height:100%}
+    #s-title .left{flex:1}
+    #s-title .title{font-size:90px}
+    #s-title .stackchips{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+    #s-title .meta{display:flex;gap:28px;margin-top:40px;color:var(--dim);font-size:19px;font-weight:600}
+    #s-title .meta b{display:block;font-size:34px;color:var(--text);font-weight:850;letter-spacing:-.03em}
+    #s-title .ph-wrap{position:relative}
+    #s-title .orbit{position:absolute;font-size:46px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+    #s-title .o1{left:-70px;top:90px;animation:float 3.6s ease-in-out infinite}
+    #s-title .o2{right:-56px;top:220px;animation:float 4.2s ease-in-out infinite .6s}
+    #s-title .o3{left:-50px;bottom:110px;animation:float 3.9s ease-in-out infinite 1.2s}
+    #s-title .o4{right:-64px;bottom:200px;animation:float 4.6s ease-in-out infinite .3s}
+  </style>
+  <div class="wrap">
+    <div class="left">
+      <div class="kicker pk a">⚡ Live workshop · build along</div>
+      <h1 class="title a" style="--d:.1s">Build a <span class="grad">Tinder‑style</span> app just by talking to AI.</h1>
+      <p class="lead a" style="--d:.25s">Swipe cards, a real API, a database that remembers who liked whom. All of it built with prompts in <b>Google Antigravity</b>.</p>
+      <div class="stackchips a" style="--d:.4s">
+        <span class="chip fe">🎨 Frontend</span><span class="chip be">⚙️ Backend API</span><span class="chip db">🗄️ Database</span><span class="chip ag">🤖 AI agent</span>
+      </div>
+      <div class="meta a" style="--d:.55s">
+        <div><b>7</b>prompts</div><div><b>3</b>layers</div><div><b>30 min</b>of prompting</div><div><b>0</b>lines of code typed</div>
+      </div>
+    </div>
+    <div class="ph-wrap a pop" style="--d:.2s">
+      <span class="orbit o1">💖</span><span class="orbit o2">⚛️</span><span class="orbit o3">🗄️</span><span class="orbit o4">🔥</span>
+      <div class="phone"><div class="screen" data-app="auto" data-match-every="3"></div></div>
+    </div>
+  </div>
+  <aside class="notes"><b>Open with energy.</b> "Tonight every one of you leaves with your own dating app: swipe cards, a backend, a database. You won't type most of the code. You'll <b>direct an AI agent</b> like a tech lead." The phone on the right is live. Drag a card to show it. Press → to start.</aside>
+</section>
+
+<!-- ============ 2. WHAT WE'RE BUILDING ============ -->
+<section class="slide" id="s-demo" data-title="Tonight you ship this" data-phase="intro">
+  <style>
+    #s-demo .wrap{display:flex;gap:90px;align-items:center;height:100%;margin-top:-14px}
+    #s-demo .try{margin-top:12px;justify-content:center;font-size:18px;font-weight:700;color:var(--p1);display:flex;gap:8px;align-items:center;white-space:nowrap}
+    #s-demo .try i{font-style:normal;display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+    @keyframes nudge{50%{transform:translateX(10px)}}
+    #s-demo .feat{display:flex;gap:22px;align-items:center;padding:20px 24px;border-radius:22px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+    #s-demo .feat .icon{flex:none}
+    #s-demo .feat h4{margin-bottom:4px}
+    #s-demo .feat p{font-size:19px;color:var(--muted)}
+    #s-demo .feats{display:flex;flex-direction:column;gap:16px;margin-top:26px}
+    #s-demo .live{letter-spacing:0;vertical-align:middle;margin-left:10px;padding:6px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--good) 40%,transparent);display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--good)}
+    #s-demo .live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 25%,transparent);animation:blink 1.4s infinite}
+    #s-demo .counter{margin-top:6px;font:600 17px var(--mono);color:var(--dim)}
+    #s-demo .counter b{color:var(--good)} #s-demo .counter em{font-style:normal;color:var(--bad)}
+  </style>
+  <div class="wrap">
+    <div style="position:relative" class="a pop">
+      <div class="phone" style="zoom:.88"><div class="screen" id="demo-screen"></div></div>
+      <div class="try">👆 try it: drag the card <i>→</i></div>
+      <div class="counter" id="demo-count" style="text-align:center">♥ <b>0</b> likes · ✕ <em>0</em> passes</div>
+    </div>
+    <div class="fill">
+      <div class="kicker pk a">Tonight you ship this</div>
+      <h2 class="a" style="--d:.1s">Meet <span class="grad">Spark</span> ⚡ <span class="live">live demo</span></h2>
+      <div class="feats">
+        <div class="feat f left" style="--t:var(--fe)"><div class="icon">🃏</div><div><h4 class="t-fe">Swipe cards</h4><p>Drag right to like, left to pass. Smooth, tilting, stamped.</p></div></div>
+        <div class="feat f left" style="--t:var(--be)"><div class="icon">📡</div><div><h4 class="t-be">Your own API</h4><p>Every swipe is sent to a backend you built.</p></div></div>
+        <div class="feat f left" style="--t:var(--db)"><div class="icon">🗄️</div><div><h4 class="t-db">Saved in a database</h4><p>Who liked whom is remembered, even after a restart.</p></div></div>
+        <div class="feat f left" style="--t:var(--p1)"><div class="icon">💖</div><div><h4 class="t-pk">It's a Match!</h4><p>Both liked each other? Popup, confetti, matches page.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Swipe live, then press → to reveal the four features. Like three people to trigger the <b>match popup</b>. Say: "Each feature lives in a different layer. Notice the colours: <b>cyan = frontend, violet = backend, amber = database</b>. They mean the same thing on every slide tonight."</aside>
+  <script>
+  Deck.register('s-demo', {
+    enter(el) {
+      const sc = el.querySelector('#demo-screen');
+      if (!sc._app) {
+        let L = 0, P = 0; const c = el.querySelector('#demo-count');
+        Deck.mountApp(sc, { matchEvery: 3, onSwipe: (p, liked) => { liked ? L++ : P++; c.innerHTML = `♥ <b>${L}</b> likes · ✕ <em>${P}</em> passes`; } });
+      }
+    }
+  });
+  </script>
+</section>
+
+<!-- ============ 3. THE RESTAURANT ============ -->
+<section class="slide" id="s-layers" data-title="Every app is a restaurant" data-phase="intro">
+  <style>
+    #s-layers .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+    #s-layers .col3{position:relative;padding:26px 26px 22px;border-radius:26px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--t) 40%,transparent);box-shadow:var(--shadow);overflow:hidden}
+    #s-layers .col3::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--t)}
+    #s-layers .scene{height:120px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:64px;border-radius:18px;background:color-mix(in srgb,var(--t) 10%,transparent);margin-bottom:18px}
+    #s-layers .scene span{display:inline-block}
+    #s-layers .lbl{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+    #s-layers h3{margin:6px 0 8px}
+    #s-layers .d{font-size:20px;color:var(--muted);line-height:1.4;min-height:56px}
+    #s-layers .spark{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--panel2);font-size:18px;display:flex;gap:10px;align-items:center}
+    #s-layers .spark b{color:var(--t)}
+    #s-layers .tech{margin-top:10px;font:600 15px var(--mono);color:var(--dim)}
+    #s-layers .waiter{position:relative;margin-top:24px;height:78px;border-radius:20px;border:1.5px dashed var(--line2);display:flex;align-items:center;padding:0 26px;gap:16px;font-size:21px;color:var(--muted);overflow:hidden}
+    #s-layers .waiter b{color:var(--text)}
+    #s-layers .road{position:relative;margin-left:auto;width:430px;height:54px;flex:none;border-radius:14px;background:var(--panel2)}
+    #s-layers .road::after{content:"";position:absolute;left:58px;right:58px;top:50%;border-top:2px dashed var(--line2)}
+    #s-layers .road .end{position:absolute;top:50%;transform:translateY(-50%);font-size:34px}
+    #s-layers .road .e1{left:10px} #s-layers .road .e2{right:10px}
+    #s-layers .rider{position:absolute;top:50%;font-size:36px;left:60px;transform:translateY(-55%);z-index:2;animation:ride 4.4s ease-in-out infinite}
+    @keyframes ride{0%{left:56px;transform:translateY(-55%) scaleX(-1)}45%{left:calc(100% - 100px);transform:translateY(-55%) scaleX(-1)}50%{left:calc(100% - 100px);transform:translateY(-55%) scaleX(1)}95%{left:56px;transform:translateY(-55%) scaleX(1)}100%{left:56px;transform:translateY(-55%) scaleX(-1)}}
+    #s-layers .s-fe span{animation:float 3s ease-in-out infinite}
+    #s-layers .s-be span:nth-child(2){animation:spin 3s linear infinite}
+    #s-layers .s-db span{animation:pulse 2.4s ease-in-out infinite}
+  </style>
+  <div class="kicker a">The big idea</div>
+  <h2 class="a" style="--d:.1s">Every app is a <span class="grad">restaurant</span> 🍽️</h2>
+  <div class="cols">
+    <div class="col3 f zoom" style="--t:var(--fe)">
+      <div class="scene s-fe"><span>🪑</span><span>📋</span></div>
+      <div class="lbl">Frontend</div>
+      <h3>The table & menu</h3>
+      <p class="d">What you see and touch. Lives in the browser.</p>
+      <div class="f spark" data-f="3">In Spark: <b>swipe cards, buttons</b></div>
+      <div class="f tech" data-f="3">React · runs on your laptop</div>
+    </div>
+    <div class="col3 f zoom" style="--t:var(--be)">
+      <div class="scene s-be"><span>👨🏽‍🍳</span><span>⚙️</span></div>
+      <div class="lbl">Backend</div>
+      <h3>The kitchen</h3>
+      <p class="d">Takes orders, follows the rules, prepares answers.</p>
+      <div class="f spark" data-f="3">In Spark: <b>"Is it a match?"</b></div>
+      <div class="f tech" data-f="3">Node + Express · a server</div>
+    </div>
+    <div class="col3 f zoom" style="--t:var(--db)">
+      <div class="scene s-db"><span>🗄️</span></div>
+      <div class="lbl">Database</div>
+      <h3>The store room</h3>
+      <p class="d">Remembers everything, even after closing time.</p>
+      <div class="f spark" data-f="3">In Spark: <b>users, swipes, matches</b></div>
+      <div class="f tech" data-f="3">MongoDB · in the cloud</div>
+    </div>
+  </div>
+  <div class="waiter f" id="layers-waiter" data-f="4">
+    <span style="font-size:30px">🧾</span><span>The <b>API</b> is the waiter: carries <b>orders</b> (requests) in, <b>food</b> (responses) out.</span>
+    <div class="road"><span class="end e1">🪑</span><span class="rider">🛵</span><span class="end e2">👨🏽‍🍳</span></div>
+  </div>
+  <aside class="notes">Step through: table → kitchen → store room. Then reveal what each one is in Spark. Last step: <b>the API is the waiter</b>. You never walk into the kitchen yourself; you give your order to the waiter. Ask the room: "When you order on Swiggy, which part is the frontend?" (The app on your phone.)</aside>
+</section>
+
+<!-- ============ 4. FOLLOW ONE SWIPE ============ -->
+<section class="slide" id="s-journey" data-title="Follow one swipe" data-phase="intro" data-steps="4">
+  <style>
+    #s-journey .stagebox{position:relative;width:1380px;height:400px;margin-top:22px}
+    #s-journey svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    #s-journey .node{width:270px;height:240px;top:70px}
+    #s-journey .n-fe{left:30px} #s-journey .n-be{left:555px} #s-journey .n-db{left:1080px}
+    #s-journey .mini{width:84px;height:120px;border-radius:16px;background:linear-gradient(160deg,hsl(330 80% 62%),hsl(10 70% 40%));display:grid;place-items:center;font-size:46px;position:relative;box-shadow:0 10px 20px rgba(0,0,0,.35);transition:transform .6s var(--ease),opacity .6s}
+    #s-journey .mini.gone{transform:translateX(26px) rotate(14deg)}
+    #s-journey .mini::after{content:"LIKE";position:absolute;top:8px;left:6px;font-size:13px;font-weight:900;color:#3ee0a0;border:2px solid #3ee0a0;border-radius:5px;padding:0 4px;transform:rotate(-14deg);opacity:var(--lk,0);transition:opacity .3s}
+    #s-journey .dbdocs{display:flex;flex-direction:column;gap:5px;font:600 13px var(--mono);color:var(--db);min-height:44px}
+    #s-journey .dbdocs i{font-style:normal;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--db) 14%,transparent);animation:pop .5s var(--spring) both}
+    #s-journey .cap{display:flex;gap:28px;align-items:center;margin-top:6px;min-height:118px}
+    #s-journey .cap .num{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;font-weight:900;background:var(--grad);color:#fff;transition:all .4s var(--spring)}
+    #s-journey .cap .txt{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+    #s-journey .cap .txt small{display:block;margin-top:6px;font:500 21px var(--sans);color:var(--muted);letter-spacing:0}
+    #s-journey .playbtn{margin-left:auto}
+    #s-journey .toast{position:absolute;left:30px;top:20px;width:270px;text-align:center;font-weight:900;font-style:italic;font-size:30px;opacity:0;transform:translateY(10px) scale(.8);transition:all .5s var(--spring)}
+    #s-journey .toast.on{opacity:1;transform:none}
+    #s-journey .lbl{font:700 14px var(--mono);letter-spacing:.06em;fill:var(--dim)}
+  </style>
+  <div class="row" style="align-items:flex-end">
+    <div class="fill">
+      <div class="kicker a">How it all fits together</div>
+      <h2 class="a" style="--d:.1s">Follow <span class="grad">one swipe</span> through the app</h2>
+    </div>
+    <button class="btn playbtn a" style="--d:.3s" id="j-play">▶ Play the swipe</button>
+  </div>
+  <div class="stagebox a fadein" style="--d:.2s">
+    <svg viewBox="0 0 1380 400">
+      <path id="j-req1" class="wire" style="--t:var(--fe)" d="M300 165 C 390 95, 465 95, 555 165"/>
+      <path id="j-res1" class="wire" style="--t:var(--be)" d="M555 230 C 465 300, 390 300, 300 230"/>
+      <path id="j-req2" class="wire" style="--t:var(--be)" d="M825 165 C 915 95, 990 95, 1080 165"/>
+      <path id="j-res2" class="wire" style="--t:var(--db)" d="M1080 230 C 990 300, 915 300, 825 230"/>
+      <text class="lbl" x="427" y="88" text-anchor="middle">REQUEST →</text>
+      <text class="lbl" x="427" y="322" text-anchor="middle">← RESPONSE</text>
+      <text class="lbl" x="952" y="88" text-anchor="middle">QUERY →</text>
+      <text class="lbl" x="952" y="322" text-anchor="middle">← RESULT</text>
+    </svg>
+    <div class="toast grad" id="j-toast">It's a Match! 💖</div>
+    <div class="node fe n-fe" id="j-fe"><div class="mini" id="j-card">👩🏽‍💻</div><div class="nm">Frontend</div><div class="sb">React · in your browser</div></div>
+    <div class="node be n-be" id="j-be"><div class="em">👨🏽‍🍳</div><div class="nm">Backend API</div><div class="sb">Express · localhost:5001</div></div>
+    <div class="node db n-db" id="j-db"><div class="em">🗄️</div><div class="nm">Database</div><div class="dbdocs" id="j-docs"><i>Priya ♥ You (yesterday)</i></div></div>
+  </div>
+  <div class="cap"><div class="num" id="j-num">👆</div><div class="txt" id="j-txt">You swipe right on Priya.<small>Press → (or Play) to follow the swipe.</small></div></div>
+  <aside class="notes">This is the whole workshop on one slide. Press → four times (or click Play). ① The frontend sends a <b>request</b> to the API. ② The backend saves the swipe and asks the database: did Priya already like you? ③ The database says yes. Priya liked you yesterday. ④ The backend answers “match!” and the frontend celebrates. We'll build each box in that order, <b>by prompting the agent</b>: frontend → backend → database → connect them. You don't need to read code. You need to know which box you're asking the agent to build.</aside>
+  <script>
+  (() => {
+    const CAP = [
+      ['👆', 'You swipe right on Priya.', 'Press → (or Play) to follow the swipe.'],
+      ['1', 'The frontend tells the backend: “I like Priya.”', 'This message is called a request.'],
+      ['2', 'The backend saves your like, and asks the database a question.', '“Did Priya already like this person?”'],
+      ['3', 'The database checks its records: yes! 💚', 'Priya liked you yesterday.'],
+      ['4', 'The backend replies “It’s a match!”, and the frontend celebrates.', 'This answer is called a response.'],
+    ];
+    const LEGS = [null,
+      { p: 'j-req1', c: 'var(--fe)', l: 'I like Priya ♥', lit: ['j-fe', 'j-be'] },
+      { p: 'j-req2', c: 'var(--be)', l: 'save + check', lit: ['j-be', 'j-db'] },
+      { p: 'j-res2', c: 'var(--db)', l: 'yes, she likes you', lit: ['j-db', 'j-be'] },
+      { p: 'j-res1', c: 'var(--good)', l: 'match! 💖', lit: ['j-be', 'j-fe'] },
+    ];
+    let busy = false;
+    function render(el, n) {
+      const [num, t, s] = CAP[n];
+      el.querySelector('#j-num').textContent = num;
+      el.querySelector('#j-txt').innerHTML = `${t}<small>${s}</small>`;
+      const card = el.querySelector('#j-card');
+      card.style.setProperty('--lk', n >= 1 ? 1 : 0); card.classList.toggle('gone', n >= 1);
+      el.querySelectorAll('.node').forEach(x => x.classList.remove('lit'));
+      el.querySelectorAll('.wire').forEach(x => x.classList.remove('lit'));
+      if (n > 0) { LEGS[n].lit.forEach(id => el.querySelector('#' + id).classList.add('lit')); el.querySelector('#' + LEGS[n].p).classList.add('lit'); }
+      const docs = el.querySelector('#j-docs');
+      docs.innerHTML = '<i>Priya ♥ You (yesterday)</i>' + (n >= 2 ? '<i>You ♥ Priya (now)</i>' : '');
+      el.querySelector('#j-toast').classList.toggle('on', n >= 4);
+    }
+    async function play(el, n, ctx) {
+      render(el, n);
+      if (n === 0 || ctx.jump) return;
+      const L = LEGS[n]; busy = true;
+      const ok = await Deck.travel(el.querySelector('#' + L.p), { color: L.c, label: L.l, dur: 1500, ctx });
+      busy = false;
+      if (ok && n === 4) Deck.confetti(el.querySelector('#j-fe'));
+    }
+    Deck.register('s-journey', {
+      enter(el, ctx) {
+        render(el, 0);
+        const b = el.querySelector('#j-play');
+        b.onclick = async e => {
+          e.stopPropagation(); b.blur(); if (busy) return;
+          if (Deck.step() >= 4) Deck.setStep(0);
+          await ctx.sleep(300);
+          for (let i = Deck.step() + 1; i <= 4; i++) { if (!ctx.alive()) return; Deck.setStep(i); if (!await ctx.sleep(1900)) return; }
+        };
+      },
+      step(el, n, ctx) { play(el, n, ctx); }
+    });
+  })();
+  </script>
+</section>
+
+<!-- ============ 5. ROADMAP ============ -->
+<section class="slide" id="s-roadmap" data-title="The plan for tonight" data-phase="intro">
+  <style>
+    #s-roadmap .track{position:relative;margin-top:70px;height:420px}
+    #s-roadmap .line{position:absolute;left:60px;right:60px;top:60px;height:6px;border-radius:3px;background:var(--line2)}
+    #s-roadmap .line i{position:absolute;inset:0;width:0;border-radius:3px;background:linear-gradient(90deg,var(--ag),var(--fe),var(--be),var(--db),var(--p1));transition:width 1s var(--ease)}
+    #s-roadmap .stops{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+    #s-roadmap .stop{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px}
+    #s-roadmap .dot{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:var(--panel);border:4px solid color-mix(in srgb,var(--t) 70%,transparent);box-shadow:0 0 0 10px color-mix(in srgb,var(--t) 10%,transparent),var(--shadow);position:relative;top:-2px}
+    #s-roadmap .dot b{position:absolute;top:-12px;right:-6px;width:38px;height:38px;border-radius:50%;background:var(--t);color:#0a0a12;font-size:19px;display:grid;place-items:center;font-weight:900}
+    #s-roadmap .stop h4{margin-top:24px;font-size:28px;color:var(--t)}
+    #s-roadmap .stop p{margin-top:8px;font-size:18px;color:var(--muted);line-height:1.4}
+    #s-roadmap .pr{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+    #s-roadmap .pr span{font:700 14px var(--mono);padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--ag) 15%,transparent);color:var(--ag);border:1px solid color-mix(in srgb,var(--ag) 35%,transparent)}
+    #s-roadmap .tm{margin-top:10px;font:600 15px var(--mono);color:var(--dim)}
+    #s-roadmap .runner{position:absolute;top:-6px;left:0;font-size:44px;transition:left 1s var(--ease);z-index:3;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+    #s-roadmap .foot{display:flex;gap:16px;align-items:center;justify-content:center;font-size:22px;color:var(--muted)}
+  </style>
+  <div class="kicker a">Roadmap</div>
+  <h2 class="a" style="--d:.1s"><span class="grad">7 prompts</span>, 30 minutes, one app</h2>
+  <div class="track">
+    <div class="line"><i id="rm-fill"></i></div>
+    <div class="runner" id="rm-run">💗</div>
+    <div class="stops">
+      <div class="stop f zoom" style="--t:var(--ag)"><div class="dot">🧰<b>0</b></div><h4>Setup</h4><p>Antigravity, Node, an empty folder</p><div class="tm">⏱ before we start</div></div>
+      <div class="stop f zoom" style="--t:var(--fe)"><div class="dot">🎨<b>1</b></div><h4>Frontend</h4><p>Swipe UI with fake profiles</p><div class="pr"><span>P1</span><span>P2</span><span>P3</span></div><div class="tm">⏱ 14 min build</div></div>
+      <div class="stop f zoom" style="--t:var(--be)"><div class="dot">⚙️<b>2</b></div><h4>Backend</h4><p>An Express API with 3 endpoints</p><div class="pr"><span>P4</span></div><div class="tm">⏱ 4 min build</div></div>
+      <div class="stop f zoom" style="--t:var(--db)"><div class="dot">🗄️<b>3</b></div><h4>Database</h4><p>MongoDB remembers swipes & matches</p><div class="pr"><span>P5</span></div><div class="tm">⏱ 5 min build</div></div>
+      <div class="stop f zoom" style="--t:var(--p1)"><div class="dot">💖<b>4</b></div><h4>Connect</h4><p>Wire it all up + polish</p><div class="pr"><span>P6</span><span>P7</span></div><div class="tm">⏱ 7 min build</div></div>
+    </div>
+  </div>
+  <div class="foot f">⏱ The agent builds in <b style="color:var(--text)">~30 min</b>. We spend the rest <b style="color:var(--text)">understanding</b> what it built.</div>
+  <aside class="notes">Walk the road with →. The heart moves to each stop. Key message: we build <b>front to back</b>. First something you can SEE (fake data), then the brain (API), then the memory (database), then we connect them. Pure prompting time is about <b>30 minutes</b> (P1 5 · P2 5 · P3 4 · P4 4 · P5 5 · P6 4 · P7 3). The rest of the session is explaining what the agent built. Every phase ends with something that runs. If someone falls behind, they copy the next prompt and catch up. The finished reference app is in <b>spark-app/</b>.</aside>
+  <script>
+  Deck.register('s-roadmap', {
+    step(el, n) {
+      const k = Math.min(n, 5); const pos = k === 0 ? -1 : k - 1;
+      const stops = el.querySelectorAll('.stop'); const run = el.querySelector('#rm-run'); const fill = el.querySelector('#rm-fill');
+      if (pos < 0) { run.style.left = '0px'; fill.style.width = '0'; run.style.opacity = 0; return; }
+      const s = stops[pos], box = el.querySelector('.track');
+      const x = s.offsetLeft + s.offsetWidth / 2;
+      run.style.opacity = 1; run.style.left = (x - 22) + 'px';
+      fill.style.width = Math.max(0, x - 60) + 'px';
+    },
+    enter(el) { this.step(el, Deck.step()); }
+  });
+  </script>
+</section>

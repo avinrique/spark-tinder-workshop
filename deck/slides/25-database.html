@@ -1,0 +1,579 @@
+<style>
+/* ===== shared (also defined in 20-backend; repeated so this file works alone) ===== */
+.bx{position:relative;width:1380px}
+.bx svg.bx-ov{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:6}
+body:not(.light) .bx .pkt text{fill:#0b0b14}
+.bx-hd h2{margin:14px 0 18px}
+.bx-cyl{position:absolute;border-radius:50%/34px;background:color-mix(in srgb,var(--db) 10%,var(--panel));border:2px solid color-mix(in srgb,var(--db) 60%,transparent);box-shadow:var(--shadow)}
+.bx-cyl::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:68px;border-radius:50%;border:2px solid color-mix(in srgb,var(--db) 60%,transparent);background:color-mix(in srgb,var(--db) 24%,var(--panel))}
+.bx-cyl>*{position:relative}
+.bx-like{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:17px;font-weight:650;white-space:nowrap;background:color-mix(in srgb,var(--p1) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--p1) 40%,transparent);color:var(--text);transition:transform .9s cubic-bezier(.5,0,.9,.5),opacity .9s}
+.bx-like.pop{animation:pop .5s var(--spring) both;animation-delay:var(--dl,0s)}
+.bx-like.fall{transform:translateY(240px) rotate(var(--r,20deg));opacity:0}
+
+/* ===== 6 · divider ===== */
+#s-db-div .bediv{height:100%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+#s-db-div .bediv-chips{display:flex;gap:12px;margin-top:6px}
+#s-db-div .dbd-stack{position:absolute;right:160px;top:170px;width:360px;height:520px;pointer-events:none;z-index:1}
+#s-db-div .dbd-stack .bx-cyl{left:60px;top:90px;width:240px;height:300px}
+#s-db-div .dbd-doc{position:absolute;left:96px;font-size:20px;font-weight:700;padding:8px 14px;border-radius:12px;background:var(--panel);color:var(--text);border:1px solid color-mix(in srgb,var(--db) 50%,transparent);animation:dbdrop 3.6s var(--ease) infinite;animation-delay:var(--dl);opacity:0;white-space:nowrap}
+@keyframes dbdrop{0%{opacity:0;transform:translateY(-80px)}15%{opacity:1;transform:translateY(0)}55%{opacity:1;transform:translateY(150px) scale(.9)}70%,100%{opacity:0;transform:translateY(170px) scale(.6)}}
+
+/* ===== 7 · why a database ===== */
+#s-db-why .bx{height:560px}
+#s-db-why .wy-card{position:absolute;top:0;width:670px;height:400px;padding:20px 24px}
+#s-db-why .wy-card h4{display:flex;align-items:center;gap:12px}
+#s-db-why .wy-srv{position:absolute;top:70px;height:306px;border-radius:20px;background:var(--panel2);border:2px solid color-mix(in srgb,var(--be) 45%,transparent);padding:14px 16px;transition:opacity .4s var(--ease),transform .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),filter .4s var(--ease),color .4s var(--ease)}
+#s-db-why .wy-srv .h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--be)}
+#s-db-why .wy-srv .led{width:12px;height:12px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);margin-left:auto}
+#s-db-why .wy-srv .ml{margin:12px 0 10px;font-size:16px;color:var(--dim);font-weight:650;letter-spacing:.04em}
+#s-db-why .wy-mem{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+#s-db-why .wy-r .wy-mem{gap:6px} #s-db-why .wy-r .wy-mem .bx-like{font-size:16px;padding:4px 10px}
+#s-db-why .wy-srv.off{filter:grayscale(1);opacity:.55}
+#s-db-why .wy-srv.off .led{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+#s-db-why .wy-srv .boot{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:800;font-size:18px;color:var(--muted);opacity:0;transition:opacity .3s}
+#s-db-why .wy-srv.off .boot{opacity:1}
+#s-db-why .wy-empty{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:26px;font-weight:800;color:var(--bad);opacity:0;transform:scale(.6);transition:opacity .5s var(--spring),transform .5s var(--spring),background .5s var(--spring),border-color .5s var(--spring),box-shadow .5s var(--spring),filter .5s var(--spring),color .5s var(--spring)}
+#s-db-why .wy-empty span{display:block;font-size:64px;margin-bottom:6px}
+#s-db-why .wy-empty.on{opacity:1;transform:none}
+#s-db-why .wy-empty.on span{animation:shake .5s 2}
+#s-db-why .wy-ok{position:absolute;left:24px;bottom:24px;width:300px;text-align:center;font-weight:800;font-size:17px;color:var(--good);opacity:0;transition:opacity .4s}
+#s-db-why .wy-ok.on{opacity:1}
+#s-db-why .bx-cyl{left:420px;top:84px;width:226px;height:300px;padding:74px 10px 0;display:flex;flex-direction:column;align-items:center;gap:5px}
+#s-db-why .bx-cyl .cl{position:absolute;top:20px;left:0;right:0;text-align:center;font-weight:800;color:var(--db);font-size:18px}
+#s-db-why .bx-cyl .bx-like{font-size:16px;padding:4px 10px}
+#s-db-why .wy-ctl{position:absolute;top:422px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+#s-db-why .wy-ctl .btn{font-size:19px;padding:12px 22px}
+#s-db-why .wy-ana{position:absolute;top:494px;left:0;right:0;display:flex;justify-content:center;gap:18px}
+#s-db-why .wy-ana .chip{font-size:19px}
+
+/* ===== shared: check / fix boxes + avatars (same as 20-backend) ===== */
+.bx-av{border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 50% 35%,hsl(var(--h) 85% 68%),hsl(calc(var(--h) + 40) 70% 35%));border:3px solid var(--panel3)}
+.bx-ck,.bx-fx{--t:var(--good);border-radius:16px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--t) 45%,transparent);background:color-mix(in srgb,var(--t) 9%,var(--panel))}
+.bx-fx{--t:var(--p2)}
+.bx-ck h5,.bx-fx h5{margin:0 0 6px;font-size:19px;font-weight:800;color:var(--t)}
+.bx-ck p,.bx-fx p{margin:0;font-size:17px;line-height:1.4;color:var(--muted)}
+.bx-ck p b,.bx-fx p b{color:var(--text)}
+.bx-fx q{display:block;font-size:17px;line-height:1.4;font-style:italic;color:var(--text)}
+
+/* ===== 8 · data model ===== */
+#s-db-model .bx{height:560px}
+#s-db-model .dm-colh{position:absolute;top:0;width:400px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+#s-db-model .dm-colh .chip{margin-left:auto}
+#s-db-model .dm-col{position:absolute;top:-8px;width:416px;height:420px;margin-left:-8px;border-radius:20px;border:2px dashed transparent;transition:border-color .5s,background .5s}
+#s-db-model.st1 .dm-col.users{border-color:color-mix(in srgb,var(--db) 60%,transparent);background:color-mix(in srgb,var(--db) 5%,transparent)}
+#s-db-model .dm-card{position:absolute;width:400px;border-radius:20px;background:var(--panel);border:2px solid color-mix(in srgb,var(--t,var(--db)) 50%,transparent);box-shadow:var(--shadow);padding:14px 18px;transition:box-shadow .5s,border-color .5s}
+#s-db-model .dm-user{display:flex;align-items:center;gap:18px}
+#s-db-model .dm-user .bx-av{width:84px;height:84px;font-size:46px}
+#s-db-model .dm-user b{display:block;font-size:26px;letter-spacing:-.02em}
+#s-db-model .dm-user span{display:block;font-size:17px;color:var(--muted);margin-top:2px}
+#s-db-model .dm-user .tags{font-size:20px;margin-top:6px;color:var(--text)}
+#s-db-model .dm-u2::before,#s-db-model .dm-u2::after{content:"";position:absolute;left:12px;right:12px;bottom:-10px;height:20px;border-radius:0 0 16px 16px;background:var(--panel2);border:2px solid color-mix(in srgb,var(--db) 30%,transparent);border-top:0;z-index:-1}
+#s-db-model .dm-u2::after{left:26px;right:26px;bottom:-19px;opacity:.6}
+#s-db-model.st1 .dm-u2{box-shadow:0 0 0 6px color-mix(in srgb,var(--db) 25%,transparent),var(--shadow)}
+#s-db-model .dm-sw .row{display:flex;align-items:center;justify-content:center;gap:12px}
+#s-db-model .dm-sw .bx-av{width:58px;height:58px;font-size:32px}
+#s-db-model .dm-sw .h{font-size:22px;font-weight:800;color:var(--p1);padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--p1) 14%,transparent)}
+#s-db-model .dm-cap{text-align:center;font-size:17px;color:var(--muted);margin-top:8px}
+#s-db-model .dm-cap b{color:var(--text)}
+#s-db-model .dm-match.on{transition-delay:1.2s}
+#s-db-model .dm-match .row{display:flex;align-items:center;justify-content:center}
+#s-db-model .dm-match .bx-av{width:86px;height:86px;font-size:46px;border:4px solid #fff}
+#s-db-model .dm-match .bx-av:first-child{margin-right:-12px} #s-db-model .dm-match .bx-av:last-child{margin-left:-12px}
+#s-db-model .dm-match .hrt{font-size:40px;z-index:2}
+#s-db-model.st3 .dm-match{--t:var(--p1);box-shadow:0 0 0 6px color-mix(in srgb,var(--p1) 22%,transparent),var(--shadow)}
+#s-db-model .arr{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+#s-db-model g.on .arr{animation:dmdraw .9s var(--ease) forwards;animation-delay:var(--dl,0s)}
+#s-db-model.dm-now g.on .arr{animation:none;stroke-dashoffset:0}
+@keyframes dmdraw{to{stroke-dashoffset:0}}
+#s-db-model .ah-be{fill:var(--be)} #s-db-model .ah-pk{fill:var(--p1)} #s-db-model .ah-p2{fill:var(--p2)}
+#s-db-model .dm-row{position:absolute;left:0;right:0;display:flex;gap:14px;align-items:center}
+#s-db-model .dm-row .chip{font-size:19px}
+#s-db-model .dm-atlas{display:flex;align-items:center;gap:16px;padding:10px 20px;border-radius:16px;border:1px solid color-mix(in srgb,var(--good) 40%,transparent);background:color-mix(in srgb,var(--good) 9%,var(--panel));font-size:20px;color:var(--muted)}
+#s-db-model .dm-atlas b{color:var(--text)} #s-db-model .dm-atlas .leaf{font-size:30px}
+
+/* ===== 9 · match simulator ===== */
+#s-db-sim .bx{height:560px;border-radius:26px}
+#s-db-sim .ms-p{position:absolute;left:0;width:280px;height:250px;padding:18px;border-radius:24px;background:var(--panel);border:2px solid var(--line2);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .4s,box-shadow .4s}
+#s-db-sim .ms-p.done{border-color:color-mix(in srgb,var(--p1) 55%,transparent)}
+#s-db-sim .ms-p.ms-mt{border-color:var(--p1);box-shadow:0 0 0 8px color-mix(in srgb,var(--p1) 16%,transparent),var(--shadow)}
+#s-db-sim .ms-av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:50px;background:radial-gradient(circle at 50% 35%,hsl(var(--h) 85% 68%),hsl(calc(var(--h) + 40) 70% 35%));border:3px solid var(--panel3)}
+#s-db-sim .ms-nm{font-size:24px;font-weight:800} #s-db-sim .ms-nm small{font-size:16px;font-weight:500;color:var(--dim)}
+#s-db-sim .ms-p .btn{margin-top:6px;font-size:18px;padding:11px 20px}
+#s-db-sim .ms-badge{position:absolute;top:14px;right:14px;font-size:15px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--p1);color:#fff;opacity:0;transform:scale(.5);transition:opacity .4s,transform .4s var(--spring)}
+#s-db-sim .ms-p.done .ms-badge{opacity:1;transform:none}
+#s-db-sim .ms-be{position:absolute;left:370px;top:40px;width:520px;height:452px;border-radius:24px;background:color-mix(in srgb,var(--be) 9%,var(--panel));border:2px solid color-mix(in srgb,var(--be) 50%,transparent);padding:14px 16px;box-shadow:var(--shadow);transition:box-shadow .4s}
+#s-db-sim .ms-be.lit{box-shadow:0 0 0 8px color-mix(in srgb,var(--be) 16%,transparent),var(--shadow)}
+#s-db-sim .ms-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--be);margin-bottom:12px}
+#s-db-sim .ms-h small{margin-left:auto;font:600 14px var(--mono);color:var(--dim)}
+#s-db-sim .ms-steps{display:flex;flex-direction:column;gap:10px}
+#s-db-sim .ms-st{display:flex;align-items:center;gap:14px;height:72px;padding:0 16px;border-radius:16px;background:var(--panel);border:2px solid var(--line);transition:border-color .3s,background .3s,transform .3s var(--spring)}
+#s-db-sim .ms-st .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:18px;background:var(--panel3);color:var(--muted);transition:background .3s,color .3s}
+#s-db-sim .ms-st b{display:block;font-size:20px}
+#s-db-sim .ms-st small{display:block;font-size:16px;color:var(--muted);margin-top:2px}
+#s-db-sim .ms-st .rs{margin-left:auto;font-size:26px}
+#s-db-sim .ms-st.on{border-color:var(--be);background:color-mix(in srgb,var(--be) 14%,var(--panel));transform:scale(1.02)}
+#s-db-sim .ms-st.on .n{background:var(--be);color:#0a0a12}
+#s-db-sim .ms-res{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+#s-db-sim .ms-res div{min-height:42px;padding:8px 14px;border-radius:12px;font-size:18px;font-weight:650;background:var(--panel2);border:1px solid var(--line);color:var(--muted);transition:color .3s,border-color .3s,background .3s}
+#s-db-sim .ms-res div.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 10%,var(--panel))}
+#s-db-sim .ms-res div.bad{color:var(--p2);border-color:color-mix(in srgb,var(--p2) 45%,transparent)}
+#s-db-sim .ms-ctl{position:absolute;left:370px;width:520px;top:506px;display:flex;justify-content:center;gap:12px;align-items:center;font-size:16px;color:var(--dim)}
+#s-db-sim .ms-ctl .btn{font-size:16px;padding:9px 18px}
+#s-db-sim .ms-db{position:absolute;left:980px;top:40px;width:400px;height:452px;border-radius:24px;background:color-mix(in srgb,var(--db) 8%,var(--panel));border:2px solid color-mix(in srgb,var(--db) 50%,transparent);padding:14px 16px;box-shadow:var(--shadow)}
+#s-db-sim .ms-dbh{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--db);margin-bottom:12px}
+#s-db-sim .ms-col{border-radius:16px;border:1px dashed var(--line2);padding:10px 12px;margin-bottom:12px}
+#s-db-sim .ms-col.sw{height:190px} #s-db-sim .ms-col.mc{height:150px}
+#s-db-sim .ms-coln{display:flex;align-items:center;gap:8px;font-weight:750;font-size:18px;margin-bottom:10px}
+#s-db-sim .ms-coln .cnt{margin-left:auto;font-size:15px;color:var(--dim)}
+#s-db-sim .ms-doc{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;height:54px;border-radius:14px;background:var(--panel);border:2px solid color-mix(in srgb,var(--db) 45%,transparent);font-size:19px;font-weight:700;animation:msdrop .6s var(--spring) both}
+#s-db-sim .ms-doc .h{color:var(--p1);font-weight:850}
+#s-db-sim .ms-doc.now{animation:none}
+#s-db-sim .ms-doc.m{height:80px;border-color:var(--p1);box-shadow:0 0 22px color-mix(in srgb,var(--p1) 45%,transparent);font-size:20px}
+#s-db-sim .ms-doc.m .e{font-size:36px}
+#s-db-sim .ms-users{font-size:16px;color:var(--dim)}
+@keyframes msdrop{from{opacity:0;transform:translateY(-50px) scale(.85)}to{opacity:1;transform:none}}
+
+/* ===== 10 · prompt 5 ===== */
+#s-db-p5 .bx{height:560px;display:flex;gap:30px;align-items:flex-start}
+#s-db-p5 .p5-l{width:800px;flex:none;display:flex;flex-direction:column;gap:12px}
+#s-db-p5 .p5-boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#s-db-p5 .p5-side{flex:1;display:flex;flex-direction:column;gap:9px}
+#s-db-p5 .p5-side h4{margin-bottom:2px}
+#s-db-p5 .ck{display:flex;align-items:center;gap:14px;padding:9px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+#s-db-p5 .ck .tk{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-weight:900;font-size:17px;color:transparent;transition:background .4s .45s,border-color .4s .45s,color .4s .45s}
+#s-db-p5 .ck.on .tk{background:var(--good);border-color:var(--good);color:#0a0a12}
+#s-db-p5 .ck .tx{font-size:19px;font-weight:700;line-height:1.25}
+#s-db-p5 .ck .tx small{display:block;font-size:16px;font-weight:500;color:var(--muted)}
+#s-db-p5 .ck code{font:600 16px var(--mono);color:var(--db)}
+#s-db-p5 .p5-warn{align-self:flex-start;font-size:18px}
+#s-db-p5 .p5-warn.on{animation:shake .5s .3s}
+
+/* ===== 11 · prove it ===== */
+#s-db-prove .bx{height:560px}
+#s-db-prove .pv-fr{position:absolute;top:0;width:320px;height:392px;border-radius:24px;background:var(--panel);border:2px solid var(--line2);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;align-items:center}
+#s-db-prove .pv-fr .cap{margin-top:auto;text-align:center;font-size:19px;font-weight:750;line-height:1.3}
+#s-db-prove .pv-fr .cap small{display:block;font-size:16px;font-weight:500;color:var(--muted);margin-top:2px}
+#s-db-prove .pv-fr .num{position:absolute;top:-14px;left:-14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:19px;background:var(--grad);color:#fff;box-shadow:var(--shadow)}
+#s-db-prove .pv-ph{width:200px;height:240px;border-radius:26px;background:linear-gradient(180deg,#17121f,#0c0b12);border:3px solid #2b2b3a;position:relative;overflow:hidden;color:#f5f5fa;display:flex;flex-direction:column;align-items:center;padding:16px 12px}
+#s-db-prove .pv-ph .lg{font-weight:850;font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+#s-db-prove .pv-card{width:150px;height:150px;border-radius:18px;display:grid;place-items:center;font-size:76px;background:radial-gradient(circle at 50% 30%,hsl(330 85% 68%),hsl(10 70% 38%) 70%);position:relative}
+#s-db-prove .pv-card b{position:absolute;left:10px;bottom:6px;font-size:18px}
+#s-db-prove .pv-like{position:absolute;top:14px;left:-6px;padding:2px 8px;border:3px solid #3ee0a0;color:#3ee0a0;border-radius:8px;font-weight:900;font-size:18px;transform:rotate(-14deg)}
+#s-db-prove .pv-mt{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;background:radial-gradient(circle,rgba(255,46,122,.55),rgba(10,8,16,.92) 75%);font-weight:900;font-style:italic;font-size:26px;opacity:0}
+#s-db-prove .pv-mt span{font-size:44px;font-style:normal}
+#s-db-prove .pv-fr.on .pv-mt{animation:fadein .5s .9s both}
+#s-db-prove .pv-srv{width:200px;height:200px;margin-top:20px;border-radius:30px;display:grid;place-items:center;font-size:96px;position:relative;background:var(--panel2);border:3px solid color-mix(in srgb,var(--be) 45%,transparent)}
+#s-db-prove .pv-srv.off{filter:grayscale(1);opacity:.6}
+#s-db-prove .pv-srvw{position:relative}
+#s-db-prove .pv-zz{position:absolute;right:-14px;top:4px;font-size:46px}
+#s-db-prove .pv-fr.on .pv-zz{animation:float 2s ease-in-out infinite}
+#s-db-prove .pv-srv .st{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:16px;font-weight:800;padding:4px 12px;border-radius:999px}
+#s-db-prove .pv-srv.off .st{background:var(--panel3);color:var(--muted)}
+#s-db-prove .pv-srv.run .st{background:var(--good);color:#0a0a12}
+#s-db-prove .pv-fr.on .pv-srv.run{animation:pop .6s var(--spring) .3s both}
+#s-db-prove .pv-mlist{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+#s-db-prove .pv-mlist div{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:750;font-size:17px}
+#s-db-prove .pv-mlist .bx-av{width:42px;height:42px;font-size:24px;border-width:2px}
+#s-db-prove .pv-mlist .yes{border:2px solid #34d399}
+#s-db-prove .pv-fr.on .pv-mlist .yes{animation:pop .6s var(--spring) .5s both}
+#s-db-prove .pv-ok{position:absolute;right:10px;top:8px;font-size:15px;font-weight:800;color:#34d399}
+#s-db-prove .pv-agent{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:10px}
+#s-db-prove .pv-agent .who{font-weight:800;font-size:19px;color:var(--ag)}
+#s-db-prove .pv-agent .bub{padding:12px 16px;border-radius:16px 16px 16px 4px;background:color-mix(in srgb,var(--ag) 12%,var(--panel2));border:1px solid color-mix(in srgb,var(--ag) 35%,transparent);font-size:19px}
+#s-db-prove .pv-agent .bub.ok{font-weight:800;font-size:22px;color:var(--p1);border-color:color-mix(in srgb,var(--p1) 45%,transparent);background:color-mix(in srgb,var(--p1) 10%,var(--panel2))}
+#s-db-prove .pv-fr.on .pv-agent .bub{animation:bxin .5s var(--ease) both}
+#s-db-prove .pv-fr.on .pv-agent .bub.ok{animation:pop .6s var(--spring) .8s both}
+@keyframes bxin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#s-db-prove .pv-br{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:var(--panel2)}
+#s-db-prove .pv-br .bar{display:flex;gap:6px;padding:9px 12px;background:var(--panel3)}
+#s-db-prove .pv-br .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}#s-db-prove .pv-br .bar i:nth-child(2){background:#febc2e}#s-db-prove .pv-br .bar i:nth-child(3){background:#28c840}
+#s-db-prove .pv-br .url{margin:10px;padding:6px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:600 16px/1.35 var(--mono);word-break:break-all;border-radius:12px}
+#s-db-prove .pv-br .pg{padding:6px 14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#s-db-prove .pv-br .pg i{height:10px;border-radius:5px;background:var(--line2)}
+#s-db-prove .pv-hit{padding:6px 14px;border-radius:10px;font-weight:850;font-size:22px;color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);border:2px solid var(--good)}
+#s-db-prove .pv-fr.on .pv-hit{animation:pop .6s var(--spring) .5s both}
+#s-db-prove .pv-db{position:absolute;left:0;right:0;top:420px;height:66px;border-radius:20px;display:flex;align-items:center;gap:18px;padding:0 24px;border:2px solid color-mix(in srgb,var(--db) 55%,transparent);background:color-mix(in srgb,var(--db) 10%,var(--panel));font-size:20px;font-weight:650}
+#s-db-prove .pv-db .t{font-weight:850;color:var(--db)}
+#s-db-prove .pv-db .chip{font-size:17px}
+#s-db-prove .pv-db .keep{margin-left:auto;color:var(--muted);font-size:17px}
+#s-db-prove .pv-db.pulse2{animation:pvglow 1.2s var(--ease)}
+@keyframes pvglow{40%{box-shadow:0 0 0 10px color-mix(in srgb,var(--db) 25%,transparent)}}
+#s-db-prove .pv-foot{position:absolute;left:0;right:0;top:506px;display:flex;justify-content:center;gap:14px}
+#s-db-prove .pv-foot .chip{font-size:19px}
+</style>
+
+<!-- ============ 6 · Divider ============ -->
+<section class="slide divider db" id="s-db-div" data-title="Phase 3 · Database" data-phase="database">
+  <div class="bignum">3</div>
+  <div class="dbd-stack">
+    <div class="bx-cyl"></div>
+    <div class="dbd-doc" style="--dl:0s;top:40px">🙂 → ♥ → 👩🏽‍💻</div>
+    <div class="dbd-doc" style="--dl:1.2s;top:40px">👤 Priya, 22</div>
+    <div class="dbd-doc" style="--dl:2.4s;top:40px">💞 You &amp; Priya</div>
+  </div>
+  <div class="bediv">
+    <div class="dk a">Phase 3</div>
+    <h1 class="a" style="--d:.1s">Data<span class="t-db">base</span></h1>
+    <p class="lead a" style="--d:.2s">Give Spark a memory that lasts: a free <b>MongoDB Atlas</b> database in the cloud.</p>
+    <div class="bediv-chips a" style="--d:.3s"><span class="chip db sm">🍃 MongoDB</span><span class="chip db sm">☁️ Atlas · free</span><span class="chip db sm">🗂️ drawers of cards</span><span class="chip db sm">🌱 12 test people</span></div>
+    <div class="getbox a" style="--d:.45s">🎁 <span>By the end: <b>swipes and matches that survive a restart</b></span></div>
+  </div>
+  <aside class="notes">Phase 3. Our API works — but it has the memory of a goldfish. Every time the server restarts, all likes and matches vanish. Now we give it a real <b>database</b>: MongoDB, hosted free in the cloud on <b>Atlas</b>, and the agent writes all the code that talks to it. One prompt, about <b>5 minutes</b> of agent time. By the end, your swipes and matches <b>survive a restart</b>. ~30 sec.</aside>
+</section>
+
+<!-- ============ 7 · Why a database ============ -->
+<section class="slide" id="s-db-why" data-title="Why do we need a database?" data-phase="database" data-steps="2">
+  <div class="bx-hd"><div class="kicker db a">Phase 3 · Database</div>
+  <h2 class="a" style="--d:.08s">Why do we need a <span class="grad">database</span>?</h2></div>
+  <div class="bx">
+    <div class="card bad wy-card wy-l a slidel" style="--d:.15s">
+      <h4>😬 Server memory only <span class="chip bad sm">🧽 whiteboard</span></h4>
+      <div class="wy-srv" style="left:24px;right:24px">
+        <div class="h">⚙️ Express server <span class="led"></span></div>
+        <div class="ml">🧠 MEMORY (RAM)</div>
+        <div class="wy-mem"></div>
+        <div class="boot">⏻ restarting…</div>
+      </div>
+      <div class="wy-empty"><span>😱</span>Memory empty — all likes gone!</div>
+    </div>
+    <div class="card good wy-card wy-r a slider" style="left:710px;--d:.25s">
+      <h4>😌 Server + database <span class="chip good sm">📒 notebook</span></h4>
+      <div class="wy-srv" style="left:24px;width:300px">
+        <div class="h">⚙️ Express <span class="led"></span></div>
+        <div class="ml">🧠 MEMORY (RAM)</div>
+        <div class="wy-mem"></div>
+        <div class="boot">⏻ restarting…</div>
+      </div>
+      <div class="bx-cyl"><div class="cl">🍃 MongoDB</div></div>
+      <svg class="bx-ov" width="670" height="400" viewBox="0 0 670 400"><path class="wire wy-path" d="M 420 236 C 392 180, 352 180, 324 236"/></svg>
+      <div class="wy-ok">↩ loaded back from the DB ✓</div>
+    </div>
+    <div class="wy-ctl a" style="--d:.4s">
+      <button class="btn ghost wy-add" data-no-swipe>♥ Add a like</button>
+      <button class="btn wy-rs" data-no-swipe>⏻ Restart server</button>
+      <button class="btn ghost wy-reset" data-no-swipe>↺ Reset</button>
+    </div>
+    <i class="f" data-f="1"></i>
+    <div class="wy-ana f" data-f="2">
+      <span class="chip bad">🧽 RAM = whiteboard · wiped on restart</span>
+      <span class="chip good">📒 Database = notebook / hard disk · kept forever</span>
+    </div>
+  </div>
+  <aside class="notes">Right now our backend keeps likes in the server's <b>memory</b> (RAM). Click <b>♥ Add a like</b> a couple of times: both servers remember it. Now the scary part — press <b>⏻ Restart server</b> (or →). This happens all the time: the agent changes a file and the server restarts, the laptop sleeps, the cloud redeploys.<br>Left side: everything is <b>gone</b> 😱. Right side: the server forgets too, but the likes were also written to the <b>database</b>, so it simply loads them back.<br>→ Analogy: memory is a <b>whiteboard</b> — fast, but wiped. A database is a <b>notebook</b> on disk — it stays. ~2 min.</aside>
+</section>
+<script>
+(() => {
+  let C = null, tok = 0, busy = false, db = [], memL = [], memR = [];
+  const pair = k => { const P = Deck.people, me = Deck.me; return [[me, P[0]], [P[3], me], [me, P[4]], [P[2], me], [me, P[5]]][k]; };
+  const chip = (k, cls = '', dl = 0) => { const [a, b] = pair(k); return `<span class="bx-like ${cls}" style="--dl:${dl}s;--r:${(k % 2 ? -1 : 1) * (14 + k * 7)}deg">${a.emoji} ${a.name} ♥ ${b.name}</span>`; };
+  const $ = (el, s) => el.querySelector(s);
+  function render(el) {
+    $(el, '.wy-l .wy-mem').innerHTML = memL.map(k => chip(k)).join('');
+    $(el, '.wy-r .wy-mem').innerHTML = memR.map(k => chip(k)).join('');
+    $(el, '.bx-cyl').innerHTML = '<div class="cl">🍃 MongoDB</div>' + db.map(k => chip(k)).join('');
+    $(el, '.wy-add').disabled = db.length >= 5;
+  }
+  function state(el, restarted) {
+    tok++; busy = false; db = [0, 1, 2]; memL = restarted ? [] : [0, 1, 2]; memR = [0, 1, 2];
+    el.querySelectorAll('.wy-srv').forEach(s => s.classList.remove('off'));
+    $(el, '.wy-empty').classList.toggle('on', !!restarted);
+    $(el, '.wy-ok').classList.toggle('on', !!restarted);
+    render(el);
+  }
+  async function add(el) {
+    if (busy || db.length >= 5 || !C) return; const k = db.length, my = tok;
+    db.push(k); memL.push(k); memR.push(k);
+    $(el, '.wy-empty').classList.remove('on'); $(el, '.wy-ok').classList.remove('on');
+    $(el, '.wy-l .wy-mem').insertAdjacentHTML('beforeend', chip(k, 'pop'));
+    $(el, '.wy-r .wy-mem').insertAdjacentHTML('beforeend', chip(k, 'pop'));
+    $(el, '.wy-add').disabled = db.length >= 5;
+    await Deck.travel($(el, '.wy-path'), { color: 'var(--db)', dur: 700, reverse: true, ctx: { alive: () => C.alive() && my === tok } });
+    if (my !== tok || !C.alive()) return;
+    $(el, '.bx-cyl').insertAdjacentHTML('beforeend', chip(k, 'pop'));
+  }
+  async function restart(el) {
+    if (busy || !C) return; busy = true; const my = ++tok, alive = () => C.alive() && my === tok;
+    render(el);
+    $(el, '.wy-empty').classList.remove('on'); $(el, '.wy-ok').classList.remove('on');
+    el.querySelectorAll('.wy-srv').forEach(s => s.classList.add('off'));
+    el.querySelectorAll('.wy-mem .bx-like').forEach((c, j) => setTimeout(() => c.classList.add('fall'), 120 + j * 110));
+    if (!await C.sleep(1500) || !alive()) return;
+    memL = []; memR = []; render(el);
+    $(el, '.wy-l .wy-srv').classList.remove('off'); $(el, '.wy-empty').classList.add('on');
+    if (!await C.sleep(500) || !alive()) return;
+    $(el, '.wy-r .wy-srv').classList.remove('off');
+    const path = $(el, '.wy-path');
+    for (let j = 0; j < db.length; j++) {
+      const k = db[j];
+      Deck.travel(path, { color: 'var(--db)', dur: 650, ctx: { alive } }).then(ok => { if (!ok) return; memR.push(k); $(el, '.wy-r .wy-mem').insertAdjacentHTML('beforeend', chip(k, 'pop')); });
+      if (!await C.sleep(180) || !alive()) return;
+    }
+    if (!await C.sleep(700) || !alive()) return;
+    $(el, '.wy-ok').classList.add('on'); busy = false;
+  }
+  Deck.register('s-db-why', {
+    enter(el, ctx) {
+      C = ctx; state(el, false);
+      const on = (s, f) => { const b = $(el, s); if (b._b) return; b._b = 1; b.addEventListener('click', e => { e.stopPropagation(); b.blur(); f(); }); };
+      on('.wy-add', () => add(el)); on('.wy-rs', () => restart(el)); on('.wy-reset', () => state(el, false));
+    },
+    step(el, n, ctx) {
+      if (ctx.jump) { state(el, n >= 1); return; }
+      if (n === 1) restart(el);
+    },
+    leave() { tok++; busy = false; }
+  });
+})();
+</script>
+
+<!-- ============ 8 · Data model ============ -->
+<section class="slide" id="s-db-model" data-title="Spark's data model (drawers of cards)" data-phase="database">
+  <div class="bx-hd"><div class="kicker db a">Phase 3 · Database</div>
+  <h2 class="a" style="--d:.08s">What Spark <span class="grad">remembers</span></h2></div>
+  <div class="bx">
+    <div class="dm-col users" style="left:490px"></div>
+    <div class="dm-colh a" style="left:0;--d:.1s">🗂️ swipes <span class="chip be sm">who liked whom</span></div>
+    <div class="dm-colh a" style="left:490px;--d:.15s">🗂️ users <span class="chip db sm">12 cards</span></div>
+    <div class="dm-colh a" style="left:980px;--d:.2s">🗂️ matches <span class="chip pk sm">both liked ✓</span></div>
+
+    <div class="dm-card dm-user a" style="left:490px;top:52px;height:120px;--d:.25s"><div class="bx-av" style="--h:210">🙂</div><div><b>You</b><span>21 · Jaipur</span><div class="tags">🎧 🏏 💻</div></div></div>
+    <div class="dm-card dm-user dm-u2 a" style="left:490px;top:222px;height:140px;--d:.35s"><div class="bx-av" style="--h:330">👩🏽‍💻</div><div><b>Priya</b><span>22 · Bengaluru</span><div class="tags">☕ 💻 🎸</div></div></div>
+
+    <div class="dm-card dm-sw f left" data-f="2" style="left:0;top:52px;height:120px;--t:var(--be)"><div class="row"><div class="bx-av" style="--h:210">🙂</div><span class="h">→ ♥ →</span><div class="bx-av" style="--h:330">👩🏽‍💻</div></div><div class="dm-cap"><b>You</b> liked <b>Priya</b> · 7:02pm</div></div>
+    <div class="dm-card dm-sw f left" data-f="3" style="left:0;top:242px;height:120px;--t:var(--p2)"><div class="row"><div class="bx-av" style="--h:330">👩🏽‍💻</div><span class="h">→ ♥ →</span><div class="bx-av" style="--h:210">🙂</div></div><div class="dm-cap"><b>Priya</b> liked <b>You</b> · 7:05pm</div></div>
+    <div class="dm-card dm-match f zoom" data-f="3" style="left:980px;top:52px;height:150px"><div class="row"><div class="bx-av" style="--h:210">🙂</div><span class="hrt">💖</span><div class="bx-av" style="--h:330">👩🏽‍💻</div></div><div class="dm-cap"><b>You &amp; Priya</b> · matched 7:05pm</div></div>
+
+    <svg class="bx-ov" width="1380" height="440" viewBox="0 0 1380 440">
+      <defs>
+        <marker id="dm-ah-be" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-be" d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="dm-ah-p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-p2" d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="dm-ah-pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-pk" d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+      <g class="f fade" data-f="2">
+        <path class="arr" style="stroke:var(--be);--dl:.5s" marker-end="url(#dm-ah-be)" d="M 404 100 C 450 100, 440 112, 484 112"/>
+        <path class="arr" style="stroke:var(--be);--dl:.8s" marker-end="url(#dm-ah-be)" d="M 404 124 C 455 124, 430 292, 484 292"/>
+      </g>
+      <g class="f fade" data-f="3">
+        <path class="arr" style="stroke:var(--p2);--dl:.5s" marker-end="url(#dm-ah-p2)" d="M 404 290 C 450 290, 440 298, 484 298"/>
+        <path class="arr" style="stroke:var(--p2);--dl:.8s" marker-end="url(#dm-ah-p2)" d="M 404 314 C 455 314, 430 124, 484 124"/>
+        <path class="arr" style="stroke:var(--p1);--dl:1.6s" marker-end="url(#dm-ah-pk)" d="M 976 115 C 930 115, 940 112, 896 112"/>
+        <path class="arr" style="stroke:var(--p1);--dl:1.9s" marker-end="url(#dm-ah-pk)" d="M 976 140 C 930 140, 945 292, 896 292"/>
+      </g>
+    </svg>
+
+    <div class="dm-row f" data-f="1" style="top:440px">
+      <span class="chip db">🗂️ collection = a drawer of similar cards</span>
+      <span class="chip db">📄 document = one card</span>
+    </div>
+    <div class="dm-row f" data-f="4" style="top:496px">
+      <div class="dm-atlas"><span class="leaf">☁️</span><span><b>MongoDB Atlas</b> = these drawers, in the cloud · <b>free</b> · nothing to install</span></div>
+    </div>
+  </div>
+  <aside class="notes">A database is like a cupboard with <b>drawers</b>. Each drawer (a <b>collection</b>) holds similar <b>cards</b> (documents). Spark needs three drawers: <b>users</b>, <b>swipes</b> and <b>matches</b>.<br>→ When I like Priya, one card goes into the swipes drawer: "You liked Priya". It points at both people.<br>→ Later Priya likes me back, so another swipe card goes in, the other way round. Both exist, so the backend adds a card to the <b>matches</b> drawer: "You &amp; Priya". That's everything Spark needs to remember!<br>→ We won't install anything: <b>MongoDB Atlas</b> keeps these drawers in the cloud, for free. The agent writes all the database code; you just describe what to remember. ~2 min.</aside>
+</section>
+<script>
+Deck.register('s-db-model', {
+  enter(el) { for (let k = 1; k <= 4; k++) el.classList.remove('st' + k); },
+  step(el, n, ctx) {
+    for (let k = 1; k <= 4; k++) el.classList.toggle('st' + k, n >= k);
+    el.classList.toggle('dm-now', !!ctx.jump);
+    if (n === 3 && !ctx.jump) ctx.sleep(1900).then(ok => ok && Deck.step() === 3 && Deck.confetti(el.querySelector('.dm-match'), { n: 60 }));
+  }
+});
+</script>
+
+<!-- ============ 9 · Match simulator ============ -->
+<section class="slide" id="s-db-sim" data-title="How a match happens (simulator)" data-phase="database" data-steps="2">
+  <div class="bx-hd"><div class="kicker db a">Phase 3 · Database · the aha moment</div>
+  <h2 class="a" style="--d:.08s">How a <span class="grad">match</span> happens</h2></div>
+  <div class="bx">
+    <svg class="bx-ov" width="1380" height="560" viewBox="0 0 1380 560">
+      <path class="wire ms-wy" d="M 280 135 C 325 135, 325 180, 370 180"/>
+      <path class="wire ms-wp" d="M 280 425 C 325 425, 325 380, 370 380"/>
+      <path class="wire ms-ws" d="M 890 170 C 935 170, 935 160, 980 160"/>
+      <path class="wire ms-wm" d="M 890 400 C 935 400, 935 400, 980 400"/>
+    </svg>
+    <div class="ms-p a slidel" data-who="you" style="top:10px;--d:.15s"><div class="ms-badge">♥ liked</div><div class="ms-av" style="--h:210">🙂</div><div class="ms-nm">You</div><button class="btn ms-like" data-who="you" data-no-swipe>♥ You like Priya</button></div>
+    <div class="ms-p a slidel" data-who="priya" style="top:300px;--d:.25s"><div class="ms-badge">♥ liked</div><div class="ms-av" style="--h:330">👩🏽‍💻</div><div class="ms-nm">Priya <small>· 22 · Bengaluru</small></div><button class="btn ms-like" data-who="priya" data-no-swipe>♥ Priya likes You</button></div>
+    <div class="ms-be a pop" style="--d:.3s">
+      <div class="ms-h">⚙️ Backend: on every right-swipe <small>/api/swipes</small></div>
+      <div class="ms-steps">
+        <div class="ms-st"><span class="n">1</span><div><b>Save the like</b><small class="s0">into the swipes drawer</small></div><span class="rs"></span></div>
+        <div class="ms-st"><span class="n">2</span><div><b class="s1">Did Priya already like you?</b><small>look in the swipes drawer</small></div><span class="rs"></span></div>
+        <div class="ms-st"><span class="n">3</span><div><b>Both liked → create a match 💖</b><small>only if step 2 says yes</small></div><span class="rs"></span></div>
+      </div>
+      <div class="ms-res"><div class="r1">Waiting for a swipe… 👆</div><div class="r2">&nbsp;</div></div>
+    </div>
+    <div class="ms-ctl a" style="--d:.45s"><button class="btn ghost ms-reset" data-no-swipe>↺ Reset</button><span>or press → to swipe</span></div>
+    <div class="ms-db a slider" style="--d:.35s">
+      <div class="ms-dbh">🍃 Database <span class="ms-users" style="margin-left:auto">👤 users: 12</span></div>
+      <div class="ms-col sw"><div class="ms-coln">🗂️ swipes <span class="cnt">0 cards</span></div><div class="ms-docs"></div></div>
+      <div class="ms-col mc"><div class="ms-coln">🗂️ matches <span class="cnt">0 cards</span></div><div class="ms-docs"></div></div>
+    </div>
+  </div>
+  <aside class="notes">This is the <b>aha</b> of the whole workshop, so slow down here. Click <b>♥ You like Priya</b> (or →). The app tells the backend, and the backend does three simple things. <b>1</b> Save the like as a card in the swipes drawer. <b>2</b> Ask the database: <b>"has Priya already liked you?"</b> Not yet, so no match.<br>Now click <b>♥ Priya likes You</b>. Same three steps: save, then ask "has You already liked Priya?" Yes! <b>3</b> Both liked each other, so the backend creates a <b>match</b> card. <b>It's a Match!</b> 🎉<br>Reset and try it in the other order: same result. This is exactly the rule we give the agent in Prompt 5: "if the other person already liked me, create a Match". ~3 min.</aside>
+</section>
+<script>
+(() => {
+  let C = null, tok = 0, liked = {}, matched = false, chain = Promise.resolve();
+  const $ = (el, s) => el.querySelector(s);
+  const other = w => w === 'you' ? 'priya' : 'you';
+  const Nm = w => w === 'you' ? 'You' : 'Priya';
+  const AV = { you: '🙂', priya: '👩🏽‍💻' };
+  const swDoc = (a, b, now) => `<div class="ms-doc ${now ? 'now' : ''}">${AV[a]} ${Nm(a)} <span class="h">→ ♥ →</span> ${AV[b]} ${Nm(b)}</div>`;
+  const mDoc = (now) => `<div class="ms-doc m ${now ? 'now' : ''}"><span class="e">🙂💖👩🏽‍💻</span> You &amp; Priya</div>`;
+  function labels(el, a, b) {
+    $(el, '.s0').textContent = `${Nm(a)} → ♥ → ${Nm(b)}`;
+    $(el, '.s1').textContent = b === 'you' ? 'Did You already like Priya?' : 'Did Priya already like you?';
+  }
+  const hl = (el, k) => el.querySelectorAll('.ms-st').forEach((d, i) => d.classList.toggle('on', i === k));
+  const mark = (el, k, t) => { el.querySelectorAll('.ms-st .rs')[k].textContent = t; };
+  const clearMarks = el => el.querySelectorAll('.ms-st .rs').forEach(r => r.textContent = '');
+  const res = (el, k, txt, cls = '') => { const d = $(el, '.r' + k); d.className = 'r' + k + ' ' + cls; d.innerHTML = txt; };
+  const docsEl = (el, k) => el.querySelectorAll('.ms-docs')[k];
+  function counts(el) { el.querySelectorAll('.ms-col').forEach(c => { const n = c.querySelectorAll('.ms-doc').length; c.querySelector('.cnt').textContent = n + (n === 1 ? ' card' : ' cards'); }); }
+  function marks(el, lock) {
+    el.querySelectorAll('.ms-p').forEach(p => { const w = p.dataset.who; p.classList.toggle('done', !!liked[w]); p.classList.toggle('ms-mt', matched); p.querySelector('.ms-like').disabled = lock || !!liked[w]; });
+  }
+  function reset(el) {
+    tok++; liked = {}; matched = false; chain = Promise.resolve();
+    el.querySelector('.match')?.remove();
+    labels(el, 'you', 'priya'); hl(el, -1); clearMarks(el);
+    el.querySelectorAll('.ms-docs').forEach(d => d.innerHTML = '');
+    res(el, 1, 'Waiting for a swipe… 👆'); res(el, 2, '&nbsp;');
+    $(el, '.ms-be').classList.remove('lit'); el.querySelectorAll('.wire').forEach(w => w.classList.remove('lit'));
+    counts(el); marks(el);
+  }
+  function instant(el, n) {
+    reset(el);
+    if (n >= 1) { liked.you = true; docsEl(el, 0).innerHTML += swDoc('you', 'priya', 1); mark(el, 0, '✅'); mark(el, 1, '❌');
+      res(el, 1, '✗ Not yet: Priya hasn\'t liked you (yet)', 'bad'); res(el, 2, '📱 The app hears: “no match yet” 🤞'); }
+    if (n >= 2) { liked.priya = true; matched = true; docsEl(el, 0).innerHTML += swDoc('priya', 'you', 1); docsEl(el, 1).innerHTML = mDoc(1);
+      labels(el, 'priya', 'you'); mark(el, 1, '✅'); mark(el, 2, '💖');
+      res(el, 1, '✓ Yes! You liked Priya first', 'good'); res(el, 2, '📱 The app hears: “It\'s a match!” 💖', 'good'); }
+    counts(el); marks(el);
+  }
+  const lit = (w, on, col) => { w.classList.toggle('lit', !!on); if (col) w.style.setProperty('--t', col); };
+  async function act(el, a) {
+    if (liked[a] || !C) return;
+    const my = tok, alive = () => C.alive() && my === tok, b = other(a);
+    const wP = $(el, a === 'you' ? '.ms-wy' : '.ms-wp'), wS = $(el, '.ms-ws'), wM = $(el, '.ms-wm'), be = $(el, '.ms-be');
+    marks(el, true);
+    const T = (p, o) => Deck.travel(p, { dur: 900, ctx: { alive }, ...o });
+    labels(el, a, b); hl(el, -1); clearMarks(el);
+    res(el, 1, `📨 ${Nm(a)} swiped right on ${Nm(b)}…`); res(el, 2, '&nbsp;');
+    lit(wP, 1, 'var(--p2)');
+    if (!await T(wP, { color: 'var(--p2)', label: '♥ like' })) return; lit(wP, 0);
+    be.classList.add('lit'); hl(el, 0);
+    if (!await C.sleep(500) || !alive()) return;
+    lit(wS, 1, 'var(--db)');
+    if (!await T(wS, { color: 'var(--db)', label: 'save' })) return;
+    liked[a] = true; docsEl(el, 0).insertAdjacentHTML('beforeend', swDoc(a, b)); counts(el); marks(el, true); mark(el, 0, '✅');
+    if (!await C.sleep(500) || !alive()) return;
+    hl(el, 1); res(el, 1, b === 'you' ? '🔍 Has You already liked Priya?' : '🔍 Has Priya already liked you?');
+    if (!await T(wS, { color: 'var(--be)', label: 'look' })) return;
+    if (!await C.sleep(400) || !alive()) return;
+    const found = !!liked[b];
+    if (!await T(wS, { color: found ? 'var(--good)' : 'var(--bad)', label: found ? 'yes ✓' : 'not yet', reverse: true })) return;
+    lit(wS, 0); mark(el, 1, found ? '✅' : '❌');
+    if (!found) {
+      res(el, 1, b === 'you' ? '✗ Not yet: you haven\'t liked Priya (yet)' : '✗ Not yet: Priya hasn\'t liked you (yet)', 'bad'); hl(el, -1);
+    } else {
+      res(el, 1, `✓ Yes! ${Nm(b)} liked ${a === 'you' ? 'you' : 'Priya'} first`, 'good');
+      hl(el, 2); if (!await C.sleep(600) || !alive()) return;
+      lit(wM, 1, 'var(--p1)');
+      if (!await T(wM, { color: 'var(--p1)', label: 'match!' })) return; lit(wM, 0);
+      matched = true; docsEl(el, 1).insertAdjacentHTML('beforeend', mDoc()); counts(el); marks(el, true); mark(el, 2, '💖');
+    }
+    be.classList.remove('lit');
+    lit(wP, 1, 'var(--be)');
+    if (!await T(wP, { color: 'var(--be)', label: found ? 'match!' : 'no match yet', reverse: true })) return; lit(wP, 0);
+    res(el, 2, found ? '📱 The app hears: “It\'s a match!” 💖' : '📱 The app hears: “no match yet” 🤞', found ? 'good' : '');
+    marks(el);
+    if (found) { if (!await C.sleep(300) || !alive()) return; Deck.match($(el, '.bx'), Deck.people[0]); }
+  }
+  const queue = (el, a) => { const my = tok; chain = chain.then(() => my === tok && act(el, a)).catch(e => console.error(e)); };
+  Deck.register('s-db-sim', {
+    enter(el, ctx) {
+      C = ctx; reset(el);
+      el.querySelectorAll('.ms-like').forEach(b => { if (b._b) return; b._b = 1; b.addEventListener('click', e => { e.stopPropagation(); b.blur(); queue(el, b.dataset.who); }); });
+      const r = $(el, '.ms-reset'); if (!r._b) { r._b = 1; r.addEventListener('click', e => { e.stopPropagation(); r.blur(); reset(el); }); }
+    },
+    step(el, n, ctx) {
+      if (ctx.jump) { instant(el, n); return; }
+      if (n === 1) queue(el, liked.you ? 'priya' : 'you');
+      if (n === 2) queue(el, liked.priya ? 'you' : 'priya');
+    },
+    leave(el) { tok++; el.querySelector('.match')?.remove(); }
+  });
+})();
+</script>
+
+<!-- ============ 10 · Prompt 5 ============ -->
+<section class="slide" id="s-db-p5" data-title="Prompt 5 · Add the database" data-phase="database">
+  <div class="bx-hd"><div class="kicker db a">Phase 3 · Database · Prompt 5</div>
+  <h2 class="a" style="--d:.08s">Plug in <span class="grad">MongoDB</span></h2></div>
+  <div class="bx">
+    <div class="p5-l">
+    <div class="prompt sm a" data-label="Prompt 5 · Add the database" data-mode="Planning"><pre>Replace the in-memory data in /server with <span class="hd">MongoDB</span> using <span class="hd">Mongoose</span>.
+- Read the connection string from <span class="hd">server/.env (MONGODB_URI)</span>. Add .env to .gitignore and create .env.example.
+- Models: <span class="hd">User</span> { name, age, city, bio, photo, interests }, <span class="hd">Swipe</span> { from, to, liked, createdAt }, <span class="hd">Match</span> { users: [userId, userId], createdAt }.
+- On POST /api/swipes: save the Swipe; if the other person already liked me, create a Match and return { match: true, matchedUser }.
+- Write a seed script (<span class="hg">npm run seed</span>) that clears the DB and inserts 12 users, with a few of them already liking user #1.
+- Keep the same endpoints so the frontend does not need to change.
+<b>Run the seed, restart the server and prove with curl that the data survives a restart.</b></pre></div>
+      <div class="p5-boxes">
+        <div class="bx-ck f" data-f="7"><h5>✅ Check it</h5><p>Atlas → <b>Browse Collections</b>: the users drawer has <b>12 people</b>. The agent's walkthrough says <b>“survives a restart ✓”</b>.</p></div>
+        <div class="bx-fx f" data-f="7" style="transition-delay:.15s"><h5>🔧 If not, say:</h5><q>The server can't connect to MongoDB. Check MONGODB_URI in server/.env and Network Access in Atlas, then try again.</q></div>
+      </div>
+    </div>
+    <div class="p5-side">
+      <h4 class="a" style="--d:.2s">☁️ Atlas in 5 steps <span class="tiny">· before you paste</span></h4>
+      <div class="ck f left" data-f="1"><span class="tk">✓</span><span class="tx">Create a free cluster<small>mongodb.com/atlas → <b>M0 Free</b></small></span></div>
+      <div class="ck f left" data-f="2"><span class="tk">✓</span><span class="tx">Add a database user<small>username + password (save it!)</small></span></div>
+      <div class="ck f left" data-f="3"><span class="tk">✓</span><span class="tx">Network Access → allow your IP<small>workshop shortcut: <code>0.0.0.0/0</code></small></span></div>
+      <div class="ck f left" data-f="4"><span class="tk">✓</span><span class="tx">Connect → Drivers<small>copy the connection string</small></span></div>
+      <div class="ck f left" data-f="5"><span class="tk">✓</span><span class="tx">Paste into <code>server/.env</code><small>after <code>MONGODB_URI=</code>, with your password</small></span></div>
+      <span class="chip bad p5-warn f zoom" data-f="6">🚫 Never share or commit <b>.env</b>: it holds your password</span>
+    </div>
+  </div>
+  <aside class="notes">Everyone needs a free MongoDB Atlas database first, ideally created during setup. If not, press → for each step and do it together. <b>1</b> Create a free M0 cluster. <b>2</b> Add a database user and write the password down. <b>3</b> Network Access: for today allow <span class="mono">0.0.0.0/0</span> (everyone) so college Wi-Fi works; tighten it later. <b>4</b> Connect → Drivers → copy the string. <b>5</b> Paste it into <span class="mono">server/.env</span> after MONGODB_URI=, replacing &lt;password&gt;.<br>→ <b>Never share .env</b>: that's why the prompt asks for .gitignore.<br>→ Paste Prompt 5 in Planning mode, about <b>5 min</b> of build time. Then <b>check it</b>: in Atlas, Browse Collections shows the users drawer with 12 people. If it can't connect, don't panic; tell the agent in plain words. Stuck? Compare with <span class="mono">spark-app/server</span>.</aside>
+</section>
+
+<!-- ============ 11 · Prove it survived ============ -->
+<section class="slide" id="s-db-prove" data-title="Prove it survived a restart" data-phase="database">
+  <div class="bx-hd"><div class="kicker db a">Phase 3 · Database</div>
+  <h2 class="a" style="--d:.08s">Prove it <span class="grad">survived</span></h2></div>
+  <div class="bx">
+    <div class="pv-fr f zoom" data-f="1" style="left:0"><span class="num">1</span>
+      <div class="pv-agent"><div class="who">🤖 Agent</div><div class="bub">I liked <b>Priya</b> as you (u1)…</div><div class="bub ok">💖 It's a match!</div></div>
+      <div class="cap">The agent likes Priya<small>(it does this in its test)</small></div>
+    </div>
+    <div class="pv-fr f zoom" data-f="2" style="left:353px"><span class="num">2</span>
+      <div class="pv-srvw"><div class="pv-srv off">⚙️<span class="st">stopped</span></div><span class="pv-zz">💤</span></div>
+      <div class="cap">Stop the server<small>its memory is wiped</small></div>
+    </div>
+    <div class="pv-fr f zoom" data-f="3" style="left:706px"><span class="num">3</span>
+      <div class="pv-srv run">⚙️<span class="st">⚡ running again</span></div>
+      <div class="cap">Start it again<small>it reconnects to the database</small></div>
+    </div>
+    <div class="pv-fr f zoom" data-f="4" style="left:1060px"><span class="num">4</span>
+      <div class="pv-br"><div class="bar"><i></i><i></i><i></i></div><div class="url">localhost:5001/api/matches/u1</div>
+        <div class="pg"><i style="width:80%"></i><span class="pv-hit">Priya ✓</span><i style="width:60%"></i><i style="width:72%"></i><i style="width:45%"></i></div></div>
+      <div class="cap">Open your matches<small>in the browser: Priya is still there ✓</small></div>
+    </div>
+    <div class="pv-db a" style="--d:.2s"><span class="t">🍃 MongoDB Atlas</span><span class="chip db">👤 12 users</span><span class="chip pk">💞 You &amp; Priya</span><span class="keep">never forgets, even while the server sleeps 💤</span></div>
+    <div class="pv-foot f" data-f="4" style="transition-delay:.6s"><span class="chip good">✅ Check it yourself in the browser · after Phase 4, in the real app</span></div>
+  </div>
+  <aside class="notes">This is how you know the database really works. Press → four times. <b>1</b> The last line of Prompt 5 makes the agent like Priya for you: the seed made her like you already, so it's a match. <b>2</b> The server is stopped, so its memory is wiped. <b>3</b> It starts again. <b>4</b> Now <b>you</b> check: open <span class="mono">localhost:5001/api/matches/u1</span> in your browser. <b>Priya is still there</b> ✓, because she lives in the database now, not in the server's memory. After Phase 4 you can repeat this in the real app. 🎉 If she's gone, tell the agent: "my match disappeared after a restart, it should be saved in MongoDB". ~1 min.</aside>
+</section>
+<script>
+Deck.register('s-db-prove', {
+  step(el, n, ctx) {
+    if (ctx.jump || !n) return;
+    const db = el.querySelector('.pv-db'); db.classList.remove('pulse2'); void db.offsetWidth; db.classList.add('pulse2');
+    if (n === 4) ctx.sleep(900).then(ok => ok && Deck.step() === 4 && Deck.confetti(el.querySelector('.pv-hit'), { n: 90 }));
+  }
+});
+</script>

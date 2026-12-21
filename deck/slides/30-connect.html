@@ -1,0 +1,562 @@
+<style>
+/* ============ 30 · Connect (shared header) ============ */
+.c30-h{font-size:54px;margin:12px 0 0}
+
+/* ---------- divider ---------- */
+#s-c-div .cd-strip{display:flex;align-items:center;margin-top:38px}
+#s-c-div .cd-node{--t:var(--fe);width:86px;height:86px;border-radius:24px;display:grid;place-items:center;font-size:40px;background:color-mix(in srgb,var(--t) 14%,var(--panel));border:2px solid color-mix(in srgb,var(--t) 50%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--t) 8%,transparent)}
+#s-c-div .cd-node.be{--t:var(--be)} #s-c-div .cd-node.db{--t:var(--db)}
+#s-c-div .cd-line{position:relative;width:130px;height:4px;margin:0 6px;border-radius:2px;background:var(--line2)}
+#s-c-div .cd-line i{position:absolute;top:-6px;left:0;width:16px;height:16px;border-radius:50%;background:var(--p1);box-shadow:0 0 16px var(--p1);animation:cdgo 1.8s var(--ease) infinite}
+#s-c-div .cd-line i+i{background:var(--good);box-shadow:0 0 16px var(--good);animation-direction:reverse;animation-delay:.9s}
+#s-c-div .cd-lbl{margin-left:22px;font:600 18px var(--mono);color:var(--muted)}
+@keyframes cdgo{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 16px);opacity:0}}
+
+/* ---------- the full loop ---------- */
+#s-c-loop .cl-top{display:flex;align-items:flex-end;justify-content:space-between}
+#s-c-loop .cl-hint{font-size:19px;color:var(--muted);padding:10px 16px;border-radius:14px;border:1px dashed var(--line2);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+#s-c-loop .cl-world{position:relative;width:1380px;height:452px;margin-top:20px}
+#s-c-loop .cl-svg{position:absolute;inset:0;width:1380px;height:452px;overflow:visible;pointer-events:none;z-index:4}
+#s-c-loop .cl-svg .wl{font:600 15px var(--mono);fill:var(--dim);letter-spacing:.04em}
+#s-c-loop .cl-fe{position:absolute;left:0;top:0;width:290px;height:452px;border-radius:26px;border:2px solid color-mix(in srgb,var(--fe) 45%,transparent);background:color-mix(in srgb,var(--fe) 7%,var(--panel));box-shadow:var(--shadow);transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease)}
+#s-c-loop .cl-fe.lit{box-shadow:0 0 0 8px color-mix(in srgb,var(--fe) 16%,transparent),var(--shadow);background:color-mix(in srgb,var(--fe) 15%,var(--panel))}
+#s-c-loop .cl-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 0 16px;font-weight:800;font-size:19px}
+#s-c-loop .cl-port{font:700 15px var(--mono);padding:4px 9px;border-radius:8px;background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t);border:1px solid color-mix(in srgb,var(--t) 40%,transparent)}
+#s-c-loop .cl-phonebox{position:absolute;left:53px;top:56px;width:184px;height:373px}
+#s-c-loop .cl-phonebox .phone{transform:scale(.54);transform-origin:0 0}
+#s-c-loop .cl-toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,10px);opacity:0;white-space:nowrap;padding:7px 13px;border-radius:99px;background:var(--panel3);font-size:16px;font-weight:650;transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease);z-index:5}
+#s-c-loop .cl-toast.show{opacity:1;transform:translate(-50%,0)}
+#s-c-loop .node.cl-n{transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease);top:46px;width:340px;height:360px;justify-content:flex-start;align-items:stretch;gap:0;padding:0;text-align:left}
+#s-c-loop .cl-be{left:520px} #s-c-loop .cl-db{left:1040px}
+#s-c-loop .cl-n .cl-lh{padding:16px 16px 12px 18px;font-size:21px}
+#s-c-loop .cl-n .cl-lh span:first-child{color:var(--t)}
+#s-c-loop .cl-code{display:flex;flex-direction:column;gap:8px;padding:4px 14px}
+#s-c-loop .cl-ln{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font:650 18px var(--sans);color:var(--muted);border:1px solid var(--line);background:var(--panel2);transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease)}
+#s-c-loop .cl-ln b{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;background:var(--panel3);color:var(--dim);transition:background .4s,color .4s}
+#s-c-loop .cl-ln.lit{color:var(--text);border-color:color-mix(in srgb,var(--be) 60%,transparent);background:color-mix(in srgb,var(--be) 18%,var(--panel2));transform:translateX(6px)}
+#s-c-loop .cl-ln.lit b{background:var(--be);color:#0a0a12}
+#s-c-loop .cl-coll{margin:0 18px 8px;font:700 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#s-c-loop .cl-rows{display:flex;flex-direction:column;gap:8px;padding:0 14px}
+#s-c-loop .cl-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:12px;font:650 18px var(--sans);color:var(--muted);background:var(--panel2);border:1px solid var(--line);transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease)}
+#s-c-loop .cl-row b{font-size:17px}
+#s-c-loop .cl-row .lk{color:var(--p1)} #s-c-loop .cl-row .np{color:var(--bad)}
+#s-c-loop .cl-row.new{color:var(--text);border-color:color-mix(in srgb,var(--db) 60%,transparent);background:color-mix(in srgb,var(--db) 16%,var(--panel2));animation:clin .6s var(--spring) both}
+#s-c-loop .cl-row.new::after{content:"new";font:800 11px var(--sans);text-transform:uppercase;letter-spacing:.1em;padding:2px 7px;border-radius:6px;background:var(--db);color:#0a0a12;margin-left:auto;margin-right:10px;order:1}
+#s-c-loop .cl-row.new b{order:2}
+#s-c-loop .cl-row.hit{color:var(--text);border-color:var(--good);background:color-mix(in srgb,var(--good) 20%,var(--panel2));box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 16%,transparent);transform:scale(1.03)}
+#s-c-loop .cl-row.miss{border-color:var(--bad)}
+@keyframes clin{from{opacity:0;transform:translateY(-16px) scale(.9)}to{opacity:1;transform:none}}
+#s-c-loop .cl-steps{display:flex;gap:12px;margin-top:20px}
+#s-c-loop .cl-pill{--t:var(--fe);flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:18px;font-weight:650;color:var(--dim);transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease)}
+#s-c-loop .cl-pill i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--mono);background:var(--panel3);color:var(--dim)}
+#s-c-loop .cl-pill.be{--t:var(--be)} #s-c-loop .cl-pill.db{--t:var(--db)}
+#s-c-loop .cl-pill.done{color:var(--muted)} #s-c-loop .cl-pill.done i{background:color-mix(in srgb,var(--t) 30%,transparent);color:var(--t)}
+#s-c-loop .cl-pill.now{color:var(--text);border-color:var(--t);background:color-mix(in srgb,var(--t) 15%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--t) 12%,transparent);transform:translateY(-3px)}
+#s-c-loop .cl-pill.now i{background:var(--t);color:#0a0a12}
+
+/* ---------- prompt 6 / 7: check it + if not ---------- */
+#s-c-p6 .p6-grid{display:grid;grid-template-columns:1fr 540px;gap:32px;margin-top:22px;align-items:start}
+#s-c-p6 .p6-side{display:flex;flex-direction:column;gap:14px}
+.c30-ck{padding:16px 20px;border-radius:20px;border:1px solid color-mix(in srgb,var(--good) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--good) 12%,var(--panel)),var(--panel) 80%);box-shadow:var(--shadow)}
+.c30-ck .h{font-size:20px;font-weight:800;color:var(--good);margin-bottom:8px}
+.c30-ck .i{display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.4;color:var(--muted);margin-top:6px}
+.c30-ck .i b{color:var(--text)}
+.c30-ck .i>span{flex:none;width:26px;height:26px;margin-top:1px;border-radius:8px;display:grid;place-items:center;font:700 14px var(--mono);background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--good)}
+.c30-if .ph b{color:#fcd34d!important}
+#s-c-p6 .p6-wt{font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+#s-c-p6 .p6-words{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#s-c-p6 .cw{--t:var(--fe);padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--t) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--t) 35%,transparent)}
+#s-c-p6 .cw.be{--t:var(--be)} #s-c-p6 .cw.pk{--t:var(--p1)}
+#s-c-p6 .cw-w{display:flex;align-items:center;gap:8px;font:800 20px var(--mono);color:var(--t)}
+#s-c-p6 .cw-w i{font-style:normal;font-size:24px;display:inline-block}
+#s-c-p6 .cw.on .cw-w i{animation:cwring 1.6s ease-in-out infinite}
+#s-c-p6 .cw.pk.on .cw-w i{animation:pulse 1.6s ease-in-out infinite}
+#s-c-p6 .cw.be.on .cw-w i{animation:cwnod 2s ease-in-out infinite}
+#s-c-p6 .cw-d{font-size:16px;line-height:1.35;color:var(--muted);margin-top:4px}
+#s-c-p6 .cw-d b{color:var(--text)}
+@keyframes cwring{0%,40%,100%{transform:none}5%,15%,25%{transform:rotate(-14deg)}10%,20%,30%{transform:rotate(14deg)}}
+@keyframes cwnod{0%,60%,100%{transform:none}70%{transform:translateY(3px) rotate(-6deg)}80%{transform:translateY(-1px)}}
+#s-c-p7 .p7-left{display:flex;flex-direction:column;gap:18px}
+#s-c-p7 .p7-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+
+/* ---------- prompt 7 + before/after ---------- */
+#s-c-p7 .p7-grid{display:grid;grid-template-columns:1fr 470px;gap:40px;margin-top:22px;align-items:start}
+#s-c-p7 .ba{display:flex;flex-direction:column;align-items:center;gap:14px}
+#s-c-p7 .ba-tg{display:flex;padding:5px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2)}
+#s-c-p7 .ba-tg button{border:0;background:none;cursor:pointer;padding:9px 22px;border-radius:999px;font-weight:750;font-size:18px;color:var(--muted);transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease)}
+#s-c-p7 .ba-tg button.cur{background:var(--panel);color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#s-c-p7 .ba-tg button.cur.af{background:var(--grad);color:#fff}
+#s-c-p7 .ba-ph{display:flex;gap:26px}
+#s-c-p7 .ba-one{display:flex;flex-direction:column;align-items:center;gap:8px}
+#s-c-p7 .ba-box{width:211px;height:428px}
+#s-c-p7 .ba-box .phone{transform:scale(.62);transform-origin:0 0}
+#s-c-p7 .ba-cap{font-size:17px;font-weight:700;color:var(--muted)}
+/* before: ugly default html */
+#s-c-p7 .ugly{position:absolute;inset:0;background:#fff;color:#000;font-family:"Times New Roman",Times,serif;padding:70px 22px 20px;font-size:22px}
+#s-c-p7 .ugly h1{font-size:34px;margin:0 0 12px;font-weight:700;letter-spacing:0}
+#s-c-p7 .ugly label{display:block;margin:6px 0}
+#s-c-p7 .ugly button{font:20px Arial,sans-serif;color:#000;background:#efefef;border:1px solid #767676;border-radius:2px;padding:2px 10px;margin-top:12px}
+#s-c-p7 .ugly .ucard{height:300px;background:#ddd;display:grid;place-items:center;font-size:120px;margin-bottom:10px}
+#s-c-p7 .ugly .umatch{position:absolute;left:30px;right:30px;top:230px;background:#fff;border:2px solid #000;padding:18px;font-size:24px}
+/* after: picker */
+#s-c-p7 .pick{position:absolute;inset:0;padding:78px 26px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,46,122,.35),transparent 60%),linear-gradient(180deg,#17121f,#0c0b12);color:#fff;animation:fadein .5s both}
+#s-c-p7 .pick h5{margin:0;font-size:40px;font-weight:900;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s-c-p7 .pick p{font-size:18px;opacity:.7;margin:6px 0 22px}
+#s-c-p7 .pick-g{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+#s-c-p7 .pick-a{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;border:0;background:none;color:#fff;font-weight:700;font-size:19px}
+#s-c-p7 .pick-a span{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:50px;background:radial-gradient(circle at 50% 35%,hsl(var(--h) 85% 68%),hsl(calc(var(--h) + 40) 70% 35%));border:4px solid transparent;transition:all .3s var(--spring)}
+#s-c-p7 .pick-a.sel span{border-color:#fff;box-shadow:0 0 0 5px #ff2e7a;transform:scale(1.08)}
+#s-c-p7 .pick-go{margin-top:26px;padding:15px 26px;border-radius:99px;background:var(--grad);font-weight:800;font-size:20px;box-shadow:0 10px 30px rgba(255,46,122,.45)}
+#s-c-p7 .pick-ls{margin-top:14px;font:600 15px var(--mono);opacity:.65}
+#s-c-p7 .bcard{position:absolute;left:14px;right:14px;top:100px;bottom:100px;border-radius:22px;overflow:hidden}
+
+/* ---------- debugging playbook ---------- */
+#s-c-dbg .dbg-body{display:grid;grid-template-columns:330px 1fr;gap:30px;margin-top:22px}
+#s-c-dbg .dbg-list{display:flex;flex-direction:column;gap:12px}
+#s-c-dbg .dbg-t{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-align:left;font-size:19px;font-weight:700;color:var(--muted);transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease),transform .4s var(--ease),color .4s var(--ease)}
+#s-c-dbg .dbg-t:hover{border-color:var(--line2);color:var(--text)}
+#s-c-dbg .dbg-t .em{font-size:24px}
+#s-c-dbg .dbg-t .st{margin-left:auto;font-size:15px;font-weight:800;color:var(--dim)}
+#s-c-dbg .dbg-t.cur{color:var(--text);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel));transform:translateX(8px);box-shadow:0 0 0 5px color-mix(in srgb,var(--bad) 10%,transparent)}
+#s-c-dbg .dbg-t.fixed .st{color:var(--good)}
+#s-c-dbg .dbg-t.cur.fixed{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel));box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 10%,transparent)}
+#s-c-dbg .dbg-stage{position:relative;height:350px;perspective:1600px}
+#s-c-dbg .dbg-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s var(--spring);cursor:pointer;display:none}
+#s-c-dbg .dbg-flip.cur{display:block}
+#s-c-dbg .dbg-flip.cur .dbg-face{animation:dbgdeal .55s var(--ease) both}
+#s-c-dbg .dbg-flip.flipped{transform:rotateY(180deg)}
+@keyframes dbgdeal{from{opacity:0;translate:60px 0;rotate:3deg}to{opacity:1;translate:0 0;rotate:0deg}}
+#s-c-dbg .dbg-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px 28px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow)}
+#s-c-dbg .dbg-front{background:linear-gradient(180deg,color-mix(in srgb,var(--bad) 12%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+#s-c-dbg .dbg-back{transform:rotateY(180deg);background:linear-gradient(180deg,color-mix(in srgb,var(--good) 12%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
+#s-c-dbg .dbg-where{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bad)}
+#s-c-dbg .dbg-back .dbg-where{color:var(--good)}
+#s-c-dbg .dbg-err{margin:0;padding:18px 22px;border-radius:16px;background:#07070c;border:1px solid rgba(248,113,113,.35);font:600 21px/1.5 var(--mono);color:#fca5a5;white-space:pre-wrap;word-break:break-word}
+#s-c-dbg .dbg-err .x{color:#f87171;font-weight:800}
+#s-c-dbg .dbg-err.blank{background:#fff;color:#bbb;border-color:#ddd;text-align:center;padding:40px;font-family:var(--sans)}
+#s-c-dbg .dbg-mean{font-size:24px;line-height:1.4;color:var(--text);font-weight:600}
+#s-c-dbg .dbg-mean span{color:var(--muted);font-weight:500}
+#s-c-dbg .dbg-flipme{margin-top:auto;align-self:flex-end;font-size:16px;color:var(--dim);font-weight:650}
+#s-c-dbg .dbg-do{display:flex;align-items:center;gap:12px;font-size:20px;color:var(--muted)}
+#s-c-dbg .dbg-do b{color:var(--text)}
+#s-c-dbg .dbg-rule{margin-top:28px;display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--db) 50%,transparent);background:color-mix(in srgb,var(--db) 10%,var(--panel));font-size:22px;font-weight:650;opacity:0;transform:translateY(20px) scale(.96);transition:opacity .6s var(--spring),transform .6s var(--spring)}
+#s-c-dbg .dbg-rule.show{opacity:1;transform:none}
+#s-c-dbg .dbg-rule .gr{font-weight:850;color:var(--db);white-space:nowrap}
+#s-c-dbg .dbg-rule .pl{color:var(--dim);font-weight:800}
+</style>
+
+<!-- =============== 1 · Divider =============== -->
+<section class="slide divider pk" id="s-c-div" data-title="Phase 4 · Connect & polish" data-phase="connect">
+  <div class="bignum">4</div>
+  <div class="dk a">Phase 4</div>
+  <h1 class="a" style="--d:.1s">Connect <span class="grad">&amp; polish</span></h1>
+  <p class="lead a" style="--d:.2s">Three separate pieces become <b>one real app</b>. The frontend finally talks to the backend — and the backend to the database.</p>
+  <div class="getbox a" style="--d:.35s">🎁 <span>By the end: <b>swipe in the browser → saved in the cloud → “It's a Match!” for real.</b></span></div>
+  <div class="cd-strip a" style="--d:.55s">
+    <div class="cd-node">🌐</div><div class="cd-line"><i></i><i></i></div>
+    <div class="cd-node be">⚙️</div><div class="cd-line"><i></i><i></i></div>
+    <div class="cd-node db">🗄️</div>
+    <div class="cd-lbl">React ⇄ Express ⇄ MongoDB</div>
+  </div>
+  <aside class="notes">
+    <b>Phase 4 — the best part.</b> Right now we have three things that work on their own: a pretty frontend with fake data, an API that answers curl, and a database full of users. They don't know about each other yet.
+    Just two prompts left — about <b>7 minutes of build time</b>: Prompt 6 to <b>connect</b> (~4 min), Prompt 7 to <b>polish</b> (~3 min). When we're done, a swipe in the browser lands in MongoDB Atlas and a real match pops up.
+    Ask: “Who has both servers running right now?” — quick hands up before moving on.
+  </aside>
+</section>
+
+<!-- =============== 2 · The full loop =============== -->
+<section class="slide" id="s-c-loop" data-title="The full loop" data-phase="connect" data-steps="6">
+  <div class="cl-top">
+    <div>
+      <div class="kicker pk a">Phase 4 · How it all connects</div>
+      <h2 class="c30-h a" style="--d:.08s">One swipe, the <span class="grad">full loop</span></h2>
+    </div>
+    <div class="cl-hint a" style="--d:.3s">👉 Swipe right on the phone — or press <kbd>→</kbd></div>
+  </div>
+  <div class="cl-world">
+    <svg class="cl-svg" viewBox="0 0 1380 452">
+      <text class="wl" x="405" y="106" text-anchor="middle">REQUEST →</text>
+      <text class="wl" x="950" y="106" text-anchor="middle">SAVE &amp; ASK →</text>
+      <text class="wl" x="950" y="378" text-anchor="middle">← ANSWER</text>
+      <text class="wl" x="405" y="378" text-anchor="middle">← REPLY</text>
+      <path class="wire lit cl-w1" style="--t:var(--fe)" d="M292 150 C 370 118, 440 118, 518 150"/>
+      <path class="wire lit cl-w2" style="--t:var(--be)" d="M862 150 C 920 118, 980 118, 1038 150"/>
+      <path class="wire lit cl-w3" style="--t:var(--db)" d="M1038 320 C 980 352, 920 352, 862 320"/>
+      <path class="wire lit cl-w4" style="--t:var(--be)" d="M518 320 C 440 352, 370 352, 292 320"/>
+    </svg>
+    <div class="cl-fe a slidel" style="--t:var(--fe)">
+      <div class="cl-lh"><span class="t-fe">🌐 Frontend</span><span class="cl-port">:5173</span></div>
+      <div class="cl-phonebox"><div class="phone"><div class="screen cl-screen"></div></div></div>
+      <div class="cl-toast">No match (yet) 🙂</div>
+    </div>
+    <div class="node be cl-n cl-be a pop" style="--d:.2s">
+      <div class="cl-lh"><span>⚙️ Backend</span><span class="cl-port">:5001</span></div>
+      <div class="cl-code">
+        <div class="cl-ln"><b>1</b>got your like ♥</div>
+        <div class="cl-ln"><b>2</b>saved it</div>
+        <div class="cl-ln"><b>3</b>checked: do they like you?</div>
+        <div class="cl-ln"><b>4</b>replied: “it's a match!”</div>
+      </div>
+    </div>
+    <div class="node db cl-n cl-db a pop" style="--d:.35s">
+      <div class="cl-lh"><span>🗄️ Database</span><span class="cl-port">☁️ Atlas</span></div>
+      <div class="cl-coll">every like, saved</div>
+      <div class="cl-rows"></div>
+    </div>
+  </div>
+  <div class="cl-steps a" style="--d:.5s">
+    <div class="cl-pill"><i>1</i>👆 Swipe</div>
+    <div class="cl-pill"><i>2</i>📞 Send like</div>
+    <div class="cl-pill db"><i>3</i>💾 Save</div>
+    <div class="cl-pill be"><i>4</i>🔍 Match?</div>
+    <div class="cl-pill be"><i>5</i>📦 Reply</div>
+    <div class="cl-pill"><i>6</i>💖 Popup</div>
+  </div>
+  <aside class="notes">
+    <b>This is the whole workshop on one slide.</b> Press → six times and narrate each hop:
+    (1) I swipe right on Priya on the <b>frontend</b> — the page I see. (2) The frontend phones the <b>backend</b>: “I liked Priya.” (3) The backend writes that like into the <b>database</b> so it's never forgotten. (4) It asks the database: “has Priya already liked me?” — yes! (5) The backend replies: “it's a match!” (6) The frontend shows the popup.
+    You never typed any of this — you <b>described</b> it in prompts and the agent built it. Your job is to know which layer does what, so you can tell the agent where to look when something breaks.
+    Then <b>let a student swipe</b> on the phone — every swipe runs the full loop live. Priya, Kabir and Meera already like you; the others don't (try swiping left too). Talk time ~3 min.
+  </aside>
+</section>
+
+<!-- =============== 3 · Prompt 6 =============== -->
+<section class="slide" id="s-c-p6" data-title="Prompt 6 · Connect" data-phase="connect">
+  <div class="kicker pk a">Prompt 6 · Connect frontend ↔ backend</div>
+  <h2 class="c30-h a" style="--d:.08s">Plug the <span class="t-fe">frontend</span> into the <span class="t-be">API</span></h2>
+  <div class="p6-grid">
+    <div class="prompt a" style="--d:.15s" data-label="Prompt 6 · Connect frontend ↔ backend" data-mode="Planning"><pre>Connect the React frontend in <span class="hl">/client</span> to the Express API in <span class="hb">/server</span>.
+- Put the API URL in <span class="hl">client/.env</span> as <span class="hl">VITE_API_URL=http://localhost:5001</span>.
+- Create <span class="hl">src/api.js</span> with small functions: getProfiles(userId), swipe(fromId, toId, liked), getMatches(userId).
+- Discover loads cards from <span class="hb">GET /api/profiles</span>. Every swipe calls <span class="hb">POST /api/swipes</span>.
+- If the response says <b>match: true</b>, show the <span class="hp">"It's a Match!"</span> popup with the real matched user.
+- The Matches page loads from <span class="hb">GET /api/matches/:userId</span>.
+- Show a loading spinner, and a friendly error message if the server is down.
+- Remove the fake "even id likes you back" logic.
+Run both servers, open the app in the browser, swipe right on someone who already likes me, and <span class="hg">record a short demo</span>.</pre></div>
+    <div class="p6-side">
+      <div class="c30-ck a" style="--d:.3s">
+        <div class="h">✅ Check it in the browser</div>
+        <div class="i"><span>1</span><div>Swipe right on <b>Priya</b> → <b>It's a Match!</b> with her real photo</div></div>
+        <div class="i"><span>2</span><div><b>Refresh</b> the page → <b>Matches</b> still shows her</div></div>
+      </div>
+      <div class="prompt sm c30-if a" style="--d:.45s" data-label="🔧 If not, say:"><pre>I swiped right on Priya but no "It's a Match!" popup appeared, even though she already likes me. Check in the browser what the backend replies when I swipe, and fix it.</pre></div>
+      <div class="p6-wt a" style="--d:.55s">Words you'll hear · press →</div>
+      <div class="p6-words">
+        <div class="cw f zoom"><div class="cw-w"><i>📞</i>fetch</div><div class="cw-d">The frontend <b>phones</b> the backend</div></div>
+        <div class="cw pk f zoom"><div class="cw-w"><i>🔒</i>.env</div><div class="cw-d">A <b>secret settings</b> note on your laptop</div></div>
+        <div class="cw be f zoom"><div class="cw-w"><i>💂</i>CORS</div><div class="cw-d">The <b>bouncer</b> that lets :5173 in</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>Prompt 6 is the glue.</b> Copy it, paste it into the Agent Manager, keep <b>Planning mode</b> on, and <b>read the plan</b> before you approve it — does it mention all three pages and the popup?
+    Then the most important habit: <b>check it yourself</b>. Swipe right on Priya — you should get a real “It's a Match!” with her photo. Refresh — she's still on the Matches page, because she's now saved in the database. If not, don't open the code: tell the agent what you saw and what you expected (example on the slide).
+    Press → for three words the agent will use: <b>fetch</b> (the frontend phoning the backend), <b>.env</b> (a secret settings note that stays on your laptop), <b>CORS</b> (the bouncer that lets the page on :5173 talk to the backend on :5001).
+    Build time: <b>~4 minutes</b>. The finished reference app in <code>spark-app/</code> is your fallback demo.
+  </aside>
+</section>
+
+<!-- =============== 4 · Prompt 7 =============== -->
+<section class="slide" id="s-c-p7" data-title="Prompt 7 · Polish" data-phase="connect" data-steps="1">
+  <div class="kicker pk a">Prompt 7 · Polish</div>
+  <h2 class="c30-h a" style="--d:.08s">From “it works” to “<span class="grad">wow</span>”</h2>
+  <div class="p7-grid">
+    <div class="p7-left">
+    <div class="prompt sm a" style="--d:.15s" data-label="Prompt 7 · Polish" data-mode="Fast"><pre>Polish Spark so it feels like a real app:
+- A simple <span class="hp">"Who are you?"</span> screen to pick a user (no passwords yet). Remember the choice in <span class="hl">localStorage</span>.
+- <span class="hp">Confetti</span> and a gentle bounce on the "It's a Match!" popup.
+- Smooth page transitions and nicer empty and loading states.
+- Make it look great on a phone screen (max width 420px, centred on desktop).
+- Use a <span class="hp">pink → orange gradient</span> as the brand colour.
+Don't change the API. Check every page in the browser at phone size and fix anything that looks broken.</pre></div>
+      <div class="p7-row">
+        <div class="c30-ck a" style="--d:.35s">
+          <div class="h">✅ Check it</div>
+          <div class="i"><span>1</span><div>Pick a user, <b>refresh</b> → it still knows you</div></div>
+          <div class="i"><span>2</span><div>A match → <b>confetti</b> + bounce</div></div>
+          <div class="i"><span>3</span><div>Phone-size window → <b>nothing broken</b></div></div>
+        </div>
+        <div class="prompt sm c30-if a" style="--d:.5s" data-label="🔧 If not, say:"><pre>When I refresh, the app forgets who I picked on the "Who are you?" screen. Make it remember me and check it in the browser.</pre></div>
+      </div>
+    </div>
+    <div class="ba a" style="--d:.3s">
+      <div class="ba-tg" data-no-swipe><button class="ba-b cur">Before</button><button class="ba-b af">After ✨</button></div>
+      <div class="ba-ph">
+        <div class="ba-one"><div class="ba-box"><div class="phone"><div class="screen ba-s1"></div></div></div><div class="ba-cap">“Who are you?”</div></div>
+        <div class="ba-one"><div class="ba-box"><div class="phone"><div class="screen ba-s2"></div></div></div><div class="ba-cap">“It's a Match!”</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>Prompt 7 is pure fun — Fast mode,</b> because it's small visual changes, no big plan needed.
+    Show the <b>Before</b> phones first: it works, but it looks like a 1998 web form. Press → (or click After) to see what one prompt does: a user picker that remembers you, and a match popup with confetti.
+    Then <b>check</b> the three things in the green box. Anything wrong? Describe it in one or two sentences, like the example — what you did, what you saw, what you expected. Tip: ask the agent “show me a screenshot at phone size” and Antigravity's browser agent checks it for you. Build time ~3 min.
+  </aside>
+</section>
+
+<!-- =============== 5 · Debugging playbook =============== -->
+<section class="slide" id="s-c-dbg" data-title="When it breaks" data-phase="connect" data-steps="10">
+  <div class="kicker pk a">Debugging playbook · see it → say it</div>
+  <h2 class="c30-h a" style="--d:.08s">When it breaks <span class="t-bad">(it will!)</span></h2>
+  <div class="dbg-body">
+    <div class="dbg-list a slidel" style="--d:.15s" data-no-swipe>
+      <button class="dbg-t"><span class="em">🚫</span>CORS blocked<span class="st">?</span></button>
+      <button class="dbg-t"><span class="em">🔑</span>bad auth<span class="st">?</span></button>
+      <button class="dbg-t"><span class="em">🚪</span>Port in use<span class="st">?</span></button>
+      <button class="dbg-t"><span class="em">💥</span>reading 'map'<span class="st">?</span></button>
+      <button class="dbg-t"><span class="em">⬜</span>Blank page<span class="st">?</span></button>
+    </div>
+    <div class="dbg-stage a" style="--d:.25s" data-no-swipe>
+      <!-- 1 CORS -->
+      <div class="dbg-flip">
+        <div class="dbg-face dbg-front">
+          <div class="dbg-where">👀 What you see · browser console</div>
+          <pre class="dbg-err"><span class="x">✖</span> Access to fetch at 'http://localhost:5001/api/profiles' from origin 'http://localhost:5173' has been blocked by CORS policy</pre>
+          <div class="dbg-mean">😬 <span>The bouncer said no — the server didn't put :5173 on the guest list.</span></div>
+          <div class="dbg-flipme">click or → : what do you tell the agent? ↻</div>
+        </div>
+        <div class="dbg-face dbg-back">
+          <div class="dbg-where">💬 What you tell the agent</div>
+          <div class="prompt" data-label="Say this · CORS"><pre>The browser console says my request to the backend is blocked by CORS. <span class="hg">Let the frontend on localhost:5173 talk to the backend</span>, restart it and check the console is clean.</pre></div>
+        </div>
+      </div>
+      <!-- 2 Mongo bad auth -->
+      <div class="dbg-flip">
+        <div class="dbg-face dbg-front">
+          <div class="dbg-where">👀 What you see · server terminal</div>
+          <pre class="dbg-err"><span class="x">✖</span> MongoServerError: bad auth : authentication failed
+<span class="x">✖</span> Could not connect to any servers in your MongoDB Atlas cluster. Your IP isn't whitelisted.</pre>
+          <div class="dbg-mean">😬 <span>Atlas doesn't know your password — or doesn't trust your Wi-Fi.</span></div>
+          <div class="dbg-flipme">click or → : what do you tell the agent? ↻</div>
+        </div>
+        <div class="dbg-face dbg-back">
+          <div class="dbg-where">💬 What you tell the agent</div>
+          <div class="dbg-do">🖱️ <span>First, in the Atlas website: <b>Database Access</b> → reset password · <b>Network Access</b> → “Allow access from anywhere”</span></div>
+          <div class="prompt" data-label="Say this · database login"><pre>MongoDB says "bad auth". I reset my Atlas password to <span class="hp">&lt;new password&gt;</span>. <span class="hd">Update the database connection settings</span>, restart the server and confirm it connects.</pre></div>
+        </div>
+      </div>
+      <!-- 3 EADDRINUSE -->
+      <div class="dbg-flip">
+        <div class="dbg-face dbg-front">
+          <div class="dbg-where">👀 What you see · server terminal</div>
+          <pre class="dbg-err"><span class="x">✖</span> Error: listen EADDRINUSE: address already in use :::5001</pre>
+          <div class="dbg-mean">😬 <span>An old server is still sitting in chair number 5001.</span></div>
+          <div class="dbg-flipme">click or → : what do you tell the agent? ↻</div>
+        </div>
+        <div class="dbg-face dbg-back">
+          <div class="dbg-where">💬 What you tell the agent</div>
+          <div class="dbg-do">💡 <span>Usually an <b>old copy</b> of the server you forgot about</span></div>
+          <div class="prompt" data-label="Say this · port in use"><pre>The server won't start: "port 5001 already in use". <span class="hg">Stop the old server that is still running</span>, start it again and confirm the app works in the browser.</pre></div>
+        </div>
+      </div>
+      <!-- 4 map -->
+      <div class="dbg-flip">
+        <div class="dbg-face dbg-front">
+          <div class="dbg-where">👀 What you see · browser console</div>
+          <pre class="dbg-err"><span class="x">✖</span> Uncaught TypeError: Cannot read properties of undefined (reading 'map')
+    at Discover (Discover.jsx:24)</pre>
+          <div class="dbg-mean">😬 <span>The list never arrived — the API sent an error, or nothing at all.</span></div>
+          <div class="dbg-flipme">click or → : what do you tell the agent? ↻</div>
+        </div>
+        <div class="dbg-face dbg-back">
+          <div class="dbg-where">💬 What you tell the agent</div>
+          <div class="prompt" data-label="Say this · page crash"><pre>The Discover page crashes: "Cannot read properties of undefined (reading 'map')". <span class="hb">Check what the backend really sends back</span>, make the page <span class="hg">handle loading and errors</span>, and check it in the browser.</pre></div>
+        </div>
+      </div>
+      <!-- 5 blank -->
+      <div class="dbg-flip">
+        <div class="dbg-face dbg-front">
+          <div class="dbg-where">👀 What you see · localhost:5173</div>
+          <pre class="dbg-err blank">( nothing. just white. )</pre>
+          <div class="dbg-mean">😬 <span>Something crashed before React could draw anything.</span></div>
+          <div class="dbg-flipme">click or → : what do you tell the agent? ↻</div>
+        </div>
+        <div class="dbg-face dbg-back">
+          <div class="dbg-where">💬 What you tell the agent</div>
+          <div class="dbg-do">🔍 <span>Press <kbd>F12</kbd> → <b>Console</b> → copy the <b class="t-bad">red</b> line (or ask the agent to look)</span></div>
+          <div class="prompt" data-label="Say this · blank page"><pre>The page is blank. Console error: <span class="hp">&lt;paste it here&gt;</span>. I expected the Discover page with cards. <span class="hg">Fix this and check it in the browser.</span></pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="dbg-rule"><span class="gr">🏆 Golden rule</span><span>📋 the <b>exact</b> error</span><span class="pl">+</span><span>🎯 what you expected</span><span class="pl">+</span><span>🌐 “check it in the browser”</span></div>
+  <aside class="notes">
+    <b>Normalise errors: everyone will hit at least one of these tonight — that's real development.</b> Go through them with →: first show the red error and ask the room “what would you tell the agent?”, then press → again to flip the card to the fix prompt.
+    Notice: you never open the code. You copy <b>what you see</b>, and <b>tell the agent</b> what you expected. The only thing you do by hand is clicking in the Atlas website to reset a password or allow access.
+    Finish on the golden rule: paste the <b>exact</b> error, say what you <b>expected</b>, and let the agent <b>use the browser</b> to check its own fix. Vague prompts (“it's not working”) get vague fixes. Talk time ~4 min.
+  </aside>
+</section>
+
+<script>
+/* ---------------- 2 · The full loop ---------------- */
+(() => {
+  const LIKES_YOU = new Set(['priya', 'kabir', 'meera']);
+  let S = null;
+  const q = (s) => S.el.querySelector(s), qa = (s) => [...S.el.querySelectorAll(s)];
+  const seedRows = () => ['priya', 'kabir', 'meera'].map(id =>
+    `<div class="cl-row" data-from="${id}"><span>${id} → you</span><b class="lk">♥</b></div>`).join('');
+
+  function setup(el, ctx) {
+    const screen = el.querySelector('.cl-screen');
+    screen._app = null; screen.innerHTML = '';
+    S = { el, ctx, screen, busy: false, cur: null, stepping: false, toastT: 0 };
+    S.api = Deck.mountApp(screen, { matchEvery: 1e9, onSwipe: (p, liked) => onSwipe(p, liked) });
+    q('.cl-rows').innerHTML = seedRows();
+    pills(0); nodes(0);
+  }
+  function onSwipe(p, liked) {
+    if (!S) return;
+    if (S.stepping) { S.cur = { p, liked }; return; }
+    if (S.busy) { addDoc(p, liked); return; }
+    runLoop(p, liked);
+  }
+  function pills(k) {
+    qa('.cl-pill').forEach((el, i) => { el.classList.toggle('done', i + 1 < k); el.classList.toggle('now', i + 1 === k); });
+  }
+  function nodes(k) {
+    q('.cl-fe').classList.toggle('lit', k === 1 || k >= 5);
+    q('.cl-be').classList.toggle('lit', k === 2 || k === 4);
+    q('.cl-db').classList.toggle('lit', k === 3);
+    qa('.cl-ln').forEach((el, i) => el.classList.toggle('lit', k === i + 2));
+  }
+  function addDoc(p, liked) {
+    const rows = q('.cl-rows');
+    rows.querySelectorAll('.cl-row.new').forEach(r => r.classList.replace('new', 'old'));
+    const r = document.createElement('div'); r.className = 'cl-row new';
+    r.innerHTML = `<span>you → ${p.id}</span><b class="${liked ? 'lk' : 'np'}">${liked ? '♥' : '✕'}</b>`;
+    rows.prepend(r);
+    const olds = rows.querySelectorAll('.cl-row.old'); if (olds.length > 1) olds[olds.length - 1].remove();
+  }
+  function markCheck(p, match) {
+    qa('.cl-row.hit,.cl-row.miss').forEach(r => r.classList.remove('hit', 'miss'));
+    const row = q(`.cl-row[data-from="${p.id}"]`);
+    if (match && row) row.classList.add('hit');
+    else q('.cl-row.new')?.classList.add('miss');
+  }
+  function toast(msg) {
+    const t = q('.cl-toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(S.toastT); S.toastT = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  async function hop(k, anim) {
+    const { ctx } = S; const p = (S.cur && S.cur.p) || Deck.people[0]; const liked = S.cur ? S.cur.liked : true;
+    const match = liked && LIKES_YOU.has(p.id);
+    pills(k);
+    const me = S; // a back-jump re-runs setup() → new S; stale hops must stop
+    const go = async (sel, color, label, dur = 1100) => (anim ? await Deck.travel(q(sel), { color, label, dur, ctx }) : true) && S === me;
+    if (S !== me) return false;
+    if (k === 2 && !await go('.cl-w1', 'var(--fe)', liked ? 'I liked ' + p.name + ' ♥' : 'I passed ✕')) return false;
+    if (k === 3 && !await go('.cl-w2', 'var(--be)', 'save this like', 950)) return false;
+    if (k === 3) addDoc(p, liked);
+    if (k === 4) { markCheck(p, match); if (!await go('.cl-w3', 'var(--db)', match ? `${p.name} likes you ✓` : 'not yet ✗', 950)) return false; }
+    if (k === 5 && !await go('.cl-w4', 'var(--be)', match ? "it's a match! 💖" : 'no match yet')) return false;
+    if (S !== me) return false;
+    nodes(k);
+    if (k === 6) { if (match) Deck.match(S.screen, p); else toast(liked ? 'No match (yet) 🙂' : 'Passed ✕ — next!'); }
+    return true;
+  }
+  async function runLoop(p, liked) {
+    const ctx = S.ctx, me = S; S.busy = true; S.cur = { p, liked };
+    for (let k = 1; k <= 6; k++) {
+      if (!ctx.alive()) break;
+      if (!await hop(k, true)) break;
+      if (!await ctx.sleep(k === 1 ? 250 : 180)) break;
+    }
+    me.busy = false;
+    if (ctx.alive() && S === me) setTimeout(() => { if (ctx.alive() && S === me && !me.busy) { pills(0); nodes(0); } }, 2500);
+  }
+  function render(n) {
+    setup(S.el, S.ctx);
+    if (n >= 1) { S.stepping = true; S.api.like(); S.stepping = false; }
+    if (n >= 3) addDoc(S.cur.p, S.cur.liked);
+    const match = S.cur && S.cur.liked && LIKES_YOU.has(S.cur.p.id);
+    if (n >= 4 && S.cur) markCheck(S.cur.p, match);
+    pills(n); nodes(n);
+    if (n >= 6 && match) Deck.match(S.screen, S.cur.p);
+  }
+  Deck.register('s-c-loop', {
+    enter(el, ctx) { setup(el, ctx); },
+    step(el, n, ctx) {
+      if (!S || S.el !== el) setup(el, ctx);
+      S.ctx = ctx;
+      if (ctx.jump) { render(n); return; }
+      if (n === 1) { S.stepping = true; S.api.like(); S.stepping = false; }
+      hop(n, true);
+    },
+    leave() { if (S) S.busy = false; }
+  });
+})();
+
+/* ---------------- 4 · Prompt 7 before / after ---------------- */
+(() => {
+  const P = Deck.people;
+  function ugly(el) {
+    el.querySelector('.ba-s1').innerHTML = `<div class="ugly"><h1>Select user</h1>${P.slice(0, 4).map((p, i) => `<label>( ${i ? ' ' : '•'} ) ${p.name}</label>`).join('')}<button>Submit</button></div>`;
+    el.querySelector('.ba-s2').innerHTML = `<div class="ugly"><div class="ucard">${P[3].emoji}</div>Kabir, 24<div class="umatch">match<br><button>OK</button></div></div>`;
+  }
+  function pretty(el, celebrate) {
+    const s1 = el.querySelector('.ba-s1'); let sel = 0;
+    s1.innerHTML = `<div class="pick"><h5>Who are you?</h5><p>pick a profile to start swiping</p><div class="pick-g">${P.slice(0, 4).map((p, i) =>
+      `<button class="pick-a${i === 0 ? ' sel' : ''}" data-i="${i}"><span style="--h:${p.hue}">${p.emoji}</span>${p.name}</button>`).join('')}</div>
+      <div class="pick-go">Continue as <b>${P[0].name}</b> →</div><div class="pick-ls">💾 localStorage.user = "${P[0].id}"</div></div>`;
+    s1.querySelectorAll('.pick-a').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation(); sel = +b.dataset.i;
+      s1.querySelectorAll('.pick-a').forEach(x => x.classList.toggle('sel', x === b));
+      s1.querySelector('.pick-go b').textContent = P[sel].name;
+      s1.querySelector('.pick-ls').textContent = `💾 localStorage.user = "${P[sel].id}"`;
+    }));
+    const s2 = el.querySelector('.ba-s2');
+    s2.innerHTML = `<div class="app-top"><span class="ic">👤</span><span class="app-logo">spark</span><span class="ic">💬</span></div><div class="bcard sd-card" style="--k:0">${Deck.cardHTML(P[3])}</div>`;
+    return Deck.match(s2, P[3]);
+  }
+  function setMode(el, after, celebrate = true) {
+    el.querySelectorAll('.ba-b').forEach((b, i) => b.classList.toggle('cur', (i === 1) === after));
+    after ? pretty(el, celebrate) : ugly(el);
+  }
+  Deck.register('s-c-p7', {
+    enter(el) {
+      if (!el._baBound) {
+        el._baBound = true;
+        el.querySelectorAll('.ba-b').forEach((b, i) => b.addEventListener('click', e => { e.stopPropagation(); b.blur(); setMode(el, i === 1); }));
+      }
+      setMode(el, false);
+    },
+    step(el, n, ctx) { setMode(el, n >= 1, !ctx.jump); }
+  });
+})();
+
+/* ---------------- 5 · Debugging playbook ---------------- */
+(() => {
+  function show(el, idx, flipped, rule) {
+    const cards = el.querySelectorAll('.dbg-flip'), tix = el.querySelectorAll('.dbg-t');
+    cards.forEach((c, i) => {
+      if (i === idx) { if (!c.classList.contains('cur')) c.classList.add('cur'); c.classList.toggle('flipped', flipped); }
+      else c.classList.remove('cur', 'flipped');
+    });
+    tix.forEach((t, i) => t.classList.toggle('cur', i === idx));
+    if (flipped) { tix[idx].classList.add('fixed'); tix[idx].querySelector('.st').textContent = '✓ fix'; }
+    el.querySelector('.dbg-rule').classList.toggle('show', !!rule);
+  }
+  function fromStep(el, n) {
+    const done = n >= 10 ? 5 : Math.ceil(n / 2);
+    el.querySelectorAll('.dbg-t').forEach((t, i) => { if (i < done) { t.classList.add('fixed'); t.querySelector('.st').textContent = '✓ fix'; } });
+    if (n >= 10) show(el, 4, true, true); else show(el, Math.floor(n / 2), n % 2 === 1, false); }
+  Deck.register('s-c-dbg', {
+    enter(el) {
+      if (!el._dbgBound) {
+        el._dbgBound = true;
+        el.querySelectorAll('.dbg-t').forEach((t, i) => t.addEventListener('click', e => { e.stopPropagation(); t.blur(); show(el, i, false, el.querySelector('.dbg-rule').classList.contains('show')); }));
+        el.querySelectorAll('.dbg-flip').forEach((c, i) => c.addEventListener('click', e => {
+          if (e.target.closest('.copy')) return;
+          e.stopPropagation(); show(el, i, !c.classList.contains('flipped'), el.querySelector('.dbg-rule').classList.contains('show'));
+        }));
+      }
+      el.querySelectorAll('.dbg-t').forEach(t => { t.classList.remove('fixed'); t.querySelector('.st').textContent = '?'; });
+      el.querySelectorAll('.dbg-flip').forEach(c => c.classList.remove('cur', 'flipped'));
+      fromStep(el, 0);
+    },
+    step(el, n) { fromStep(el, n); }
+  });
+})();
+</script>

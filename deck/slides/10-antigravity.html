@@ -1,0 +1,699 @@
+<!-- ===================== Phase 0 · Setup (Antigravity) ===================== -->
+<style>
+/* shared helpers for 10-/15- sections (prefixed agx-) */
+.agx h2{font-size:54px;margin:14px 0 10px}
+.agx .agx-lead{font-size:24px;color:var(--muted)}
+.agx-cursor{position:absolute;width:26px;height:26px;pointer-events:none;z-index:20;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));transition:transform .7s var(--ease),opacity .3s}
+.agx-cursor svg{width:100%;height:100%}
+.agx-click{animation:agxClick .35s var(--ease)}
+@keyframes agxClick{50%{transform:scale(.9)}}
+
+/* ---------- 1. divider ---------- */
+#s-ag-div .agd-orb{position:absolute;right:300px;top:250px;width:380px;height:380px;pointer-events:none}
+#s-ag-div .agd-orb i{position:absolute;font-style:normal;font-size:54px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
+#s-ag-div .agd-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed color-mix(in srgb,var(--ag) 40%,transparent);animation:spin 40s linear infinite}
+#s-ag-div .agd-sat{position:absolute;inset:0;animation:spin 14s linear infinite}
+#s-ag-div .agd-sat i{left:50%;top:-30px;transform:translateX(-50%)}
+#s-ag-div .agd-sat2{animation-duration:20s;animation-direction:reverse}
+#s-ag-div .agd-sat2 i{top:auto;bottom:-30px}
+#s-ag-div .agd-core{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:44px;display:grid;place-items:center;font-size:76px;
+  background:conic-gradient(from 200deg,#60a5fa,#a78bfa,#ff2e7a,#fbbf24,#60a5fa);box-shadow:0 30px 80px color-mix(in srgb,var(--ag) 50%,transparent)}
+#s-ag-div .agd-core span{width:132px;height:132px;border-radius:38px;background:var(--panel);display:grid;place-items:center}
+#s-ag-div .agd-chips{display:flex;gap:14px;margin-top:26px}
+
+/* ---------- 2. meet antigravity ---------- */
+#s-ag-meet .agm-wrap{display:flex;gap:20px;height:466px}
+#s-ag-meet .agm-main{width:880px;display:flex;flex-direction:column}
+#s-ag-meet .win>.bar{font-size:15px}
+#s-ag-meet .agm-tabs{margin-left:auto;display:flex;gap:4px;padding:3px;border-radius:9px;background:var(--panel3)}
+#s-ag-meet .agm-tabs b{font-size:14px;padding:4px 12px;border-radius:7px;font-weight:650;color:var(--dim)}
+#s-ag-meet .agm-tabs b.on{background:var(--panel);color:var(--text)}
+#s-ag-meet .agm-body{flex:1;display:flex;min-height:0}
+#s-ag-meet .agm-act{width:46px;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:16px;border-right:1px solid var(--line);font-size:18px;opacity:.7}
+#s-ag-meet .agm-ed{flex:1;display:flex;min-width:0}
+#s-ag-meet .agm-tree{width:168px;padding:12px 10px;font:500 15px/1.75 var(--mono);color:var(--muted);border-right:1px solid var(--line);white-space:nowrap;overflow:hidden}
+#s-ag-meet .agm-tree .h{font:700 12px var(--sans);letter-spacing:.12em;color:var(--dim);margin-bottom:4px}
+#s-ag-meet .agm-tree .sel{color:var(--text);background:color-mix(in srgb,var(--ag) 16%,transparent);border-radius:5px;margin:0 -6px;padding:0 6px}
+#s-ag-meet .agm-code{flex:1;min-width:0;background:var(--code-bg);display:flex;flex-direction:column}
+#s-ag-meet .agm-tab{font:600 14px var(--mono);color:#ddd;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+#s-ag-meet .agm-code pre{margin:0;padding:12px 14px;font:500 15px/1.6 var(--mono);color:#e6e6f2;white-space:pre}
+#s-ag-meet .agm-code pre span.ln{display:block;animation:agmType 11s steps(24) infinite;animation-delay:calc(var(--i)*.45s)}
+@keyframes agmType{0%{clip-path:inset(0 100% 0 0)}4%,88%{clip-path:inset(0 0 0 0);opacity:1}94%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+#s-ag-meet .k{color:#ff7ab6}#s-ag-meet .s{color:#a5e88b}#s-ag-meet .t{color:#7dd3fc}#s-ag-meet .pp{color:#c4b5fd}
+#s-ag-meet .agm-chat{width:300px;display:flex;flex-direction:column;gap:10px;padding:12px;border-left:1px solid var(--line);background:var(--panel2)}
+#s-ag-meet .agm-chead{display:flex;align-items:center;gap:8px;font-weight:750;font-size:16px}
+#s-ag-meet .agm-chead .agl{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 200deg,#60a5fa,#a78bfa,#ff2e7a,#fbbf24,#60a5fa)}
+#s-ag-meet .agm-chead small{margin-left:auto;font-size:13px;font-weight:650;color:var(--ag);border:1px solid color-mix(in srgb,var(--ag) 40%,transparent);border-radius:99px;padding:2px 9px}
+#s-ag-meet .msg{font-size:16px;line-height:1.4;padding:10px 12px;border-radius:14px}
+#s-ag-meet .msg.me{align-self:flex-end;max-width:90%;background:color-mix(in srgb,var(--ag) 22%,var(--panel));border-bottom-right-radius:4px}
+#s-ag-meet .msg.ai{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+#s-ag-meet .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ag);margin-left:4px;animation:blink 1.2s infinite}
+#s-ag-meet .dots i:nth-child(2){animation-delay:.2s}#s-ag-meet .dots i:nth-child(3){animation-delay:.4s}
+#s-ag-meet .agm-arts{display:flex;flex-direction:column;gap:7px;padding:6px;border-radius:12px;transition:all .5s var(--ease)}
+#s-ag-meet .agm-arts div{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;padding:7px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+#s-ag-meet .agm-arts div small{margin-left:auto;color:var(--dim);font-weight:500;font-size:13px}
+#s-ag-meet .agm-run{font:500 14px var(--mono);color:var(--muted);display:flex;align-items:center;gap:8px}
+#s-ag-meet .spin{width:14px;height:14px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ag) 30%,transparent);border-top-color:var(--ag);animation:spin .8s linear infinite;flex:none}
+#s-ag-meet .agm-input{margin-top:auto;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-size:15px;color:var(--dim);display:flex}
+#s-ag-meet .agm-input span{margin-left:auto;color:var(--ag);font-weight:650}
+#s-ag-meet .agm-side{width:480px;display:flex;flex-direction:column;gap:16px}
+#s-ag-meet .agm-mgr,#s-ag-meet .agm-br{flex:1;display:flex;flex-direction:column}
+#s-ag-meet .agm-rows{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#s-ag-meet .agm-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:11px;background:var(--panel2);font-size:16px;font-weight:600}
+#s-ag-meet .agm-row .st{margin-left:auto;font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;display:flex;align-items:center;gap:6px}
+#s-ag-meet .st.run{color:var(--ag);background:color-mix(in srgb,var(--ag) 14%,transparent)}
+#s-ag-meet .st.ok{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+#s-ag-meet .st.rv{color:var(--db);background:color-mix(in srgb,var(--db) 16%,transparent)}
+#s-ag-meet .agm-url{margin-left:10px;flex:1;padding:3px 12px;border-radius:8px;background:var(--panel);font:500 14px var(--mono);color:var(--muted)}
+#s-ag-meet .agm-page{position:relative;flex:1;margin:6px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#17121f,#0c0b12);box-shadow:inset 0 0 0 3px #3b82f6}
+#s-ag-meet .agm-page .flag{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#3b82f6;color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:0 0 9px 9px;white-space:nowrap;z-index:3}
+#s-ag-meet .agm-page .lg{position:absolute;left:16px;top:12px;font-weight:850;font-size:18px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#s-ag-meet .agm-mini{position:absolute;left:50%;top:34px;width:96px;height:120px;margin-left:-48px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:54px;
+  background:radial-gradient(circle at 50% 30%,hsl(330 85% 68%),hsl(10 70% 38%) 60%,hsl(30 60% 16%));animation:agmSwipe 3.2s var(--ease) infinite}
+#s-ag-meet .agm-mini.b{background:radial-gradient(circle at 50% 30%,hsl(190 85% 68%),hsl(230 70% 38%) 60%,hsl(250 60% 16%));animation:none;transform:scale(.94) translateY(6px);z-index:0}
+@keyframes agmSwipe{0%,30%{transform:none;opacity:1}60%{transform:translate(150px,-10px) rotate(20deg);opacity:0}61%{transform:scale(.94) translateY(6px);opacity:0}80%,100%{transform:none;opacity:1}}
+#s-ag-meet .agm-cur{position:absolute;left:50%;top:100px;font-size:24px;z-index:4;animation:agmCur 3.2s var(--ease) infinite}
+@keyframes agmCur{0%,20%{transform:translate(-10px,0)}30%{transform:translate(-10px,0) scale(.85)}60%{transform:translate(140px,-10px)}80%,100%{transform:translate(-10px,0)}}
+#s-ag-meet .agm-part{transition:opacity .5s var(--ease),filter .5s var(--ease),box-shadow .5s var(--ease)}
+#s-ag-meet:not([data-spot=""]) .agm-part{opacity:.22;filter:grayscale(.7)}
+#s-ag-meet[data-spot=editor] [data-part=editor],#s-ag-meet[data-spot=agent] [data-part=agent],#s-ag-meet[data-spot=manager] [data-part=manager],
+#s-ag-meet[data-spot=browser] [data-part=browser],#s-ag-meet[data-spot=artifacts] [data-part=agent]{opacity:1;filter:none;box-shadow:inset 0 0 0 3px var(--ag),0 0 50px color-mix(in srgb,var(--ag) 35%,transparent);position:relative;z-index:2}
+#s-ag-meet[data-spot=artifacts] .agm-chat>:not(.agm-arts){opacity:.3}
+#s-ag-meet[data-spot=artifacts] .agm-arts{background:color-mix(in srgb,var(--ag) 18%,transparent);box-shadow:0 0 0 3px var(--ag);transform:scale(1.04)}
+#s-ag-meet .agm-cap{margin-top:16px;height:60px;display:flex;align-items:center;gap:16px;padding:0 22px;border-radius:16px;background:color-mix(in srgb,var(--ag) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--ag) 35%,transparent);font-size:22px;color:var(--muted)}
+#s-ag-meet .agm-cap .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--ag);color:#fff;font:800 17px var(--mono);flex:none}
+#s-ag-meet .agm-cap b{color:var(--text);font-size:24px}
+#s-ag-meet .agm-cap.go>*{animation:slidel .55s var(--ease) both}
+#s-ag-meet .agm-cap.go>*:nth-child(2){animation-delay:.06s}#s-ag-meet .agm-cap.go>*:nth-child(3){animation-delay:.12s}
+
+/* ---------- 3. planning vs fast ---------- */
+#s-ag-modes .mo-grid{display:flex;gap:40px}
+#s-ag-modes .mo-left{width:520px;display:flex;flex-direction:column;gap:14px}
+#s-ag-modes .mo-tog{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:6px;border-radius:18px;background:var(--panel2);border:1px solid var(--line2);height:68px}
+#s-ag-modes .mo-tog button{position:relative;z-index:1;border:0;background:none;font-size:23px;font-weight:750;cursor:pointer;color:var(--muted);transition:color .3s}
+#s-ag-modes .mo-tog .knob{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:13px;background:color-mix(in srgb,var(--ag) 22%,var(--panel));border:1px solid color-mix(in srgb,var(--ag) 55%,transparent);transition:all .5s var(--spring)}
+#s-ag-modes[data-mode=fast] .mo-tog .knob{left:50%;background:color-mix(in srgb,var(--good) 20%,var(--panel));border-color:color-mix(in srgb,var(--good) 55%,transparent)}
+#s-ag-modes[data-mode=plan] .mo-tog [data-m=plan]{color:var(--ag)} #s-ag-modes[data-mode=fast] .mo-tog [data-m=fast]{color:var(--good)}
+#s-ag-modes .mo-when{font-size:20px;color:var(--muted);height:30px}
+#s-ag-modes .mo-pipe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative}
+#s-ag-modes .mo-pipe li{display:flex;align-items:center;gap:14px;padding:9px 14px;border-radius:15px;background:var(--panel);border:1px solid var(--line);opacity:.25;transform:translateX(-14px);transition:all .45s var(--ease)}
+#s-ag-modes .mo-pipe li.on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--t) 45%,transparent)}
+#s-ag-modes .mo-pipe .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--t) 15%,transparent);flex:none}
+#s-ag-modes .mo-pipe b{font-size:21px;display:block}
+#s-ag-modes .mo-pipe small{font-size:16px;color:var(--dim)}
+#s-ag-modes .mo-pipe .tk{margin-left:auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--good);transform:scale(0);transition:transform .4s var(--spring)}
+#s-ag-modes .mo-pipe li.on .tk{transform:scale(1)}
+#s-ag-modes .mo-pipe li.you{border-style:dashed}
+#s-ag-modes .mo-right{flex:1;position:relative;height:452px}
+#s-ag-modes .mo-view{position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+#s-ag-modes[data-mode=plan] .mo-fast,#s-ag-modes[data-mode=fast] .mo-doc{opacity:0;transform:translateY(18px) scale(.98);pointer-events:none}
+#s-ag-modes .mo-doc .body{position:relative;flex:1;padding:18px 24px;font-size:19px;line-height:1.55}
+#s-ag-modes .mo-doc h5{margin:10px 0 4px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+#s-ag-modes .mo-doc h5:first-child{margin-top:0}
+#s-ag-modes .mo-doc .fl{font-family:var(--mono);font-size:17px}
+#s-ag-modes .mo-doc .fl em{font-style:normal;color:var(--good);font-weight:700;margin-right:6px}
+#s-ag-modes .mo-tgt{position:relative;display:inline-block;padding:0 4px;border-radius:5px;transition:background .4s}
+#s-ag-modes .mo-tgt .new{display:none;color:var(--good);font-weight:700}
+#s-ag-modes.st1 .mo-tgt{background:color-mix(in srgb,var(--db) 30%,transparent)}
+#s-ag-modes.done .mo-tgt .old{text-decoration:line-through;opacity:.5}
+#s-ag-modes.done .mo-tgt .new{display:inline;margin-left:8px}
+#s-ag-modes .mo-cmt{position:absolute;right:18px;top:96px;width:300px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateX(30px);transition:all .5s var(--ease)}
+#s-ag-modes.st1 .mo-cmt{opacity:1;transform:none}
+#s-ag-modes .mo-cmt div{padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.4;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow)}
+#s-ag-modes .mo-cmt .u{border-left:4px solid var(--db)}
+#s-ag-modes .mo-cmt .a{border-left:4px solid var(--ag);opacity:0;transition:opacity .4s}
+#s-ag-modes.done .mo-cmt .a{opacity:1}
+#s-ag-modes .mo-cmt b{display:block;font-size:14px;color:var(--dim);margin-bottom:2px}
+#s-ag-modes .mo-btns{position:absolute;left:24px;bottom:18px;display:flex;gap:10px}
+#s-ag-modes .mo-btns span{padding:9px 18px;border-radius:11px;font-size:17px;font-weight:700;border:1px solid var(--line2);background:var(--panel2)}
+#s-ag-modes .mo-btns .pro{background:var(--ag);color:#fff;border-color:transparent}
+#s-ag-modes.done .mo-btns .pro{animation:pulse 1.4s ease-in-out infinite}
+#s-ag-modes .mo-fast .body{flex:1;padding:22px;display:flex;flex-direction:column;gap:14px}
+#s-ag-modes .mo-fast .msg{font-size:19px;padding:12px 16px;border-radius:16px;max-width:80%}
+#s-ag-modes .mo-fast .me{align-self:flex-end;background:color-mix(in srgb,var(--good) 20%,var(--panel))}
+#s-ag-modes .mo-fast .ai{background:var(--panel2);border:1px solid var(--line)}
+#s-ag-modes .mo-fast .diff{margin:0;padding:12px 16px;border-radius:12px;background:var(--code-bg);font:500 17px/1.6 var(--mono);color:#ddd}
+#s-ag-modes .mo-fast .diff .m{color:#f87171}#s-ag-modes .mo-fast .diff .p{color:#4ade80}
+#s-ag-modes .mo-fast .seq>*{opacity:0;transform:translateY(12px);transition:all .45s var(--ease)}
+#s-ag-modes .mo-fast .seq>.on{opacity:1;transform:none}
+#s-ag-modes .mo-rule{display:flex;gap:16px;margin-top:18px;opacity:0;transform:translateY(16px);transition:all .55s var(--ease)}
+#s-ag-modes.st3 .mo-rule{opacity:1;transform:none}
+
+/* ---------- 4. prompt anatomy ---------- */
+#s-ag-anat .an-grid{display:flex;gap:36px;align-items:flex-start}
+#s-ag-anat .an-left{position:relative;width:460px;display:flex;flex-direction:column;gap:18px}
+#s-ag-anat .an-bad{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+#s-ag-anat .an-left:has(.an-quiz.on) .an-bad{opacity:0;transform:scale(.92)}
+#s-ag-anat .an-left .an-quiz{position:absolute;left:0;right:0;top:0}
+#s-ag-anat .an-bad{padding:18px 20px}
+#s-ag-anat .an-bad .hd{font-size:17px;font-weight:750;color:var(--bad);letter-spacing:.06em;text-transform:uppercase}
+#s-ag-anat .an-bad .txt{margin:10px 0 14px;font:600 26px var(--mono);padding:12px 16px;border-radius:12px;background:var(--code-bg);color:#eee}
+#s-ag-anat .an-bad .txt::after{content:"";display:inline-block;width:3px;height:26px;margin-left:4px;vertical-align:-4px;background:#eee;animation:blink 1s steps(1) infinite}
+#s-ag-anat .an-qs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#s-ag-anat .an-q{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;padding:7px 10px;border-radius:10px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);transition:all .45s var(--ease)}
+#s-ag-anat .an-q::before{content:"?";width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad);flex:none;transition:all .4s}
+#s-ag-anat .an-q.ok{color:var(--text);border-color:color-mix(in srgb,var(--t) 50%,transparent);background:color-mix(in srgb,var(--t) 12%,var(--panel))}
+#s-ag-anat .an-q.ok::before{content:"✓";background:var(--t);color:#fff}
+#s-ag-anat .an-good{flex:1;border-radius:20px;overflow:hidden;background:var(--code-bg);border:1px solid color-mix(in srgb,var(--good) 45%,transparent);box-shadow:var(--shadow),0 0 0 6px color-mix(in srgb,var(--good) 8%,transparent);color:#e6e6f2}
+#s-ag-anat .an-good .hd{display:flex;align-items:center;gap:10px;padding:12px 18px;font-size:17px;font-weight:750;color:#6ee7b7;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+#s-ag-anat .an-segs{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px}
+#s-ag-anat .an-seg{position:relative;display:flex;gap:14px;align-items:flex-start;padding:6px 10px;border-radius:12px;border-left:4px solid transparent;transition:all .5s var(--ease)}
+#s-ag-anat .an-seg .tx{flex:1;font-size:20px;line-height:1.45}
+#s-ag-anat .an-lab{width:150px;flex:none;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--t);padding:5px 10px;border-radius:9px;background:color-mix(in srgb,var(--t) 18%,transparent);border:1px solid color-mix(in srgb,var(--t) 50%,transparent)}
+#s-ag-anat .an-lab.f{transform:translateX(-40px) scale(.7)}
+#s-ag-anat .an-lab.f.on{transform:none}
+#s-ag-anat .an-seg:has(.an-lab.on){background:color-mix(in srgb,var(--t) 13%,transparent);border-left-color:var(--t)}
+#s-ag-anat .an-seg:has(.an-lab.on:not(.passed)){box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 60%,transparent)}
+#s-ag-anat [data-k=goal]{--t:#ff4f8f} #s-ag-anat [data-k=ctx]{--t:#60a5fa} #s-ag-anat [data-k=stack]{--t:#22d3ee}
+#s-ag-anat [data-k=feat]{--t:#a78bfa} #s-ag-anat [data-k=cons]{--t:#fbbf24} #s-ag-anat [data-k=ver]{--t:#34d399}
+#s-ag-anat .an-quiz{padding:16px 18px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,var(--p1) 40%,transparent)}
+#s-ag-anat .an-quiz .q{font-size:26px;margin:0}
+#s-ag-anat .an-quiz .mini{font:500 16px/1.45 var(--mono);color:var(--muted);padding:10px 12px;border-radius:10px;background:var(--panel2)}
+#s-ag-anat .an-quiz .opts{gap:8px}
+#s-ag-anat .an-quiz .opt{font-size:17px;padding:10px 14px;border-radius:12px}
+#s-ag-anat .an-quiz .why{font-size:16px;padding:8px 12px}
+
+/* ---------- 4b. the prompting loop ---------- */
+#s-ag-loop .lp-grid{display:flex;gap:40px;align-items:flex-start}
+#s-ag-loop .lp-ring{position:relative;width:640px;height:560px;flex:none;margin-top:-6px}
+#s-ag-loop .lp-ring svg{position:absolute;inset:0;width:640px;height:560px;overflow:visible}
+#s-ag-loop .lp-ring circle.wire{stroke-width:4}
+#s-ag-loop .lp-seg{fill:none}
+#s-ag-loop .lp-arrow{fill:var(--line2)}
+#s-ag-loop .node{width:210px;height:112px;gap:4px;padding:8px}
+#s-ag-loop .node .em{font-size:40px}
+#s-ag-loop .node .nm{font-size:24px}
+#s-ag-loop .node .sb{font-size:16px}
+#s-ag-loop .node .no{position:absolute;left:-12px;top:-12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--mono);background:var(--t);color:#0a0a12}
+#s-ag-loop .node.who-you::after{content:"YOU";position:absolute;right:10px;top:8px;font:800 12px var(--sans);letter-spacing:.1em;color:var(--p1)}
+#s-ag-loop .node.who-ai::after{content:"AGENT";position:absolute;right:10px;top:8px;font:800 12px var(--sans);letter-spacing:.1em;color:var(--ag)}
+#s-ag-loop .lp-mid{position:absolute;left:220px;top:200px;width:200px;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+#s-ag-loop .lp-mid .ic{font-size:54px;animation:spin 8s linear infinite}
+#s-ag-loop .lp-mid b{font-size:19px;line-height:1.25}
+#s-ag-loop .lp-side{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:6px}
+#s-ag-loop .lp-big{font-size:38px;font-weight:820;letter-spacing:-.02em;line-height:1.15}
+#s-ag-loop .lp-verbs{display:flex;gap:12px;flex-wrap:wrap}
+#s-ag-loop .lp-card{position:relative;min-height:240px}
+#s-ag-loop .lp-c{position:absolute;inset:0;padding:22px 26px;border-radius:22px;background:var(--panel);border:1px solid color-mix(in srgb,var(--t) 45%,transparent);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(18px);transition:all .5s var(--ease);pointer-events:none}
+#s-ag-loop .lp-c.on{opacity:1;transform:none}
+#s-ag-loop .lp-c h3{display:flex;align-items:center;gap:12px;color:var(--t)}
+#s-ag-loop .lp-c p{font-size:22px;color:var(--muted);line-height:1.4}
+#s-ag-loop .lp-c .say{font-size:19px;line-height:1.45;padding:12px 16px;border-radius:14px;background:var(--code-bg);color:#ececf6;border-left:4px solid var(--t)}
+
+/* ---------- 5. setup checklist ---------- */
+#s-ag-setup .su-grid{display:flex;gap:36px}
+#s-ag-setup .su-list{width:610px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+#s-ag-setup .su-list li{--t:var(--ag);display:flex;align-items:center;gap:16px;padding:11px 16px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);transition:all .45s var(--ease)}
+#s-ag-setup .su-list li.db{--t:var(--db)}
+#s-ag-setup .su-list .bx{width:34px;height:34px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;flex:none;font-weight:900;color:#fff;transition:all .4s var(--spring)}
+#s-ag-setup .su-list b{font-size:21px;display:block;line-height:1.25}
+#s-ag-setup .su-list small{font-size:16px;color:var(--dim)}
+#s-ag-setup .su-list code{font-family:var(--mono);font-size:.95em;color:var(--t)}
+#s-ag-setup .su-list li.now{border-color:color-mix(in srgb,var(--t) 60%,transparent);background:color-mix(in srgb,var(--t) 12%,var(--panel));transform:translateX(10px);box-shadow:0 10px 30px color-mix(in srgb,var(--t) 18%,transparent)}
+#s-ag-setup .su-list li.now .bx{border-color:var(--t);animation:pulse 1.4s infinite}
+#s-ag-setup .su-list li.done .bx{background:var(--good);border-color:var(--good);transform:scale(1.05)}
+#s-ag-setup .su-list li.done .bx::after{content:"✓"}
+#s-ag-setup .su-list li.done b{color:var(--muted)}
+#s-ag-setup .su-stage{position:relative;flex:1;height:456px}
+#s-ag-setup .su-ring{position:absolute;right:0;top:-100px;width:84px;height:84px}
+#s-ag-setup .su-ring circle{fill:none;stroke-width:8}
+#s-ag-setup .su-ring .tr{stroke:var(--line2)}
+#s-ag-setup .su-ring .pg{stroke:var(--good);stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset .7s var(--ease);transform:rotate(-90deg);transform-origin:center}
+#s-ag-setup .su-ring text{font:800 20px var(--sans);fill:var(--text)}
+#s-ag-setup .su-sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
+#s-ag-setup .su-sc.on{opacity:1;transform:none;pointer-events:auto}
+#s-ag-setup .su-sc .win{width:100%}
+#s-ag-setup .su-url{margin-left:12px;flex:1;padding:4px 12px;border-radius:8px;background:var(--panel);font:500 16px var(--mono);color:var(--muted)}
+#s-ag-setup .su-dl{padding:34px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#s-ag-setup .su-logo{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:52px;background:conic-gradient(from 200deg,#60a5fa,#a78bfa,#ff2e7a,#fbbf24,#60a5fa)}
+#s-ag-setup .su-dl h4{font-size:32px}
+#s-ag-setup .su-oses{display:flex;gap:12px}
+#s-ag-setup .su-oses span{padding:10px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-size:18px;font-weight:650}
+#s-ag-setup .su-oses span:first-child{background:var(--ag);color:#fff;border-color:transparent}
+#s-ag-setup .su-google{display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:99px;border:1px solid var(--line2);font-size:18px;font-weight:650;background:var(--panel)}
+#s-ag-setup .su-google .g{font-weight:900;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
+#s-ag-setup .su-sc.on .su-google{animation:pop .6s var(--spring) .9s both}
+#s-ag-setup .su-term{height:300px;font-size:22px;white-space:pre-wrap}
+#s-ag-setup .su-note{margin-top:16px;font-size:18px;color:var(--muted)}
+#s-ag-setup .su-finder{display:flex;gap:24px;align-items:center}
+#s-ag-setup .su-folder{width:250px;height:220px;border-radius:22px;border:2px dashed color-mix(in srgb,var(--ag) 50%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:color-mix(in srgb,var(--ag) 6%,transparent)}
+#s-ag-setup .su-folder .ic{font-size:90px}
+#s-ag-setup .su-folder b{font:700 22px var(--mono)}
+#s-ag-setup .su-menu{flex:1;position:relative}
+#s-ag-setup .su-menu .mi{padding:10px 16px;font-size:19px;display:flex;justify-content:space-between;color:var(--muted)}
+#s-ag-setup .su-menu .mi kbd{font-size:13px}
+#s-ag-setup .su-menu .mi.hot{background:var(--ag);color:#fff;border-radius:8px;margin:0 6px}
+#s-ag-setup .su-sc.on .su-menu .mi.hot{animation:fadein .4s .8s both}
+#s-ag-setup .su-dd{padding:18px}
+#s-ag-setup .su-dd .inp{padding:14px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);font-size:18px;color:var(--dim);display:flex;align-items:center;gap:10px}
+#s-ag-setup .su-dd .inp span{margin-left:auto;color:var(--ag);font-weight:700}
+#s-ag-setup .su-dd .list{margin-top:10px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);overflow:hidden;box-shadow:var(--shadow)}
+#s-ag-setup .su-dd .list div{padding:12px 16px;font-size:19px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+#s-ag-setup .su-dd .list div:first-child{background:color-mix(in srgb,var(--ag) 15%,transparent);font-weight:750}
+#s-ag-setup .su-dd .list small{color:var(--dim);font-size:15px}
+#s-ag-setup .su-set{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+#s-ag-setup .su-set .r{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--panel2);font-size:19px}
+#s-ag-setup .su-set .r small{display:block;font-size:15px;color:var(--dim)}
+#s-ag-setup .su-set .val{margin-left:auto;padding:6px 14px;border-radius:10px;font-weight:750;font-size:17px;color:var(--ag);background:color-mix(in srgb,var(--ag) 14%,transparent);white-space:nowrap}
+#s-ag-setup .su-set .val.g{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+#s-ag-setup .su-shield{align-self:flex-start;margin-top:4px}
+#s-ag-setup .su-atlas{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+#s-ag-setup .su-atlas .leaf{font-size:110px}
+#s-ag-setup .su-done{align-items:center;text-align:center;gap:14px}
+#s-ag-setup .su-done .big{font-size:120px}
+</style>
+
+<!-- 1 ─────────────────────────────── Divider -->
+<section class="slide divider ag" id="s-ag-div" data-title="Phase 0 · Setup" data-phase="setup">
+  <div class="bignum">0</div>
+  <div class="agd-orb a fadein" style="--d:.4s">
+    <div class="agd-ring"></div>
+    <div class="agd-sat"><i>🤖</i></div>
+    <div class="agd-sat agd-sat2"><i>⚡</i></div>
+    <div class="agd-core floaty"><span>🛸</span></div>
+  </div>
+  <div class="dk a">Phase 0</div>
+  <h1 class="a" style="--d:.08s">Setup</h1>
+  <p class="lead a" style="--d:.18s">Meet your new teammate: an <b>AI agent</b> that plans, codes and tests <b>with</b> you.</p>
+  <div class="agd-chips">
+    <span class="chip ag a pop" style="--d:.45s">🛸 Antigravity</span>
+    <span class="chip good a pop" style="--d:.55s">🟩 Node.js</span>
+    <span class="chip pk a pop" style="--d:.65s">📁 spark/</span>
+  </div>
+  <div class="getbox a" style="--d:.3s">🎁 <span>By the end: <b>Antigravity open, Node installed, an empty <code>spark</code> folder.</b></span></div>
+  <aside class="notes">
+    <b>Phase 0 — about 10 minutes.</b> Before we write a single line, let's meet the tool we'll build with. Antigravity is like a code editor that comes with a teammate built in: you describe what you want, and an AI agent plans it, writes it, runs it and checks it in a browser.
+    By the end of this phase everyone should have three things: Antigravity open, Node installed, and an empty folder called <b>spark</b>. Ask people to raise a hand when they hit each one.
+  </aside>
+</section>
+
+<!-- 2 ─────────────────────────────── Meet Antigravity -->
+<section class="slide agx" id="s-ag-meet" data-title="Meet Antigravity" data-phase="setup" data-steps="5" data-spot="">
+  <div class="kicker ag a">Phase 0 · Setup</div>
+  <h2 class="a" style="--d:.05s">Meet <span class="t-ag">Antigravity</span> <span class="muted" style="font-weight:600;font-size:.55em;letter-spacing:-.01em">· Google's agent-first IDE</span></h2>
+  <div class="agm-wrap">
+    <div class="win agm-main a" style="--d:.12s">
+      <div class="bar agm-part" data-part="chrome"><i></i><i></i><i></i><span>Antigravity — spark</span><span class="agm-tabs"><b class="on">Editor</b><b>Agent Manager</b></span></div>
+      <div class="agm-body">
+        <div class="agm-act agm-part" data-part="chrome"><span>📁</span><span>🔍</span><span>⎇</span><span>🧩</span></div>
+        <div class="agm-ed agm-part" data-part="editor">
+          <div class="agm-tree"><div class="h">EXPLORER</div>▾ spark<br>&nbsp;▾ client<br>&nbsp;&nbsp;▾ src<br>&nbsp;&nbsp;&nbsp;<div class="sel" style="display:inline-block">App.jsx</div><br>&nbsp;&nbsp;&nbsp;main.jsx<br>&nbsp;&nbsp;&nbsp;▸ components<br>&nbsp;&nbsp;&nbsp;▸ data<br>&nbsp;&nbsp;package.json</div>
+          <div class="agm-code"><div class="agm-tab">App.jsx</div>
+<pre><span class="ln" style="--i:0"><span class="k">import</span> Navbar <span class="k">from</span> <span class="s">'./Navbar'</span></span><span class="ln" style="--i:1"><span class="k">import</span> Card <span class="k">from</span> <span class="s">'./ProfileCard'</span></span><span class="ln" style="--i:2"><span class="k">import</span> people <span class="k">from</span> <span class="s">'./data'</span></span><span class="ln" style="--i:3"> </span><span class="ln" style="--i:4"><span class="k">export default function</span> <span class="t">App</span>() {</span><span class="ln" style="--i:5">  <span class="k">const</span> [i, setI] = <span class="t">useState</span>(<span class="pp">0</span>)</span><span class="ln" style="--i:6">  <span class="k">return</span> (</span><span class="ln" style="--i:7">    &lt;<span class="t">main</span>&gt;</span><span class="ln" style="--i:8">      &lt;<span class="t">Navbar</span> /&gt;</span><span class="ln" style="--i:9">      &lt;<span class="t">Card</span> <span class="pp">person</span>={people[i]} /&gt;</span><span class="ln" style="--i:10">      &lt;<span class="t">Buttons</span> <span class="pp">onNext</span>={next} /&gt;</span><span class="ln" style="--i:11">    &lt;/<span class="t">main</span>&gt;</span><span class="ln" style="--i:12">  )</span><span class="ln" style="--i:13">}</span></pre>
+          </div>
+        </div>
+        <div class="agm-chat agm-part" data-part="agent">
+          <div class="agm-chead"><span class="agl"></span>Agent<small>Planning ▾</small></div>
+          <div class="msg me">Build the Discover page with one swipeable card</div>
+          <div class="msg ai">On it — I'll plan first.<span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="agm-arts">
+            <div>📋 Task list<small>6 steps</small></div>
+            <div>📐 Implementation plan<small>review</small></div>
+            <div>🎬 Walkthrough<small>screens</small></div>
+          </div>
+          <div class="agm-run"><span class="spin"></span>npm install</div>
+          <div class="agm-input">Ask anything…<span>↵</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="agm-side">
+      <div class="win agm-mgr agm-part a slider" data-part="manager" style="--d:.25s">
+        <div class="bar"><i></i><i></i><i></i><span>Agent Manager</span></div>
+        <div class="agm-rows">
+          <div class="agm-row">🃏 Swipe card<span class="st run"><span class="spin"></span>Running</span></div>
+          <div class="agm-row">📝 Write README<span class="st ok">✓ Done</span></div>
+          <div class="agm-row">🎨 Fix navbar colour<span class="st rv">● Review</span></div>
+        </div>
+      </div>
+      <div class="win agm-br agm-part a slider" data-part="browser" style="--d:.35s">
+        <div class="bar"><i></i><i></i><i></i><span class="agm-url">localhost:5173</span></div>
+        <div class="agm-page"><span class="flag">🤖 Agent is using this browser</span><span class="lg">⚡spark</span>
+          <div class="agm-mini b">🧗🏽</div><div class="agm-mini">👩🏽‍💻</div><div class="agm-cur">👆</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="agm-cap"><span class="n">→</span><b>Four parts</b><span>You describe. The agent plans, codes, runs and tests.</span></div>
+  <aside class="notes">
+    Antigravity looks like VS Code, but the star is the <b>agent</b>. Press → to walk through the four parts:
+    <b>Editor</b> — a normal editor, you can always read and change files yourself. <b>Agent panel</b> — chat with the agent; it plans, writes code and runs terminal commands.
+    <b>Agent Manager</b> — mission control for several agents working at the same time. <b>Browser</b> — the agent opens Chrome, clicks around your app and takes screenshots.
+    Finally, <b>Artifacts</b>: instead of a wall of text, the agent shows its work as task lists, plans and walkthroughs you can read and comment on. ~3 min.
+  </aside>
+</section>
+
+<!-- 3 ─────────────────────────────── Planning vs Fast -->
+<section class="slide agx" id="s-ag-modes" data-title="Planning vs Fast + Artifacts" data-phase="setup" data-steps="3" data-mode="plan">
+  <div class="kicker ag a">Phase 0 · Setup</div>
+  <h2 class="a" style="--d:.05s">Two modes: <span class="t-ag">Planning</span> vs <span class="t-good">Fast</span></h2>
+  <div class="mo-grid">
+    <div class="mo-left a" style="--d:.12s">
+      <div class="mo-tog" data-no-swipe><span class="knob"></span><button data-m="plan">🧠 Planning</button><button data-m="fast">⚡ Fast</button></div>
+      <div class="mo-when"></div>
+      <ol class="mo-pipe"></ol>
+    </div>
+    <div class="mo-right a" style="--d:.22s">
+      <div class="win mo-view mo-doc">
+        <div class="bar"><i></i><i></i><i></i><span>📐 Implementation plan · Spark frontend</span></div>
+        <div class="body">
+          <h5>Goal</h5>
+          <div>Build the Discover page: one profile card at a time.</div>
+          <h5>Proposed changes</h5>
+          <div class="fl"><em>[NEW]</em>client/src/components/ProfileCard.jsx</div>
+          <div class="fl"><em>[NEW]</em>client/src/data/profiles.js</div>
+          <div>Styling: <span class="mo-tgt"><span class="old">plain CSS files</span><span class="new">Tailwind CSS ✓</span></span></div>
+          <h5>Verification</h5>
+          <div>Run <code>npm run dev</code> → check localhost:5173</div>
+          <div class="mo-cmt">
+            <div class="u"><b>💬 You</b><span class="mo-ct"></span></div>
+            <div class="a"><b>🤖 Agent</b>Good call — plan updated.</div>
+          </div>
+          <div class="mo-btns"><span class="pro">Proceed ▶</span><span>💬 Comment</span></div>
+        </div>
+      </div>
+      <div class="win mo-view mo-fast">
+        <div class="bar"><i></i><i></i><i></i><span>⚡ Agent · Fast mode</span></div>
+        <div class="body seq">
+          <div class="msg me">Make the ♥ button green</div>
+          <div class="msg ai">Edited <b>SwipeButtons.jsx</b> <span class="muted">(+1 −1)</span></div>
+          <pre class="diff"><span class="m">- className="bg-pink-500 …"</span>
+<span class="p">+ className="bg-green-500 …"</span></pre>
+          <div class="msg ai">✅ Done. No plan needed for a one-liner.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mo-rule">
+    <span class="chip ag">🧠 Planning → new features, big changes</span>
+    <span class="chip good">⚡ Fast → tiny, clear fixes</span>
+    <span class="chip">Click the toggle to switch</span>
+  </div>
+  <aside class="notes">
+    The agent has two gears. In <b>Planning</b> mode it thinks first: it writes a <b>task list</b> and an <b>implementation plan</b> — these are called Artifacts — and waits for you. You can <b>comment on the plan like a Google Doc</b> (→ shows one), then click Proceed. At the end it gives you a <b>walkthrough</b> with screenshots as proof.
+    <b>Fast</b> mode just does it — perfect for "make the button green". Rule of thumb: new feature → Planning; tiny fix → Fast. Click the toggle to switch live. ~3 min.
+  </aside>
+</section>
+
+<!-- 4 ─────────────────────────────── Anatomy of a great prompt -->
+<section class="slide agx" id="s-ag-anat" data-title="Anatomy of a great prompt" data-phase="setup">
+  <div class="kicker ag a">Phase 0 · Setup</div>
+  <h2 class="a" style="--d:.05s">Anatomy of a <span class="grad">great prompt</span></h2>
+  <div class="an-grid">
+    <div class="an-left">
+      <div class="card bad an-bad a slidel" style="--d:.12s">
+        <div class="hd">😬 Vague prompt</div>
+        <div class="txt">make a tinder app</div>
+        <div class="an-qs">
+          <span class="an-q" data-k="goal">What exactly?</span>
+          <span class="an-q" data-k="ctx">For whom?</span>
+          <span class="an-q" data-k="stack">Which stack?</span>
+          <span class="an-q" data-k="feat">Which features?</span>
+          <span class="an-q" data-k="cons">Any limits?</span>
+          <span class="an-q" data-k="ver">Done when?</span>
+        </div>
+      </div>
+      <div class="an-quiz quiz f zoom">
+        <div class="q">🔎 Spot what's missing</div>
+        <div class="mini">Add a Matches page to Spark (React + Tailwind) for my beginner students: a grid of matched profiles, photo + name. No new libraries.</div>
+        <div class="opts">
+          <button class="opt">Stack</button>
+          <button class="opt">Features</button>
+          <button class="opt" data-ok>How to verify</button>
+          <button class="opt">Context</button>
+        </div>
+        <div class="why">Always end with: <b>“run it and check it in the browser.”</b></div>
+      </div>
+    </div>
+    <div class="an-good a slider" style="--d:.2s">
+      <div class="hd">✨ Great prompt <span style="margin-left:auto;font-weight:600;color:#9a9ab2;font-size:15px">press → to label it</span></div>
+      <div class="an-segs">
+        <div class="an-seg" data-k="goal"><span class="an-lab f">🎯 Goal</span><div class="tx">Build <b>“Spark”</b>, a simple Tinder-style dating app.</div></div>
+        <div class="an-seg" data-k="ctx"><span class="an-lab f">👥 Context</span><div class="tx">It's for a <b>beginner workshop</b> — keep the code simple and commented.</div></div>
+        <div class="an-seg" data-k="stack"><span class="an-lab f">🧱 Stack</span><div class="tx"><b>React + Vite + Tailwind</b>, JavaScript, in a folder called /client.</div></div>
+        <div class="an-seg" data-k="feat"><span class="an-lab f">📋 Features</span><div class="tx">• One profile card at a time: photo, name, age, city, bio<br>• ✕ and ♥ buttons move to the next card<br>• 8 fake profiles in src/data/profiles.js</div></div>
+        <div class="an-seg" data-k="cons"><span class="an-lab f">🚧 Limits</span><div class="tx"><b>Frontend only</b> for now. No extra libraries.</div></div>
+        <div class="an-seg" data-k="ver"><span class="an-lab f">✅ Verify</span><div class="tx">Run the dev server, <b>open it in the browser</b> and show me a screenshot.</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    The agent is smart but it can't read your mind. “make a tinder app” leaves six questions open — so it guesses. Press → six times: each label answers one of those questions, and they tick off on the left.
+    The magic one is the last: <b>tell it how to check its own work</b> — “run it and open it in the browser”. Antigravity will literally do that.
+    Then do the mini-quiz with the room: the Matches prompt has goal, stack, context, features and limits… but no verify step. ~3 min.
+  </aside>
+</section>
+
+<!-- 4b ─────────────────────────────── The prompting loop -->
+<section class="slide agx" id="s-ag-loop" data-title="Your job: the prompting loop" data-phase="setup" data-steps="5">
+  <div class="kicker pk a">Phase 0 · Setup · how we work tonight</div>
+  <h2 class="a" style="--d:.05s">Your job: the <span class="grad">prompting loop</span></h2>
+  <div class="lp-grid">
+    <div class="lp-ring a pop" style="--d:.12s">
+      <svg viewBox="0 0 640 560">
+        <circle class="wire lp-circle" cx="320" cy="280" r="205"/>
+        <path class="lp-seg" d="M320 75 A205 205 0 0 1 525 280"/>
+        <path class="lp-seg" d="M525 280 A205 205 0 0 1 320 485"/>
+        <path class="lp-seg" d="M320 485 A205 205 0 0 1 115 280"/>
+        <path class="lp-seg" d="M115 280 A205 205 0 0 1 320 75"/>
+      </svg>
+      <div class="node who-you" data-k="1" style="--t:var(--p1);left:215px;top:19px"><span class="no">1</span><span class="em">✍️</span><span class="nm">Ask</span><span class="sb">write the prompt</span></div>
+      <div class="node who-you" data-k="2" style="--t:var(--db);left:420px;top:224px"><span class="no">2</span><span class="em">📐</span><span class="nm">Review</span><span class="sb">read the plan, comment</span></div>
+      <div class="node who-ai" data-k="3" style="--t:var(--ag);left:215px;top:429px"><span class="no">3</span><span class="em">🤖</span><span class="nm">Build</span><span class="sb">codes · runs · tests</span></div>
+      <div class="node who-you" data-k="4" style="--t:var(--good);left:10px;top:224px"><span class="no">4</span><span class="em">👀</span><span class="nm">Check</span><span class="sb">look at the app</span></div>
+      <div class="lp-mid"><span class="ic">🔁</span><b>repeat until<br>it looks right</b></div>
+    </div>
+    <div class="lp-side">
+      <div class="lp-big a" style="--d:.2s">You never type code.<br><span class="grad">You describe, review and check.</span></div>
+      <div class="lp-verbs a" style="--d:.3s"><span class="chip pk">✍️ describe</span><span class="chip db">📐 review</span><span class="chip good">👀 check</span></div>
+      <div class="lp-card a" style="--d:.35s">
+        <div class="lp-c on" data-k="0" style="--t:var(--ag)"><h3>🎮 One loop per prompt</h3><p>Seven prompts tonight, frontend first, then backend. Each one goes round this loop. Press → to follow the token.</p></div>
+        <div class="lp-c" data-k="1" style="--t:var(--p1)"><h3>✍️ 1 · Ask</h3><p>Paste or write the prompt in the agent panel.</p><div class="say">“Make the profile card swipeable… test it in the browser.”</div></div>
+        <div class="lp-c" data-k="2" style="--t:var(--db)"><h3>📐 2 · Review</h3><p>Read the plan. Disagree? Comment on it. Happy? Click <b>Proceed</b>.</p><div class="say">💬 “Use Tailwind, not plain CSS.”</div></div>
+        <div class="lp-c" data-k="3" style="--t:var(--ag)"><h3>🤖 3 · Build</h3><p>The agent writes the files, runs the commands and opens the app in its own browser. <b>You wait.</b></p></div>
+        <div class="lp-c" data-k="4" style="--t:var(--good)"><h3>👀 4 · Check</h3><p>Open the app yourself. Click around. Does it do what you asked?</p><div class="say">✅ Yes → next prompt &nbsp;·&nbsp; ❌ No → back to Ask</div></div>
+        <div class="lp-c" data-k="5" style="--t:var(--p1)"><h3>🔁 Wrong? Say what you see</h3><p>Not code. Just what's on the screen and what you want instead.</p><div class="say">“The ♥ button does nothing. When I click it, the next card should appear. Check it in the browser.”</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <b>This is the most important slide of the night.</b> Nobody here will type code. Your job is a loop: <b>Ask</b> (write the prompt), <b>Review</b> (read the plan, comment, Proceed), the agent <b>Builds</b> (writes code, runs it, opens a browser), and you <b>Check</b>: open the app and look.
+    Press → to move the token round the loop. Step 5: when something's wrong, go back to Ask, but describe <b>what you see</b> ("the ♥ button does nothing") and what you want, not how to fix the code.
+    Seven prompts tonight, roughly 30 minutes of building; each prompt is one or two trips round this loop. ~2 min.
+  </aside>
+</section>
+
+<!-- 5 ─────────────────────────────── Setup checklist -->
+<section class="slide agx" id="s-ag-setup" data-title="Setup checklist" data-phase="setup" data-steps="7">
+  <div class="kicker ag a">Phase 0 · Setup</div>
+  <h2 class="a" style="--d:.05s">Set up <span class="grad">with me</span> <span class="muted" style="font-weight:600;font-size:.5em;letter-spacing:-.01em">· ~10 min</span></h2>
+  <div class="su-grid">
+    <ul class="su-list a" style="--d:.12s">
+      <li><span class="bx"></span><div><b>Install Antigravity, sign in with Google</b><small><code>antigravity.google/download</code></small></div></li>
+      <li><span class="bx"></span><div><b>Install Node.js (LTS)</b><small>check: <code>node -v</code> · <code>npm -v</code></small></div></li>
+      <li><span class="bx"></span><div><b>Empty folder <code>spark</code> → File ▸ Open Folder</b><small>this is where the agent will build</small></div></li>
+      <li><span class="bx"></span><div><b>Pick a strong model</b><small>agent panel → model dropdown</small></div></li>
+      <li><span class="bx"></span><div><b>Terminal: auto · Plans: review</b><small>beginner-safe agent settings</small></div></li>
+      <li class="db"><span class="bx"></span><div><b>MongoDB Atlas free account</b><small>we'll need it in <code>Phase 3</code></small></div></li>
+    </ul>
+    <div class="su-stage a" style="--d:.2s">
+      <svg class="su-ring" viewBox="0 0 84 84"><circle class="tr" cx="42" cy="42" r="36"/><circle class="pg" cx="42" cy="42" r="36"/><text x="42" y="49" text-anchor="middle">0/6</text></svg>
+      <div class="su-sc" data-k="0">
+        <div class="center" style="gap:18px">
+          <div style="font-size:120px" class="floaty">💻</div>
+          <h3>6 things before we build</h3>
+          <p class="small">Do each one with me — press → as the room finishes</p>
+        </div>
+      </div>
+      <div class="su-sc" data-k="1">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span class="su-url">🔒 antigravity.google/download</span></div>
+          <div class="su-dl"><div class="su-logo">🛸</div><h4>Google Antigravity</h4>
+            <div class="su-oses"><span>⬇ macOS</span><span>Windows</span><span>Linux</span></div>
+            <div class="su-google"><span class="g">G</span>Sign in with Google ✓</div></div></div>
+      </div>
+      <div class="su-sc" data-k="2">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><pre class="term su-term" style="border-radius:0;border:0"></pre></div>
+        <div class="su-note">🟩 Any version number = installed. Get the <b>LTS</b> from nodejs.org</div>
+      </div>
+      <div class="su-sc" data-k="3">
+        <div class="su-finder">
+          <div class="su-folder"><span class="ic">📂</span><b>spark/</b><small class="tiny">empty — that's fine!</small></div>
+          <div class="win su-menu"><div class="bar"><span style="margin:0;color:var(--text);font-weight:700">File</span></div>
+            <div style="padding:8px 0"><div class="mi">New File<kbd>⌘N</kbd></div><div class="mi">New Window<kbd>⇧⌘N</kbd></div><div class="mi hot">Open Folder…<kbd>⌘O</kbd></div><div class="mi">Open Recent ▸</div><div class="mi">Save<kbd>⌘S</kbd></div></div></div>
+        </div>
+      </div>
+      <div class="su-sc" data-k="4">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span>Agent panel</span></div>
+          <div class="su-dd"><div class="inp">Ask anything…<span>Model ▴</span></div>
+            <div class="list"><div>⭐ Gemini 3 Pro (High)<small>strongest</small></div><div>Claude Sonnet 4.5<small>great at code</small></div><div>Gemini 3 Pro (Low)<small>faster</small></div><div>GPT-OSS 120B<small>open model</small></div></div>
+            <p class="tiny" style="margin-top:12px">Names change over time — pick the top / strongest one.</p></div></div>
+      </div>
+      <div class="su-sc" data-k="5">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span>Settings · Agent</span></div>
+          <div class="su-set">
+            <div class="r">🧭<div>Development mode<small>how much the agent does on its own</small></div><span class="val">Agent-assisted ⭐</span></div>
+            <div class="r">⌨️<div>Terminal commands<small>npm install, npm run dev…</small></div><span class="val g">Auto ✓</span></div>
+            <div class="r">📐<div>Plans &amp; artifacts<small>it waits for your OK</small></div><span class="val">Request review</span></div>
+            <span class="chip good su-shield">🛡️ Beginner-safe: it runs commands, you approve plans</span>
+          </div></div>
+      </div>
+      <div class="su-sc" data-k="6">
+        <div class="card db su-atlas">
+          <span class="leaf floaty">🍃</span><h3>MongoDB Atlas · free tier</h3>
+          <p class="small">Sign up at <b class="t-db">mongodb.com/atlas</b> with Google — that's all for now.</p>
+          <span class="chip db">📌 We'll create the database in Phase 3</span>
+        </div>
+      </div>
+      <div class="su-sc su-done" data-k="7">
+        <div class="center" style="gap:16px"><div class="big pulse">🚀</div><h3>Ready to build</h3><p class="small">Antigravity ✓ · Node ✓ · <code>spark/</code> ✓</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Do this <b>together, live</b> — press → only when most of the room is done with each step. Download from <b>antigravity.google/download</b> and sign in with a Google account.
+    Node.js: grab the LTS from nodejs.org, then in a terminal type <code>node -v</code> and <code>npm -v</code> — any version number means it worked.
+    Make an empty folder called <b>spark</b> and open it with File → Open Folder. Pick the strongest model in the dropdown. For settings, the safe beginner combo: let it <b>run terminal commands</b>, but <b>review its plans</b>.
+    Last: create a free MongoDB Atlas account now so we don't wait on emails in Phase 3. ~10 min.
+  </aside>
+</section>
+
+<script>
+window.AGX = window.AGX || (() => {
+  const X = {};
+  X.st = (el, n, max) => { for (let k = 1; k <= max; k++) el.classList.toggle('st' + k, k <= n); el.dataset.st = n; };
+  X.tween = (ms, fn) => new Promise(r => { const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; fn(e); k < 1 ? requestAnimationFrame(f) : r(); })(t0); });
+  /* type text into node; ok() → still valid */
+  X.type = async (node, text, ok, speed = 28) => { for (const ch of text) { if (!ok()) return false; node.append(ch); await Deck.sleep(speed); } return ok(); };
+  X.restart = (node, cls) => { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); };
+  return X;
+})();
+
+/* ---- 2. Meet Antigravity ---- */
+(() => {
+  const CAP = [
+    ['→', 'Four parts', 'You describe. The agent plans, codes, runs and tests.'],
+    ['1', 'Editor', 'A normal code editor — every file is still yours to read & edit.'],
+    ['2', 'Agent panel', 'Chat here. It plans, writes code and runs the terminal.'],
+    ['3', 'Agent Manager', 'Mission control: many agents, working in parallel.'],
+    ['4', 'Browser', 'The agent opens Chrome, clicks your app, takes screenshots.'],
+    ['5', 'Artifacts', 'Task lists, plans, walkthroughs — proof you can review.'],
+  ];
+  const SPOT = ['', 'editor', 'agent', 'manager', 'browser', 'artifacts'];
+  function show(el, n, anim) {
+    el.dataset.spot = SPOT[n] || '';
+    const c = el.querySelector('.agm-cap'), d = CAP[n] || CAP[0];
+    c.innerHTML = `<span class="n">${d[0]}</span><b>${d[1]}</b><span>${d[2]}</span>`;
+    if (anim) AGX.restart(c, 'go');
+  }
+  Deck.register('s-ag-meet', { enter(el) { show(el, 0, false); }, step(el, n, ctx) { show(el, n, !ctx.jump); } });
+})();
+
+/* ---- 3. Planning vs Fast ---- */
+(() => {
+  const PIPE = {
+    plan: [['📋', 'Task list', 'breaks the job into steps', 'var(--ag)'], ['📐', 'Implementation plan', 'files, stack, approach', 'var(--ag)'],
+           ['💬', 'You review', 'comment like a Google Doc → Proceed', 'var(--db)', 'you'], ['⌨️', 'Writes code', '+ runs the terminal for you', 'var(--be)'],
+           ['🎬', 'Walkthrough', 'screenshots & recording as proof', 'var(--good)']],
+    fast: [['⚡', 'Just does it', 'no plan, straight to the code', 'var(--good)'], ['✅', 'Done', 'small, clear changes only', 'var(--good)']],
+  };
+  const WHEN = { plan: 'Thinks first, shows you <b>Artifacts</b>, waits for your OK.', fast: 'Skips the plan. Quick and direct.' };
+  let tok = 0;
+  async function mode(el, m, anim, ctx) {
+    const my = ++tok, ok = () => my === tok && ctx.alive();
+    el.dataset.mode = m;
+    el.querySelector('.mo-when').innerHTML = WHEN[m];
+    const ol = el.querySelector('.mo-pipe');
+    ol.innerHTML = PIPE[m].map(p => `<li class="${p[4] || ''}" style="--t:${p[3]}"><span class="ic">${p[0]}</span><div><b>${p[1]}</b><small>${p[2]}</small></div><span class="tk">✓</span></li>`).join('');
+    const lis = [...ol.children], seq = [...el.querySelectorAll('.mo-fast .seq>*')];
+    if (m === 'fast') seq.forEach(s => s.classList.toggle('on', !anim));
+    if (!anim) { lis.forEach(l => l.classList.add('on')); return; }
+    await Deck.sleep(250);
+    for (let i = 0; i < lis.length; i++) {
+      if (!ok()) return; lis[i].classList.add('on');
+      if (m === 'fast' && seq[i * 2]) { seq[i * 2].classList.add('on'); await Deck.sleep(350); if (!ok()) return; seq[i * 2 + 1]?.classList.add('on'); }
+      await Deck.sleep(m === 'fast' ? 650 : 520);
+    }
+  }
+  async function comment(el, anim, ctx) {
+    const my = tok, ok = () => my === tok && ctx.alive();
+    const ct = el.querySelector('.mo-ct'), txt = 'Use Tailwind, not plain CSS files.';
+    el.classList.remove('done');
+    if (!anim) { ct.textContent = txt; el.classList.add('done'); return; }
+    ct.textContent = ''; await Deck.sleep(500);
+    if (!(await AGX.type(ct, txt, ok, 32))) return;
+    await Deck.sleep(600); if (ok()) el.classList.add('done');
+  }
+  Deck.register('s-ag-modes', {
+    enter(el, ctx) {
+      AGX.st(el, 0, 3); el.classList.remove('done');
+      el.querySelectorAll('.mo-tog button').forEach(b => b.onclick = e => { e.stopPropagation(); b.blur(); mode(el, b.dataset.m, true, ctx); });
+      mode(el, 'plan', !ctx.jump, ctx);
+    },
+    step(el, n, ctx) {
+      AGX.st(el, n, 3);
+      if (n === 0) { mode(el, 'plan', !ctx.jump, ctx); el.classList.remove('done'); }
+      if (n === 1) { if (el.dataset.mode !== 'plan') mode(el, 'plan', false, ctx); comment(el, !ctx.jump, ctx); }
+      if (n >= 2) { if (ctx.jump) { el.querySelector('.mo-ct').textContent = 'Use Tailwind, not plain CSS files.'; el.classList.add('done'); }
+        if (n === 2 || ctx.jump) mode(el, 'fast', !ctx.jump, ctx); }
+    },
+    leave() { tok++; }
+  });
+})();
+
+/* ---- 4. Anatomy: tick the vague-prompt questions as labels appear ---- */
+(() => {
+  const sync = el => el.querySelectorAll('.an-q').forEach(q => q.classList.toggle('ok', !!el.querySelector(`.an-seg[data-k="${q.dataset.k}"] .an-lab.on`)));
+  Deck.register('s-ag-anat', { enter(el) { sync(el); }, step(el) { sync(el); } });
+})();
+
+/* ---- 4b. the prompting loop ---- */
+(() => {
+  let tok = 0;
+  const COL = ['', 'var(--p1)', 'var(--db)', 'var(--ag)', 'var(--good)', 'var(--p1)'];
+  const LAB = ['', '', 'prompt sent', 'Proceed ▶', 'app ready', 'not right?'];
+  function paint(el, n) {
+    const lit = n === 5 ? 1 : n;
+    el.querySelectorAll('.lp-ring .node').forEach(d => d.classList.toggle('lit', +d.dataset.k === lit));
+    el.querySelectorAll('.lp-c').forEach(c => c.classList.toggle('on', +c.dataset.k === n));
+    const segs = el.querySelectorAll('.lp-seg');
+    segs.forEach((g, i) => { g.setAttribute('class', 'lp-seg wire' + ((n >= i + 2 || (n === 5 && i === 3)) ? ' lit' : '')); g.style.setProperty('--t', COL[i + 2] || 'var(--p1)'); });
+    el.querySelector('.lp-circle').style.opacity = n ? .5 : 1;
+  }
+  async function go(el, n, ctx) {
+    const my = ++tok;
+    if (n >= 2 && !ctx.jump) {
+      paint(el, n - 1); el.querySelectorAll('.lp-c').forEach(c => c.classList.toggle('on', +c.dataset.k === n));
+      const seg = el.querySelectorAll('.lp-seg')[n - 2];
+      const ok = await Deck.travel(seg, { color: COL[n], label: LAB[n], dur: 1100, ctx });
+      if (!ok || my !== tok) return;
+    }
+    paint(el, n);
+  }
+  Deck.register('s-ag-loop', { enter(el) { tok++; paint(el, 0); }, step(el, n, ctx) { go(el, n, ctx); }, leave() { tok++; } });
+})();
+
+/* ---- 5. Setup checklist ---- */
+(() => {
+  let tok = 0;
+  const TERM = [['$ ', 'node -v'], ['', 'v24.11.1'], ['$ ', 'npm -v'], ['', '11.6.2'], ['$ ', '']];
+  async function term(el, anim, ctx) {
+    const my = ++tok, ok = () => my === tok && ctx.alive();
+    const pre = el.querySelector('.su-term'); pre.innerHTML = '';
+    for (const [p, t] of TERM) {
+      const line = document.createElement('div');
+      if (p) { line.innerHTML = '<span class="pr">$</span> '; pre.append(line); if (anim) { await Deck.sleep(300); if (!(await AGX.type(line, t, ok, 70))) return; } else line.append(t); }
+      else { line.className = 'o'; line.textContent = t; if (anim) { await Deck.sleep(250); if (!ok()) return; } pre.append(line); }
+    }
+    pre.lastChild.insertAdjacentHTML('beforeend', '<span style="animation:blink 1s steps(1) infinite">▌</span>');
+  }
+  function show(el, n, ctx) {
+    const lis = el.querySelectorAll('.su-list li');
+    lis.forEach((li, k) => { li.classList.toggle('done', k < n - 1 || n === 7); li.classList.toggle('now', k === n - 1 && n < 7); });
+    el.querySelectorAll('.su-sc').forEach(s => s.classList.toggle('on', +s.dataset.k === n));
+    const done = n === 7 ? 6 : Math.max(0, n - 1);
+    el.querySelector('.su-ring .pg').style.strokeDashoffset = 226 * (1 - done / 6);
+    el.querySelector('.su-ring text').textContent = done + '/6';
+    if (n === 2) term(el, !ctx.jump, ctx);
+    if (n === 7 && !ctx.jump) Deck.confetti(el.querySelector('.su-done .big'));
+  }
+  Deck.register('s-ag-setup', { enter(el, ctx) { show(el, 0, ctx); }, step(el, n, ctx) { show(el, n, ctx); }, leave() { tok++; } });
+})();
+</script>
